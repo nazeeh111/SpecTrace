@@ -1,0 +1,89 @@
+"""Browser product tests for an isolated, ephemeral HTTP session of public fixtures.
+
+Run with SPECTRACE_TEST_BROWSER=1 on a host that supports loopback. Neither
+private case files nor an existing user browser profile are involved.
+"""
+
+import os
+import threading
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+from spectrace.app import Session, handler
+from spectrace.codec import read
+from spectrace.demo import example
+from spectrace.replay import verify
+
+
+@pytest.mark.skipif(
+    os.environ.get("SPECTRACE_TEST_BROWSER") != "1", reason="Opt-in disposable test browser"
+)
+def test_public_ui(tmp_path):
+    from playwright.sync_api import sync_playwright
+
+    samples = [
+        example(n) for n in ("corrected", "sync", "control", "pixel", "pixel-shifted", "pca-d", "pca-e")
+    ]
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler(Session(samples))) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch()
+                page = browser.new_page(viewport={"width": 1440, "height": 900}, accept_downloads=True)
+                errors = []
+                page.on("pageerror", lambda e: errors.append(str(e)))
+                url = f"http://127.0.0.1:{server.server_port}"
+                page.goto(url + "/")
+                page.get_by_text("−1.5 ns", exact=True).first.wait_for(timeout=7000)
+                assert "E1#1" in page.locator("#evidence").inner_text()
+                assert "11.5 ns" in page.locator("#evidence").inner_text()
+                assert page.evaluate(
+                    "document.fonts.ready.then(()=>document.fonts.check('14px \"IBM Plex Sans\"'))"
+                )
+                for width in (1440, 768, 390):
+                    page.set_viewport_size({"width": width, "height": 900})
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    for sel in ["#parts", "#rows", "#headline", "#evidence"]:
+                        assert page.locator(sel).evaluate("(a)=>a.scrollWidth<=a.clientWidth+1"), (
+                            sel,
+                            width,
+                        )
+                    if os.environ.get("SPECTRACE_CAPTURE"):
+                        dest = Path(os.environ["SPECTRACE_CAPTURE"])
+                        dest.mkdir(parents=True, exist_ok=True)
+                        page.screenshot(path=str(dest / f"review-{width}.png"))
+                page.get_by_label("Position", exact=True).select_option("1")
+                assert "+0.5 ns" in page.locator("#headline").inner_text()
+                page.set_viewport_size({"width": 1440, "height": 900})
+                page.get_by_role("button", name="Pico to NeoPixel").click()
+                page.get_by_label("Filter requirements").select_option("failed")
+                assert page.locator("#rows button").count() == 2
+                page.get_by_role("button", name="Input high").click()
+                evidence = page.locator("#evidence").inner_text()
+                assert "3.15 V" in evidence and "WS61" in evidence and "RP2040" in evidence
+                with page.expect_download() as info:
+                    page.get_by_role("button", name="Export replay").click()
+                info.value.save_as(tmp_path / "output.json")
+                assert verify(read(tmp_path / "output.json"))["candidate"]["status"] == "failed"
+                page.get_by_role("button", name="Edit inputs").click()
+                field = page.get_by_label("Case JSON")
+                field.fill('{"broken":true}')
+                page.get_by_role("button", name="Recompute").click()
+                page.locator("#error").get_by_text("Expected spectrace/1", exact=False).wait_for(
+                    timeout=5000
+                )
+                data = example("sync")
+                data["board"]["fixed"]["delay_budget"] = "7 ns"
+                import json
+
+                field.fill(json.dumps(data))
+                page.get_by_role("button", name="Recompute").click()
+                page.get_by_text("−2.5 ns", exact=True).first.wait_for(timeout=5000)
+                assert not errors, errors
+                browser.close()
+        finally:
+            server.shutdown()
+            thread.join()

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import os
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -104,6 +106,27 @@ def parser():
     for field in ("id", "revision", "date", "kind"):
         p.add_argument("--" + field, required=True)
     p.add_argument("--applies", action="append", required=True)
+    p = emit(command("propose", "extract and pause for a named reviewer", "staged", "db", "thread"))
+    for flag in ("endpoint", "model", "consent"):
+        p.add_argument("--" + flag)
+    p = emit(
+        command(
+            "preview",
+            "inspect the exact model request and consent digest",
+            "staged",
+            "endpoint",
+            "model",
+        )
+    )
+    emit(
+        command("resume", "recover an interrupted review or commit decisions", "db", "thread")
+    ).add_argument("--decision")
+    emit(command("evaluate", "run local Langfuse evaluation on scored results", "results"))
+    p = emit(
+        command("refresh", "check a new artifact against a registered source", "case", "id", "file")
+    )
+    p.add_argument("--revision", required=True)
+    p.add_argument("--date", required=True)
     emit(command("add", "append a notice or a pending local document", "case", "document"))
     command("scope", "print the digests a reviewer must inspect", "case")
     p = emit(command("attest", "record extent of a completed scope review", "case", "role", "digest"))
@@ -179,6 +202,52 @@ def run(a):
                 a.file, doc_id=a.id, revision=a.revision, date=a.date, kind=a.kind, applies=a.applies
             ),
         )
+    elif cmd == "evaluate":
+        from .evaluation import experiment
+
+        save(a.output, experiment(read(a.results)))
+    elif cmd == "preview":
+        from .extract import request_material
+
+        raw, consent = request_material(read(a.staged), a.endpoint, a.model)
+        save(a.output, {"endpoint": a.endpoint, "body": raw, "consent": consent})
+    elif cmd in ("propose", "resume"):
+        from .workflow import advance
+
+        if cmd == "resume":
+            output = advance(a.db, a.thread, decision=read(a.decision) if a.decision else None)
+        else:
+            require(
+                bool(a.endpoint) == bool(a.model),
+                "Provide both endpoint and model or keep extraction local",
+            )
+            output = advance(
+                a.db,
+                a.thread,
+                staged=read(a.staged),
+                endpoint=a.endpoint,
+                model=a.model,
+                consent=a.consent,
+                key=os.environ.get("SPECTRACE_MODEL_KEY") if a.endpoint and a.consent else None,
+            )
+        save(a.output, output)
+    elif cmd == "refresh":
+        pack = validate(read(a.case))
+        doc = next((d for d in pack["documents"] if d["id"] == a.id), None)
+        require(doc is not None, "Unknown document")
+        fresh = import_document(
+            a.file,
+            doc_id=a.id,
+            revision=a.revision,
+            date=a.date,
+            kind=doc["kind"],
+            applies=doc["applies"],
+        )["document"]
+        if any(doc.get(k) != fresh[k] for k in ("sha256", "revision", "date")):
+            doc.clear()
+            doc.update(fresh)
+            pack["privacy"] = "private"
+        save(a.output, pack)
     elif cmd == "add":
         pack = read(a.case)
         doc = read(a.document)
@@ -209,15 +278,23 @@ def run(a):
 
 
 def _private(path, flags):
-    import os
-
     return os.open(path, flags, 0o600)
 
 
 def main(argv=None):
     try:
         run(parser().parse_args(argv))
-    except (Invalid, OSError, ValueError, TypeError, KeyError, IndexError, RecursionError) as exc:
+    except (
+        Invalid,
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        RecursionError,
+        ArithmeticError,
+        sqlite3.Error,
+    ) as exc:
         print(f"Cannot decide · {exc}", file=sys.stderr)
         return 2
     return 0

@@ -1,0 +1,5 @@
+SpecTrace fictional bulletin E2, revision 2, 2026-01-04
+Applies to DEMO-G12-Q5. Table 2 supersedes DEMO-G12-Q5#27.
+Symbol | Min | Typ | Max | Unit | Conditions
+Tpd | | 7 | 11.5 | ns | CL at most 35 pF
+(1) This bound covers the entire original operating envelope.

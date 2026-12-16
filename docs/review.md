@@ -1,0 +1,39 @@
+# Extraction, privacy and review
+
+The core uses only Python. For the optional workflow install `python -m pip install '.[pdf,review,eval]'`. Use a dedicated local directory with limited access. Staged pages, checkpoints, journal backups, reports and exported bundles can contain private designs. Never commit those files or upload them for comparison.
+
+## Local path
+
+```sh
+mkdir -p local
+spectrace document fixtures/notice.txt --id E2 --revision 2 --date 2026-01-04 --kind erratum --applies DEMO-G12-Q5 -o local/staged.json
+spectrace propose local/staged.json local/review.db delay-recheck -o local/proposals.json
+spectrace resume local/review.db delay-recheck -o local/recovered.json
+```
+
+LangChain composes a table parser and a proposal normalizer. PDF pages retain text and detected grids. Pipe-delimited text supports reproducible review exercises. The built-in parser recognizes simple symbol, Min/Typ/Max, unit and condition columns. Read merged cells, notes, alternate pin functions, variant splits and restrictions in the original. Missing headers, drawing-only pages and OCR gaps require transcription. Review the complete page set, including material outside the retrieved table.
+
+LangGraph stores a local SQLite checkpoint before an explicit review interrupt. An existing thread returns the previous checkpoint without extracting again. Change the source and use a fresh thread. The older checkpoint remains readable. The same decision can be retrieved again after a crash. Different answers cannot overwrite a finished thread.
+
+In a separate decision file copy the proposal digest from the returned envelope. Decide every numbered proposal and give a reason. Use `correct` with the full corrected claim to attach header, note, guard and supersession details. The additional array accepts omitted restrictions and other manually checked facts. Review coverage before setting the confirmation flag. [The round-trip test](../tests/test_review.py) gives an executable example including a stale response.
+
+```sh
+spectrace resume local/review.db delay-recheck --decision local/decision.json -o local/validated.json
+spectrace example sync -o local/position.json
+spectrace add local/position.json local/validated.json -o local/updated.json
+spectrace check local/updated.json --all
+```
+
+The accepted document still needs the position-level [scope review](input.md). For a changed PDF at an existing document ID, use `spectrace refresh CASE ID NEW_PDF --revision REV --date DATE -o local/changed.json`. Any change in the file digest, revision or date replaces the old rows with a pending source. This includes a new footnote outside every old citation. Save the original journal or replay before editing. The program has no automatic publisher feed.
+
+## Optional model extraction
+
+Only the explicit remote path sends any document content to a provider. Run `spectrace preview STAGED ENDPOINT MODEL -o local/request.json` to inspect the exact HTTPS chat-completions URL, body and digest. It makes no request. The body contains all extracted pages and tables, including whatever those pages reveal. Treat all inputs as private even if the JSON says public.
+
+After approval for those exact bytes and destination, the operator may pass `--endpoint ENDPOINT --model MODEL --consent DIGEST` to `propose`. An optional `SPECTRACE_MODEL_KEY` is used only for this explicit path. The digest covers the staged input, full URL, model and request body. Any difference blocks sending. There are no redirects or automatic retries. The consent digest is an acknowledgement, not an authentication credential. No external provider has been qualified. Tests exercise this branch against a local mock only. Reviewers must separately authorize any third-party processing under their own policies.
+
+LangSmith tracing is disabled around extraction and review. `spectrace evaluate benchmarks/results/results.json -o local/ratings.json` uses a Langfuse local experiment with tracing disabled, an offline transport and records of verdicts only. No cloud project, secret or subscription is required. It checks exact status agreement, false endorsements and evidence-qualified resolution. [The scoring plan](../benchmarks/protocol.md) explains the denominators.
+
+## What can be replayed
+
+The exported JSON contains normalized sources, file fingerprints where provided, requirements, receipts, status details, signed margins and the engine version. `spectrace replay FILE` checks the SHA-256 and reconstructs the decision without a model or framework. Match the engine version to the commit that generated the file. A digest can detect accidental changes. It provides no protection against an adversary who can replace both the input and digest. Keep independent copies of journal heads. SQLite transactions protect interrupted writes, and the hash chain covers each recorded prior event. Rebuilding a journal verifies each backup before writing to a new path.
