@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import tempfile
 import webbrowser
 from base64 import b64encode
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
+from pathlib import Path
 from secrets import compare_digest, token_urlsafe
 from urllib.parse import urlsplit
 
@@ -57,6 +59,9 @@ class Session:
 
     def __init__(self, cases):
         self.token = token_urlsafe(32)
+        # Never attach private case content to an unauthenticated root page.
+        public = all(c.get("privacy") == "public" for c in cases)
+        self.route = "/" if public else "/" + token_urlsafe(32) + "/"
         self.body = page(cases, self.token).encode()
 
     def compute(self, origin, authority, token, raw):
@@ -92,7 +97,7 @@ def handler(session):
             self.wfile.write(data)
 
         def do_GET(self):
-            if self.path != "/" or self.headers.get("Host") != self.authority:
+            if self.path != session.route or self.headers.get("Host") != self.authority:
                 return self.reply(404, b"{}")
             self.reply(200, session.body, "text/html")
 
@@ -129,8 +134,25 @@ def handler(session):
 
 
 def serve(cases, port=0, browser=True):
-    with ThreadingHTTPServer(("127.0.0.1", port), handler(Session(cases))) as server:
-        url = f"http://127.0.0.1:{server.server_port}/"
+    session = Session(cases)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", port), handler(session))
+    except PermissionError:
+        # A managed workstation may disallow listening sockets. Still allow
+        # inspection and export without weakening the loopback restriction.
+        folder = Path("local")
+        folder.mkdir(mode=0o700, exist_ok=True)
+        with tempfile.NamedTemporaryFile(
+            "w", encoding="utf-8", prefix="spectrace-", suffix=".html", dir=folder, delete=False
+        ) as f:
+            f.write(page(cases))
+        name = Path(f.name).resolve()
+        print("Loopback unavailable. Read-only report saved to", name, flush=True)
+        if browser:
+            webbrowser.open(name.as_uri())
+        return
+    with server:
+        url = f"http://127.0.0.1:{server.server_port}" + session.route
         print("SpecTrace is running at", url, flush=True)
         if browser:
             webbrowser.open(url)

@@ -290,3 +290,21 @@ def test_real_examples():
     assert row(p, "b_vilc")["margin"] == "0.05"
     p["board"]["fixed"]["b_accelerator"] = True
     assert row(p, "b_accelerator")["status"] == "failed"
+
+
+def test_extra_requirements_survive_review():
+    p = example("sync")
+    p["board"]["firmware"]["wake_deadline"] = "10 ns"
+    assert result(p)["status"] == "unknown"
+    p = example("sync")
+    p["documents"][1]["new_restriction"] = "Unsafe when disabled"
+    assert result(p)["status"] == "unknown"
+    p = example("sync")
+    p["board"]["connections"]["5"]["net"] = "GND"
+    assert result(p)["status"] != "supported"
+
+
+def test_pixel_period_consistency():
+    p = example("pixel-shifted")
+    p["board"]["firmware"]["t0h"] = "310 ns"
+    assert "bit period" in row(p, "inventory")["detail"]

@@ -69,3 +69,48 @@ def test_equivalent_all_transitions():
             p = example(after)
             assert canonical(incremental(p, prior)[0]) == canonical(evaluate(p))
         assert verify(seal(replay(example(before)))) == prior
+
+
+def test_interleaved_revisions_and_freshness(tmp_path):
+    from spectrace.replay import against
+
+    path = tmp_path / "multi.db"
+    record(path, example("sync"))
+    record(path, example("control"))
+    assert record(path, example("corrected"))["position"] == 2
+    events = history(path, "sync")
+    out = tmp_path / "recovered.db"
+    restore(out, [e["bundle"] for e in events])
+    assert history(out, "sync") == events
+    r = against(events[0]["bundle"], example("corrected"))
+    assert r["invalidated"] == ["candidate"] and r["retained"] == ["incumbent"]
+    assert r["historical"]["endorsed"] and not r["current"]["endorsed"]
+    with pytest.raises(Invalid):
+        against(events[1]["bundle"], example("control"))
+
+
+def test_pinned_archive(tmp_path):
+    from spectrace.replay import backup
+
+    p = tmp_path / "journal"
+    record(p, example("sync"))
+    old = backup(history(p, "sync"))
+    last = record(p, example("corrected"))
+    new = backup(history(p, "sync"))
+    with pytest.raises(Invalid):
+        restore(tmp_path / "stale", old, expected=last["head"])
+    altered = deepcopy(new["payload"])
+    altered["entries"].reverse()
+    with pytest.raises(Invalid):
+        restore(tmp_path / "swapped", seal(altered))
+    assert restore(tmp_path / "current", new, expected=last["head"])["sync"] == last["head"]
+
+
+def test_earlier_engine_is_archived(tmp_path):
+    p = example("sync")
+    frozen = replay(p)
+    frozen["engine"] = "0.0.1"
+    target = tmp_path / "restored"
+    restore(target, [seal(frozen)])
+    assert history(target, "sync")[0]["bundle"]["payload"] == frozen
+    assert record(target, p)["work"]["recomputed"] == ["incumbent", "candidate"]

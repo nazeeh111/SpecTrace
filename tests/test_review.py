@@ -209,3 +209,17 @@ def test_actual_pdf(tmp_path):
     )
     assert "11.5" in data["pages"][0]["text"]
     assert extract_tables(data["pages"])[0]["value"] == "11.5 ns"
+
+
+def test_unruled_table_and_uncited_warning():
+    from spectrace.layout import flags
+
+    pg = {
+        "page": 4,
+        "text": "Electrical Characteristics\nParameter              MIN      TYP       MAX   UNIT\nVDD     Supply         1.65     1.8       1.95  V\n(1) Check start-up.\nThis variant does not\nsupport stretching.",
+    }
+    proposals = extract_tables([pg])
+    assert [x["value"] for x in proposals] == ["1.65 V", "1.8 V", "1.95 V"]
+    assert proposals[-1]["cite"]["notes"] == ["(1) Check start-up."]
+    assert flags([pg])[0]["line"] == 5
+    assert flags([{"page": 2, "text": ""}])[0]["line"] == 0

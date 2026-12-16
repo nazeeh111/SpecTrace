@@ -14,7 +14,7 @@ from .demo import NAMES, citation, drill, example
 from .engine import evaluate
 from .evidence import review, scope_id, validate
 from .imports import assemble, import_board, import_document, pio_pulses
-from .replay import history, record, replay, restore, seal, verify
+from .replay import against, backup, history, record, replay, restore, seal, verify
 
 
 def margin(row):
@@ -85,9 +85,12 @@ def parser():
     p.add_argument("--parent", help="expected journal head hash or 'new'")
     p = command("replay", "verify digest and recompute without a model", "bundle")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--against", type=Path, help="Test a historical decision against a current case")
     p = command("history", "list or back up earlier decisions", "journal", "case_id")
     p.add_argument("--backup", type=Path)
-    command("recover", "rebuild a new journal from replay backup", "backup", "journal")
+    command("recover", "rebuild a new journal from replay backup", "backup", "journal").add_argument(
+        "--head"
+    )
     p = emit(command("netlist", "read a KiCad PCB, XML netlist or connection CSV", "file", "ref"))
     p.add_argument("--roles", type=Path)
     emit(command("pio", "derive pulse widths for the Pico example loop", "file", "rate"))
@@ -174,8 +177,24 @@ def run(a):
                 save(a.export, seal(replay(pack)))
         else:
             bundle = read(a.bundle)
-            result = verify(bundle)
-            pack = bundle["payload"]["case"]
+            if a.against:
+                pack = read(a.against)
+                report = against(bundle, pack)
+                if a.json:
+                    print(canonical(report))
+                    return
+                print(
+                    "Invalidated",
+                    ", ".join(report["invalidated"]) or "none",
+                    "· retained",
+                    ", ".join(report["retained"]) or "none",
+                )
+                result = report["current"]
+            else:
+                result = verify(bundle)
+                pack = bundle["payload"]["case"]
+                if not a.json:
+                    print("Historical result · supply --against CASE to check current support")
         if a.json:
             print(canonical(result))
         else:
@@ -183,12 +202,22 @@ def run(a):
     elif cmd == "history":
         entries = history(a.journal, a.case_id)
         if a.backup:
-            save(a.backup, [x["bundle"] for x in entries])
+            save(a.backup, backup(entries))
         for event in entries:
+            saved = event["bundle"]["payload"]
+            if saved["engine"] != __version__:
+                print(
+                    event["position"],
+                    event["head"],
+                    "Archived · use engine",
+                    saved["engine"],
+                    "to replay",
+                )
+                continue
             decision = verify(event["bundle"])["candidate"]
             print(event["position"], event["head"], decision["status"], margin(decision["limiting"]))
     elif cmd == "recover":
-        print(canonical(restore(a.journal, read(a.backup))))
+        print(canonical(restore(a.journal, read(a.backup), expected=a.head)))
     elif cmd == "netlist":
         save(a.output, import_board(a.file, a.ref, read(a.roles) if a.roles else None))
     elif cmd == "pio":
@@ -283,7 +312,8 @@ def _private(path, flags):
 
 def main(argv=None):
     try:
-        run(parser().parse_args(argv))
+        args = list(sys.argv[1:] if argv is None else argv)
+        run(parser().parse_args(args or ["app"]))
     except (
         Invalid,
         OSError,

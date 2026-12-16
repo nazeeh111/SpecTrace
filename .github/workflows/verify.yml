@@ -31,12 +31,16 @@ jobs:
           spectrace demo --out local/replay
           spectrace replay local/replay/after.replay.json
           spectrace report -o local/report.html
+          python tools/clean_check.py spectrace
+          python tools/package.py
+          python tools/clean_check.py python "$PWD/dist/SpecTrace-0.2.0.pyz"
           python benchmarks/score.py --output local/scoring
           spectrace evaluate local/scoring/results.json -o local/scores.json
           python -m pytest --override-ini=pythonpath= -q --tb=short -rs
       - name: Test a public TI PDF in scratch space
         run: |
-          python tools/check_ti.py "$RUNNER_TEMP"
+          python tools/check_ti.py "$RUNNER_TEMP" --archive
+          python tools/verify_pixel.py --fetch
       - uses: actions/upload-artifact@v4
         if: always()
         with:

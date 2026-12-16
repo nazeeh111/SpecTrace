@@ -21,7 +21,7 @@ def seal(payload):
     return {"payload": payload, "sha256": digest(payload)}
 
 
-def verify(bundle):
+def _unseal(bundle):
     require(
         isinstance(bundle, dict)
         and set(bundle) == {"payload", "sha256"}
@@ -29,6 +29,19 @@ def verify(bundle):
         "Replay digest mismatch",
     )
     payload = bundle["payload"]
+    require(
+        isinstance(payload, dict)
+        and set(payload) == {"engine", "case", "result"}
+        and isinstance(payload["engine"], str)
+        and isinstance(payload["case"], dict)
+        and isinstance(payload["result"], dict),
+        "Malformed replay",
+    )
+    return payload
+
+
+def verify(bundle):
+    payload = _unseal(bundle)
     require(payload.get("engine") == __version__, "Install the recorded engine version to replay")
     rebuilt = evaluate(payload["case"])
     require(canonical(rebuilt) == canonical(payload["result"]), "Recorded verdict does not recompute")
@@ -82,15 +95,18 @@ def _db(path):
 
 def _events(db, case_id):
     last = None
-    for pos, parent, sha, body in db.execute(
-        "SELECT position,parent,hash,body FROM journal WHERE id=? ORDER BY position", (case_id,)
+    for rev, (pos, parent, sha, body) in enumerate(
+        db.execute(
+            "SELECT position,parent,hash,body FROM journal WHERE id=? ORDER BY position", (case_id,)
+        ),
+        1,
     ):
         event = loads(body)
         require(
             event["case"]["id"] == case_id and parent == last and digest([last, event]) == sha,
             f"Damaged history at revision {pos}",
         )
-        yield pos, sha, event
+        yield rev, sha, event
         last = sha
 
 
@@ -110,11 +126,11 @@ def record(path, pack, *, expected=None):
         event = {"case": pack, "result": result, "engine": __version__}
         if not old or canonical(old) != canonical(event):
             sha = digest([parent, event])
-            cur = db.execute(
+            db.execute(
                 "INSERT INTO journal(id,parent,hash,body) VALUES(?,?,?,?)",
                 (pack["id"], parent, sha, canonical(event)),
             )
-            position = cur.lastrowid
+            position = len(previous) + 1
         else:
             sha = parent
         return {"position": position, "head": sha, "work": work, "result": result}
@@ -129,14 +145,45 @@ def history(path, case_id):
         ]
 
 
-def restore(path, bundles):
-    """Rebuild into a new journal from verified replays, with one transaction."""
+def backup(entries):
+    """A self-contained archive with continuity proofs, including the trusted head to pin."""
+    require(entries, "No journal entries")
+    return seal({"format": "spectrace/journal-1", "head": entries[-1]["head"], "entries": entries})
+
+
+def restore(path, bundles, *, expected=None):
+    """Rebuild a new journal atomically. Never reuse a result produced by another engine."""
     require(not Path(path).exists(), "Recovery needs a new path")
+    if isinstance(bundles, dict):
+        require(digest(bundles.get("payload")) == bundles.get("sha256"), "Archive digest mismatch")
+        archive = bundles["payload"]
+        require(
+            archive.get("format") == "spectrace/journal-1" and archive["entries"], "Invalid archive"
+        )
+        previous = None
+        cases = set()
+        for i, entry in enumerate(archive["entries"], 1):
+            event = _unseal(entry["bundle"])
+            cases.add(event["case"]["id"])
+            previous = digest([previous, event])
+            require(
+                entry["head"] == previous and entry["position"] == i and len(cases) == 1,
+                "Broken revision chain",
+            )
+        require(
+            archive["head"] == previous and (expected is None or previous == expected),
+            "Restore head differs from the pinned revision",
+        )
+        bundles = [entry["bundle"] for entry in archive["entries"]]
+    else:
+        require(expected is None, "Pinned recovery requires a journal archive")
     require(isinstance(bundles, list) and bundles, "Empty recovery set")
     events = []
     for bundle in bundles:
-        verify(bundle)
-        events.append(bundle["payload"])
+        event = _unseal(bundle)
+        if event["engine"] == __version__:
+            verify(bundle)
+        events.append(event)
     heads = {}
     with _db(path) as db:
         require(
@@ -151,3 +198,16 @@ def restore(path, bundles):
                 (case_id, parent, heads[case_id], canonical(event)),
             )
     return heads
+
+
+def against(bundle, current):
+    """Verify a historical computation and assess its currency separately."""
+    old = verify(bundle)
+    require(bundle["payload"]["case"]["id"] == current["id"], "Select the same case ID")
+    now, work = incremental(current, old)
+    return {
+        "historical": old,
+        "current": now,
+        "invalidated": work["recomputed"],
+        "retained": work["reused"],
+    }

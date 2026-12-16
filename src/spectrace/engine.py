@@ -98,6 +98,15 @@ def pin_map(board):
             nets[net] = set(peers)
             same_net = net_roles.setdefault(net, set())
             same_net.add(role)
+            supply = {"VCC", "VDD", "VCCA", "VCCB", "AVDD", "DVDD", "V+"}
+            grounds = {"0V", "GND", "VSS", "AGND", "DGND", "V-"}
+            require(
+                not (
+                    (role.upper() in supply and net.upper() in grounds)
+                    or (role.upper() in grounds and net.upper() in supply)
+                ),
+                f"Power pin {pin} on {net}",
+            )
             require(
                 not (
                     same_net & {"VSS", "GND", "AGND", "DGND", "V-"}
@@ -262,6 +271,71 @@ def _mode(pack, part, mode):
     require(isinstance(profile, str) and profile in PROFILES, "Missing or unsupported position profile")
     ctx = {**board.get("fixed", {}), **board.get("firmware", {}), **mode}
     ev = Evidence(pack, part, ctx)
+    # Additional requirements must never silently disappear on receipt renewal.
+    used = {d.field for d in PROFILES[profile]}
+    aux = {"name"}
+    for side in BUS_SIDES.get(profile, ()):
+        aux.update(
+            {
+                side + "bus_leak",
+                side + "pullup",
+                side + "capacitance",
+                side + "receiver_high",
+                "rise_window",
+            }
+        )
+    if profile == "pixel":
+        aux.update({"drive_setting", "bank_load", "iovdd", "vss", "at_rails"})
+
+    def references(obj):
+        if isinstance(obj, dict):
+            if isinstance(obj.get("of"), str):
+                aux.add(obj["of"])
+            if isinstance(obj.get("when"), dict):
+                aux.update(obj["when"])
+            for v in obj.values():
+                references(v)
+        if isinstance(obj, list):
+            for v in obj:
+                references(v)
+
+    references(ctx)
+    for fact, _, _ in ev.rows.values():
+        references(fact)
+    extra = (ctx.keys() - used - aux) | (board.get("firmware", {}).keys() - used)
+    extra.update(
+        board.keys()
+        - {
+            "bindings",
+            "bom",
+            "connections",
+            "firmware",
+            "fixed",
+            "footprint",
+            "modes",
+            "netlist_sha256",
+            "profile",
+            "ref",
+        }
+    )
+    if extra:
+        ev.problems.append("Unmapped board inputs · " + ", ".join(sorted(extra)))
+    if board.get("bindings", {}).keys() - {d.field for d in PROFILES[profile] if d.unit}:
+        ev.problems.append("Unmapped source binding")
+    if profile in BUS_SIDES and ctx.get("b_accelerator") is True:
+        ev.problems.append("An active accelerator requires a separate edge model")
+    if profile == "pixel":
+        try:
+            rate = board_value(ctx, "rate", "kHz")
+            require(rate.lo > 0, "Bit rate must be positive")
+            for bit in ("t0", "t1"):
+                width = board_value(ctx, bit + "h", "ns") + board_value(ctx, bit + "l", "ns")
+                require(
+                    width.lo <= 10**6 / rate.hi and width.hi >= 10**6 / rate.lo,
+                    "Pulse bounds cannot cover the declared bit period for " + bit,
+                )
+        except Invalid as exc:
+            ev.problems.append(str(exc))
     current = mode["name"]
     rows = []
     for ref, (claim, doc, state) in ev.rows.items():
@@ -328,7 +402,7 @@ def priority(row):
     return (
         RANK[row["status"]],
         0 if row["key"] == "ban" and row["status"] != "supported" else 1,
-        F(row.get("relative", "1000000")),
+        (-1 if row["status"] == "failed" else 1) * F(row.get("relative", "1000000")),
         row["key"],
         row["mode"],
     )
@@ -353,6 +427,8 @@ def _counterexample(pack, part, limiting, rows):
         c for c in (mode, board.get("firmware", {}), board.get("fixed", {}), board) if field in c
     )
     note = limiting["boundary"]
+    if status == "failed" and len(blocked) > 1:
+        return f"{note} for this check alone · {len(blocked) - 1} other checks block endorsement"
 
     def uses(x):
         if isinstance(x, dict):

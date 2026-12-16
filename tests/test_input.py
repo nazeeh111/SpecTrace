@@ -115,3 +115,21 @@ def test_report_and_local(tmp_path):
         session.compute(origin, host, "wrong", raw)
     with pytest.raises(Invalid):
         session.compute(origin, host, session.token, b"{}")
+
+
+def test_no_listener_fallback(tmp_path, monkeypatch):
+    from spectrace import app
+
+    monkeypatch.chdir(tmp_path)
+
+    def denied(*args):
+        raise PermissionError()
+
+    monkeypatch.setattr(app, "ThreadingHTTPServer", denied)
+    p = example("corrected")
+    p["privacy"] = "private"
+    assert Session([p]).route != "/"
+    app.serve([p], browser=False)
+    files = list((tmp_path / "local").glob("spectrace-*.html"))
+    assert len(files) == 1 and "E1#1" in files[0].read_text()
+    assert files[0].stat().st_mode & 0o077 == 0

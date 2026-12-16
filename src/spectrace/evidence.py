@@ -175,6 +175,26 @@ def document_problem(doc):
         ("https://", "fixture:", "local:")
     ):
         return "Missing source locator"
+    if doc.keys() - {
+        "id",
+        "kind",
+        "date",
+        "revision",
+        "applies",
+        "status",
+        "rows",
+        "source",
+        "sha256",
+        "disposition",
+        "review_record",
+        "title",
+        "manufacturer",
+    }:
+        return "Unclassified document fields require review"
+    if doc.get("source", "").startswith("local:") and doc.get("source") != "local:" + str(
+        doc.get("sha256", "")
+    ):
+        return "Local source must be bound to its byte hash"
     if doc.get("status") != "validated":
         return "Pending document review"
     if not doc.get("rows") and not nonempty(doc.get("disposition")):

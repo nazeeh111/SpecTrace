@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 from .codec import Invalid, canonical, digest, loads, nonempty, require
 from .evidence import located
+from .layout import aligned, flags
 
 ALIASES = {
     "VIH": "vih",
@@ -89,14 +90,17 @@ def _cells(grid, page, title):
 def extract_tables(pages):
     claims = []
     for page in pages:
+        start = len(claims)
         grids = page.get("tables", [])
         for i, table in enumerate(grids, 1):
             claims.extend(_cells(table, page["page"], f"Grid {i}"))
-        if not grids:
+        if len(claims) == start:
             rows = [
                 line.strip().strip("|").split("|") for line in page["text"].splitlines() if "|" in line
             ]
             claims.extend(_cells(rows, page["page"], "Delimited table"))
+        if len(claims) == start:
+            claims.extend(aligned(page, normalize_symbol))
     return claims
 
 
@@ -211,6 +215,7 @@ def extract(staged, *, endpoint=None, model=None, consent=None, key=None):
         "document": deepcopy(staged["document"]),
         "source": digest(staged),
         "proposals": proposals,
+        "review_flags": flags(staged["pages"]),
         "provider": endpoint or "local",
         "model": model if endpoint else None,
     }
