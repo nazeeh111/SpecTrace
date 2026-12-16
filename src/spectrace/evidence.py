@@ -300,7 +300,7 @@ class Evidence:
                     self.problems.append(f"{ref} · Unknown requirement {key}")
                     continue
                 if (
-                    doc["kind"] in ("board", "firmware", "notice")
+                    doc["kind"] in ("board", "firmware")
                     and key != "ban"
                     and not key.startswith("board.")
                 ):
@@ -374,4 +374,6 @@ class Evidence:
         val, rel, _ = possible[0]
         if any(x != val or r != rel for x, r, _ in possible[1:]):
             raise Gap(f"Conflicting applicable claims for {key}", refs, "conflicting")
+        if all(self.rows[ref][1]["kind"] == "notice" for ref in refs):
+            raise Gap(f"Notice alone cannot establish {key}", refs)
         return Fact(val, refs, rel)

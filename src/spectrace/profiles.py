@@ -132,8 +132,6 @@ FW_FIELDS = {
     "registers",
     "commands",
     "sample_rate",
-    "acquisition",
-    "conversion",
     "bits",
     "order",
     "reset",
