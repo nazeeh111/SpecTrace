@@ -111,7 +111,16 @@ def audit(dist):
             "Unexpected prior review",
         )
     html = artifacts[3].read_text(encoding="utf-8")
-    script = re.search(r'<script type="application/json" id="data"[^>]*>(.*?)</script>', html, re.DOTALL)
+    # Preserve a fresh CSP nonce while permitting cross-build content checks.
+    nonce = re.search(r'<script nonce="([A-Za-z0-9_-]+)">', html)
+    require(nonce is not None and html.count(nonce[1]) == 5, "Incomplete viewer content policy")
+    print(
+        "Viewer normalized SHA256",
+        sha256(html.replace(nonce[1], "NORMALIZED-NONCE").encode()).hexdigest(),
+    )
+    script = re.search(
+        r'<script type="application/json" id="data"[^>]*>(.*?)</script>', html, re.DOTALL
+    )
     require(script, "Missing viewer state")
     data = json.loads(script.group(1))
     require(data["token"] == "" and len(data["cases"]) == len(NAMES), "Viewer must be offline")
