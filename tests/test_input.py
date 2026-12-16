@@ -323,3 +323,14 @@ def test_from_blank_position(profile, tmp_path):
         session.compute(
             "http://" + host, host, session.token, canonical(disposition).encode(), "/attest"
         )
+
+
+def test_cli_distinguishes_printed_and_pdf_pages(tmp_path, capsys):
+    case = tmp_path / "pixel.json"
+    save(case, example("pixel"))
+    assert main(["check", str(case), "--all"]) == 0
+    text = capsys.readouterr().out
+    assert "PDF page 593" in text and "#page=593" in text and "p. 592" in text
+    save(case, example("corrected"))
+    assert main(["check", str(case)]) == 0
+    assert "replaces DEMO-G12-Q5#27" in capsys.readouterr().out

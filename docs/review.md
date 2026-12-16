@@ -66,6 +66,16 @@ The exported JSON contains normalized sources, file fingerprints where provided,
 
 ## Reopening and recovering reviews
 
+The [public replay archive](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/SpecTrace-0.2.0-replay.zip) contains 11 standalone decisions and three ordered U4 journal entries. After checking the asset against the release checksums, extract it into a fresh directory and use the installed command there. This reference head is separate from the archive.
+
+```sh
+spectrace recover trigger-journal.json restored.db --head d2706b3447fa3e86ad2bdabccaa8ad9413981f5b21cb30cbd0eee69658fdc984
+spectrace history restored.db sync
+spectrace replay corrected.replay.json
+```
+
+The expected progression is supported, unknown while E1 is pending and failed after review. On the final entry the 10 ns budget falls 1.5 ns short.
+
 `spectrace replay original.json --against current.json` checks the old proof, compares full input scopes including uncited material and computes the current decision. Historical verification by itself establishes the result on the saved snapshot only. A stale scope invalidates the relevant role even if no previously cited row changed.
 
 The journal numbers revisions per position. Its backup includes ordered envelopes and the final head. For recovery, compare an independently retained head using `spectrace recover backup.json restored.db --head SHA256`. A different head, reordered record, invalid hash or irreproducible current-engine decision stops recovery. Older-engine envelopes remain archival records. Reproduce them with their original version before relying on the old result.

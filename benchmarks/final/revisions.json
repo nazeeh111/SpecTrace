@@ -1,0 +1,2939 @@
+{
+  "cases": {
+    "station01": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D33#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.enable"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.function"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.polarity"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Panel.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Panel.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Rack.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Rack.vdd"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/footprint"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/ref"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/1"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/10"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/10/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/10/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/10/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/2"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/3"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/4"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/5"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/6"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/7"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/7/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/7/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/7/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/8"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/8/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/8/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/8/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/9"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/9/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/9/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/9/peers"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/revision"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/source"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/date"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/status"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/page"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/table"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/row"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/column"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/header"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/notes"
+      }
+    ],
+    "station02": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#31"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#32"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#33"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#34"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#35"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#36"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#37"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#38"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#39"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#40"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M28#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.bit_order"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.config_words"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.cs"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.edge"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.hold"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.image"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.io_map"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.sck_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.sck_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.setup"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.spi_mode"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.transfer_mode"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.word"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Desk.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Desk.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.vdd"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/footprint"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/ref"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/1"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/2"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/3"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/4"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/5"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/6"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/peers"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/revision"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/source"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/date"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/status"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/page"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/table"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/row"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/column"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/header"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/notes"
+      }
+    ],
+    "station12": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#31"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#32"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#33"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#34"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#35"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#36"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#37"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#38"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#39"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#40"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M62#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.bit_order"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.config_words"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.cs"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.edge"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.hold"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.image"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.io_map"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.sck_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.sck_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.setup"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.spi_mode"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.transfer_mode"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.word"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Desk.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Desk.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.vdd"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/footprint"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/ref"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/1"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/2"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/3"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/4"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/5"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/6"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/peers"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/revision"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/source"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/date"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/status"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/page"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/table"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/row"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/column"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/header"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/notes"
+      }
+    ],
+    "station14": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#31"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "D59#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.enable"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.function"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.polarity"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Panel.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Panel.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Rack.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Rack.vdd"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/footprint"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/ref"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/1"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/10"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/10/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/10/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/10/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/2"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/3"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/4"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/5"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/6"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/7"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/7/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/7/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/7/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/8"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/8/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/8/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/8/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/9"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/9/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/9/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/9/peers"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/revision"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/source"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/date"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/status"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/page"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/table"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/row"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/column"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/header"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/notes"
+      }
+    ],
+    "station15": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#31"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#32"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#33"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#34"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#35"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#36"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#37"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#38"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#39"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#40"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "M67#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.bit_order"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.config_words"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.cs"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.edge"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.hold"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.image"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.io_map"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.sck_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.sck_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.setup"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.spi_mode"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.transfer_mode"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.word"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Desk.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Desk.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.vdd"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/footprint"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/ref"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/1"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/1/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/2"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/2/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/3"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/3/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/4"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/4/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/5"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/5/peers"
+      },
+      {
+        "kind": "package",
+        "outcome": "failed",
+        "removed": "board/connections/6"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/net"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/role"
+      },
+      {
+        "kind": "package",
+        "outcome": "unknown",
+        "removed": "board/connections/6/peers"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/revision"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/source"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/date"
+      },
+      {
+        "kind": "document",
+        "outcome": "unknown",
+        "removed": "documents/1/status"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/page"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/table"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/row"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/column"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/header"
+      },
+      {
+        "kind": "citation",
+        "outcome": "unknown",
+        "removed": "documents/1/rows/8/cite/notes"
+      }
+    ]
+  },
+  "summary": {
+    "categories": {
+      "citation": 30,
+      "document": 20,
+      "evidence": 181,
+      "input": 170,
+      "package": 167
+    },
+    "checks": 568,
+    "false_endorsements": 0,
+    "positive_controls": 5,
+    "statuses": {
+      "failed": 38,
+      "unknown": 530
+    }
+  },
+  "transition": {
+    "board": "0614ac02e7782752bb138940055015281b56b372cb8824fa81f032a4e5b3b062",
+    "full": "e002abb0808e4f6727ebefa2089e88096fccfabc62989082e053bc5092de7194",
+    "readings": [
+      {
+        "decision": "7ea684d70552e9d10ed3d198c1bc58f3eea297c2f0788317f2809c40aa669d18",
+        "id": "station01",
+        "status": "supported",
+        "witnesses": {
+          "first": {
+            "key": "voh",
+            "margin": "0.005",
+            "mode": "Panel",
+            "refs": [
+              "D33#22"
+            ],
+            "status": "supported",
+            "unit": "V"
+          },
+          "second": {
+            "key": "voh",
+            "margin": "0.005",
+            "mode": "Panel",
+            "refs": [
+              "D33#22"
+            ],
+            "status": "supported",
+            "unit": "V"
+          }
+        }
+      },
+      {
+        "decision": "e002abb0808e4f6727ebefa2089e88096fccfabc62989082e053bc5092de7194",
+        "id": "station09",
+        "status": "failed",
+        "witnesses": {
+          "first": {
+            "key": "voh",
+            "margin": "-0.01",
+            "mode": "Panel",
+            "refs": [
+              "D33E#1"
+            ],
+            "status": "failed",
+            "unit": "V"
+          },
+          "second": {
+            "key": "voh",
+            "margin": "-0.01",
+            "mode": "Panel",
+            "refs": [
+              "D33E#1"
+            ],
+            "status": "failed",
+            "unit": "V"
+          }
+        }
+      }
+    ],
+    "stale_receipt_endorsed": false,
+    "work": {
+      "recomputed": [
+        "candidate"
+      ],
+      "reused": [
+        "incumbent"
+      ]
+    }
+  }
+}

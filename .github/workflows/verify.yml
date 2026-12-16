@@ -42,6 +42,7 @@ jobs:
           spectrace evaluate benchmarks/confirmation/results.json -o local/confirmation-experiment.json
           python benchmarks/omissions.py --check
           python benchmarks/stress.py --check
+          python benchmarks/revisions.py --check
           python tools/trace.py --check
           python benchmarks/compare.py --check
           spectrace evaluate benchmarks/comparisons/balanced/results.json -o local/experiment.json

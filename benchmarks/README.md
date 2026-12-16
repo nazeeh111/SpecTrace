@@ -14,6 +14,12 @@
 
 Both independent readings are by Codex, without a human engineer or bench. The first took about 26 minutes including the ledger. The second took about 21 minutes including documentation. The TI text, limits and suffixes were checked. The second reader could not visually verify the package drawings. The four commercial cases cannot support a positive conclusion. The sample does not estimate deployment error rates or human performance.
 
+### Independent correction and omissions
+
+The two reviewers gave the same output-high witnesses in [station01](final/cases/station01.json) and [station09](final/cases/station09.json). On the unchanged panel the decoder's high-level margin moved from **+5 mV** at D33#22 to **−10 mV** at D33E#1. The [incremental update](final/revisions.json) recomputed the replacement, retained the installed device and matched the full decision byte for byte. Reusing the old receipt could not endorse the correction.
+
+The same [revision check](revisions.py) then challenged the five new supported controls, removing 181 guarantees, 170 board or firmware fields, 167 connection or package items, 20 source metadata fields and 30 citation fields. All **568** omissions blocked support, with 530 unknown and 38 failed. These probes were generated after reference disclosure. Across this and the two [earlier batches](#omission-stress-test), all **1,933** release probes blocked support. That total comprises 1,809 unknowns and 124 failures. There are 17 distinct fictional positive controls. The probes are dependent and add no new families.
+
 ## Earlier evaluations
 
 **First exposure to seven new families gave 29/30 evidence-qualified resolutions and zero false endorsements.** The 42 positions include 35 where an endorsement would be wrong and seven fully supported cases. Every supported reference comes from a closed fictional specification. These data cannot establish positive accuracy for commercial parts, an industry-wide error rate, or hardware qualification.
@@ -64,7 +70,7 @@ These are post-disclosure mutations. They test omission handling with a **fresh*
 
 The expanded probes contain 186 lost guarantees, 177 input gaps, 380 package and connection omissions, 22 missing passive-bus inputs, 48 source metadata omissions and 72 missing citation fields. [The initial run](results/stress.json) caught a false endorsement in [cf-09](confirmation/cases/cf-09.json). Losing the 26.1 ns replacement **and its replacement link** let the old 25 ns limit become authoritative again. [The repair](https://github.com/nazeeh111/SpecTrace/commit/2d35da3c064d36330d0df2d50caa10a436dd5f5c) requires an eligible guarantee in each applicable bulletin that addresses a requested limit. The old value cannot settle an incomplete correction. A real guarantee and typical column may coexist.
 
-The [expanded rerun](results/stress-repaired.json) changed only that result to unknown. In the [original run](results/omissions.json) a different lost converter correction in rs-r9 had been counted as failed. The [original-suite rerun](results/omissions-repaired.json) now marks it unknown. Neither result endorses the converter. The repaired total is 1,279 unknown and 86 failed. The [pre-repair checkout](https://github.com/nazeeh111/SpecTrace/commit/8e450a88ff60e1c32f68301335c49cd19ed66642) retains the failing check. These mutations add no independent families and cannot detect a notice completely absent from all input and history.
+The [expanded rerun](results/stress-repaired.json) changed only that result to unknown. In the [original run](results/omissions.json) a different lost converter correction in rs-r9 had been counted as failed. The [original-suite rerun](results/omissions-repaired.json) now marks it unknown. Neither result endorses the converter. These first two repaired batches total 1,279 unknown and 86 failed. The [pre-repair checkout](https://github.com/nazeeh111/SpecTrace/commit/8e450a88ff60e1c32f68301335c49cd19ed66642) retains the failing check. These mutations add no independent families and cannot detect a notice completely absent from all input and history.
 
 ## Model review on the same evidence
 
@@ -99,6 +105,7 @@ From a checkout with SpecTrace installed, run the following without network or m
 python benchmarks/score.py --check
 python benchmarks/confirm.py --check
 python benchmarks/confirm.py --final --check
+python benchmarks/revisions.py --check
 python benchmarks/omissions.py --check
 python benchmarks/stress.py --check
 python benchmarks/compare.py --check

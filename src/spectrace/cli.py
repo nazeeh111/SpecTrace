@@ -52,9 +52,19 @@ def describe(pack, result, all_rows=False):
                     text += (
                         f" · p. {c['page']} · {c['table']} · {c['row']} / {c['column']} · {c['header']}"
                     )
+                    if c.get("pdf_page", c["page"]) != c["page"]:
+                        text += f" · PDF page {c['pdf_page']}"
                     if c["notes"]:
                         text += " · " + " / ".join(c["notes"])
+                    if info.get("replaces"):
+                        text += " · replaces " + info["replaces"]
                 print(text)
+                if isinstance(info.get("source"), str) and info["source"].startswith("https://"):
+                    loc = info.get("cite", {})
+                    page = loc.get("pdf_page", loc.get("page"))
+                    print("      " + info["source"] + (f"#page={page}" if page else ""))
+                if all_rows and info.get("sha256"):
+                    print("      SHA-256 " + info["sha256"])
 
 
 def parser():

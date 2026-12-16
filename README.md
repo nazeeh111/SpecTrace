@@ -24,10 +24,10 @@ python3 SpecTrace-0.2.0.pyz app
 
 The [offline viewer](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/SpecTrace-0.2.0.html) opens in a browser without Python. The [replay collection](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/SpecTrace-0.2.0-replay.zip) includes a recoverable journal. Check the [SHA-256 manifest](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/SHA256SUMS) before opening downloads.
 
-For an installed command and the source, run the following.
+To install the downloaded wheel offline in your active Python environment, run `python3 -m pip install --no-index --no-deps ./spectrace-0.2.0-py3-none-any.whl`. Then run `spectrace app`. To build the command from the tagged source, use the following.
 
 ```sh
-git clone https://github.com/nazeeh111/SpecTrace.git
+git clone --branch v0.2.0 https://github.com/nazeeh111/SpecTrace.git
 cd SpecTrace
 python3 -m venv .venv
 . .venv/bin/activate
@@ -71,7 +71,7 @@ Install optional tools with `python -m pip install '.[pdf,review,eval]'`. [LangC
 
 The original evaluator made **zero false endorsements** on 42 positions across seven previously unseen families. It resolved **29 of 30** decidable cases with both the evidence and signed margin checked. The public-device subset scored 9/10 on decidable cases. All seven positive cases were synthetic. No independent human benchmark was performed. The repaired rerun reached 30/30 on the disclosed cases.
 
-The next 18 fresh cases yielded **14/14** decidable resolutions with zero false endorsements. A separate expanded omission test found one unsafe fallback to a prior datasheet. [The regression and repair](benchmarks/README.md#omission-stress-test) remain public. The repaired evaluator blocked **1,365/1,365** omissions.
+The next 18 fresh cases yielded **14/14** decidable resolutions with zero false endorsements. A separate expanded omission test found one unsafe fallback to a prior datasheet. [The regression and repair](benchmarks/README.md#omission-stress-test) remain public. The release blocked **1,933/1,933** omissions across 17 fictional controls. An [independently checked correction](benchmarks/README.md#independent-correction-and-omissions) also reversed support at +5 mV to failure at −10 mV.
 
 Read the [independent AI review passes, errors, costs, model comparison and 168 incremental checks](benchmarks/README.md). Neither small-model baseline resolved a decidable case with proof. No model can issue a verdict.
 
@@ -86,6 +86,7 @@ python benchmarks/compare.py --check
 python benchmarks/omissions.py --check
 python benchmarks/confirm.py --check
 python benchmarks/confirm.py --final --check
+python benchmarks/revisions.py --check
 python benchmarks/stress.py --check
 ```
 
