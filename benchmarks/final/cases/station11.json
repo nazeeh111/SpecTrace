@@ -1,0 +1,1078 @@
+{
+  "format": "spectrace/1",
+  "id": "station11",
+  "title": "Bank select decoder",
+  "privacy": "public",
+  "incumbent": "FICT-D21-FD10-S1-L07",
+  "candidate": "FICT-D51-FD10-S1-L27",
+  "board": {
+    "ref": "U14",
+    "profile": "logic",
+    "footprint": "FD-10/0.50",
+    "connections": {
+      "1": {
+        "role": "A0",
+        "net": "ROW0",
+        "peers": [
+          "CTL.9"
+        ]
+      },
+      "2": {
+        "role": "A1",
+        "net": "ROW1",
+        "peers": [
+          "CTL.10"
+        ]
+      },
+      "3": {
+        "role": "EN",
+        "net": "STROBE",
+        "peers": [
+          "CTL.11",
+          "R3.2"
+        ]
+      },
+      "4": {
+        "role": "NC",
+        "net": "NC",
+        "peers": []
+      },
+      "5": {
+        "role": "GND",
+        "net": "COM",
+        "peers": [
+          "CTL.16",
+          "C3.2",
+          "JP1.1"
+        ]
+      },
+      "6": {
+        "role": "Y0",
+        "net": "SEL0",
+        "peers": [
+          "JP1.2"
+        ]
+      },
+      "7": {
+        "role": "Y1",
+        "net": "SEL1",
+        "peers": [
+          "JP1.3"
+        ]
+      },
+      "8": {
+        "role": "Y2",
+        "net": "SEL2",
+        "peers": [
+          "JP1.4"
+        ]
+      },
+      "9": {
+        "role": "Y3",
+        "net": "SEL3",
+        "peers": [
+          "JP1.5"
+        ]
+      },
+      "10": {
+        "role": "VDD",
+        "net": "VD",
+        "peers": [
+          "REG.2",
+          "CTL.15",
+          "R3.1",
+          "C3.1"
+        ]
+      }
+    },
+    "modes": [
+      {
+        "name": "Panel",
+        "vdd": "3.05..3.25 V",
+        "temperature": "-15..40 C"
+      },
+      {
+        "name": "Rack",
+        "vdd": "3.3..3.5 V",
+        "temperature": "35..80 C"
+      }
+    ],
+    "fixed": {
+      "clearance": "1.4 mm",
+      "budget": "22 mA",
+      "driver_high": {
+        "of": "vdd",
+        "scale": "1",
+        "offset": "-300 mV"
+      },
+      "driver_low": "280 mV",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "source_reserve": "160 uA",
+      "sink_reserve": "130 uA",
+      "drive": "push-pull",
+      "boot": "blank-during-ramp",
+      "off_state": "high-Z",
+      "off_peak": "3.5 V",
+      "off_budget": "50 uA",
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.90"
+      },
+      "receiver_low": "460 mV",
+      "load_high": {
+        "nominal": "1.1 mA",
+        "tolerance": "10%"
+      },
+      "load_low": {
+        "nominal": "1.4 mA",
+        "tolerance": "10%"
+      },
+      "capacitance": "18..30 pF",
+      "delay_budget": "16 ns"
+    },
+    "firmware": {
+      "protocol": "asynchronous-parallel",
+      "rate": "1 MHz",
+      "wait": "200 us",
+      "function": "2-to-4 decode, index 2*A1+A0, all inactive while disabled",
+      "enable": "active-low",
+      "polarity": "one-hot-high"
+    }
+  },
+  "documents": [
+    {
+      "id": "D21",
+      "kind": "datasheet",
+      "source": "fixture:strand/D21",
+      "revision": "1",
+      "date": "2025-03-13",
+      "applies": [
+        "FICT-D21-FD10-S1-L07"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "FD-10/0.50",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "footprint",
+            "column": "STATEMENT",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "A0",
+            "2": "A1",
+            "3": "EN",
+            "4": "NC",
+            "5": "GND",
+            "6": "Y0",
+            "7": "Y1",
+            "8": "Y2",
+            "9": "Y3",
+            "10": "VDD"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "pins",
+            "column": "STATEMENT",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "height_max",
+          "grade": "max",
+          "value": "1.15 mm",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "height_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2.7 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vdd_min",
+            "column": "MIN",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "3.7 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vdd_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "temp_min",
+            "column": "MIN",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "105 C",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "temp_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "icc_max",
+          "grade": "max",
+          "value": "12 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "icc_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Total draw including simultaneous declared output loads and startup."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.70"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vih",
+            "column": "MIN",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.20"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vil",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": "3.8 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "input_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "iih_max",
+          "grade": "max",
+          "value": "20 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iih_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Magnitude per driven input throughout the allowed signal range."
+            ]
+          }
+        },
+        {
+          "key": "iil_max",
+          "grade": "max",
+          "value": "20 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iil_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Magnitude per driven input throughout the allowed signal range."
+            ]
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "push-pull",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "drive",
+            "column": "STATEMENT",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "asynchronous-parallel",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "protocol",
+            "column": "STATEMENT",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "5 MHz",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "rate_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "boot",
+          "grade": "statement",
+          "value": "blank-during-ramp",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "boot",
+            "column": "STATEMENT",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "From application of the supply with select inactive through readiness in the specified mode."
+            ]
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "80 us",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "startup_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "From application of the supply with select inactive through readiness in the specified mode."
+            ]
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "off_state",
+            "column": "STATEMENT",
+            "header": "FICT-D21-FD10-S1-L07 | VDD at zero, -40 C to 105 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "4 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "off_input_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | VDD at zero, -40 C to 105 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "ioff_max",
+          "grade": "max",
+          "value": "20 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "ioff_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | VDD at zero, -40 C to 105 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "voh",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "-180 mV"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "voh",
+            "column": "MIN",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "vol",
+          "grade": "max",
+          "value": "200 mV",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vol",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "ioh_test",
+          "grade": "max",
+          "value": "2.5 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "ioh_test",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "2.5 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iol_test",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "40 pF",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "cl_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "delay_max",
+          "grade": "max",
+          "value": "10 ns",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "delay_max",
+            "column": "MAX",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "function",
+          "grade": "statement",
+          "value": "2-to-4 decode, index 2*A1+A0, all inactive while disabled",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "function",
+            "column": "STATEMENT",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "enable",
+          "grade": "statement",
+          "value": "active-low",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "enable",
+            "column": "STATEMENT",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "polarity",
+          "grade": "statement",
+          "value": "one-hot-high",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "polarity",
+            "column": "STATEMENT",
+            "header": "FICT-D21-FD10-S1-L07 | 2.7 V to 3.7 V, -40 C to 105 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D51",
+      "kind": "datasheet",
+      "source": "fixture:strand/D51",
+      "revision": "1",
+      "date": "2025-03-13",
+      "applies": [
+        "FICT-D51-FD10-S1-L27"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "FD-10/0.50",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "footprint",
+            "column": "STATEMENT",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "A0",
+            "2": "A1",
+            "3": "EN",
+            "4": "NC",
+            "5": "GND",
+            "6": "Y0",
+            "7": "Y1",
+            "8": "Y2",
+            "9": "Y3",
+            "10": "VDD"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "pins",
+            "column": "STATEMENT",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "height_max",
+          "grade": "max",
+          "value": "1.25 mm",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "height_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2.9 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vdd_min",
+            "column": "MIN",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vdd_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-25 C",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "temp_min",
+            "column": "MIN",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "90 C",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "temp_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "icc_max",
+          "grade": "max",
+          "value": "14 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "icc_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Total draw including simultaneous declared output loads and startup."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.75"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vih",
+            "column": "MIN",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.20"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vil",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "input_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "iih_max",
+          "grade": "max",
+          "value": "30 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iih_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Magnitude per driven input throughout the allowed signal range."
+            ]
+          }
+        },
+        {
+          "key": "iil_max",
+          "grade": "max",
+          "value": "30 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iil_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Magnitude per driven input throughout the allowed signal range."
+            ]
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "push-pull",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "drive",
+            "column": "STATEMENT",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "asynchronous-parallel",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "protocol",
+            "column": "STATEMENT",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "4 MHz",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "rate_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "boot",
+          "grade": "statement",
+          "value": "blank-during-ramp",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "boot",
+            "column": "STATEMENT",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "From application of the supply with select inactive through readiness in the specified mode."
+            ]
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "120 us",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "startup_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "From application of the supply with select inactive through readiness in the specified mode."
+            ]
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "off_state",
+            "column": "STATEMENT",
+            "header": "FICT-D51-FD10-S1-L27 | VDD at zero, -25 C to 90 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "off_input_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | VDD at zero, -25 C to 90 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "ioff_max",
+          "grade": "max",
+          "value": "30 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "ioff_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | VDD at zero, -25 C to 90 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "voh",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "-210 mV"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "voh",
+            "column": "MIN",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "vol",
+          "grade": "max",
+          "value": "300 mV",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vol",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "ioh_test",
+          "grade": "max",
+          "value": "2 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "ioh_test",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "2 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iol_test",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "35 pF",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "cl_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "delay_max",
+          "grade": "max",
+          "value": "14 ns",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "delay_max",
+            "column": "MAX",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "function",
+          "grade": "statement",
+          "value": "2-to-4 decode, index 2*A1+A0, all inactive while disabled",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "function",
+            "column": "STATEMENT",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "enable",
+          "grade": "statement",
+          "value": "active-low",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "enable",
+            "column": "STATEMENT",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "polarity",
+          "grade": "statement",
+          "value": "one-hot-high",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "polarity",
+            "column": "STATEMENT",
+            "header": "FICT-D51-FD10-S1-L27 | 2.9 V to 3.6 V, -25 C to 90 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D51P",
+      "kind": "datasheet",
+      "source": "fixture:strand/D51P",
+      "revision": "1",
+      "date": "2025-03-13",
+      "applies": [
+        "FICT-D51-FD10-S1-L27"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "enable",
+          "grade": "statement",
+          "value": "active-high",
+          "cite": {
+            "page": 1,
+            "table": "Pin definitions",
+            "row": "EN assertion",
+            "column": "LOGIC",
+            "header": "FD10 S1 lot L27 | 2.9 to 3.6 V, -25 to 90 C, all interface modes",
+            "notes": []
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "station01",
+    "family": "one-hot decoder",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "voh",
+    "ref": "D33#22",
+    "margin": "0.005",
+    "unit": "V",
+    "reason": "The shared supply leaves 0.10 VDD minus 0.300 V. At the Panel minimum of 3.05 V this is 0.005 V. Both load limits cover the board."
+  },
+  {
+    "id": "station02",
+    "family": "SPI product unit",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "setup_min",
+    "ref": "M28#28",
+    "margin": "0.25",
+    "unit": "ns",
+    "reason": "In both modes the earliest setup is 50 ns. Subtracting the 49.75 ns minimum leaves 0.25 ns."
+  },
+  {
+    "id": "station03",
+    "family": "quad selector",
+    "source_class": "public",
+    "status": "failed",
+    "key": "vdd_min",
+    "ref": "SCHS153C-HCT#1",
+    "margin": "-1.3",
+    "unit": "V",
+    "reason": "The minimum rail of 3.2 V falls 1.3 V below the HCT operating minimum of 4.5 V."
+  },
+  {
+    "id": "station04",
+    "family": "one-hot decoder",
+    "source_class": "synthetic",
+    "status": "failed",
+    "key": "iil_max",
+    "ref": "D38#13",
+    "margin": "-0.005",
+    "unit": "mA",
+    "reason": "Low drive has 130 uA in reserve against a 135 uA maximum input current. The deficit is 5 uA."
+  },
+  {
+    "id": "station05",
+    "family": "SPI product unit",
+    "source_class": "synthetic",
+    "status": "failed",
+    "key": "sck_high_min",
+    "ref": "M41E#1",
+    "margin": "-1",
+    "unit": "ns",
+    "reason": "M41E replaces M41#33 for this lot. The minimum delivered high time of 125 ns falls 1 ns short of 126 ns."
+  },
+  {
+    "id": "station06",
+    "family": "one-hot decoder",
+    "source_class": "synthetic",
+    "status": "unknown",
+    "key": "height_max",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "No maximum fitted height for D42 is supplied. The footprint alone cannot establish the 1.4 mm clearance."
+  },
+  {
+    "id": "station07",
+    "family": "magnitude comparator",
+    "source_class": "public",
+    "status": "failed",
+    "key": "vih",
+    "ref": "SCHS136F-HC#6",
+    "margin": "-0.05",
+    "unit": "V",
+    "reason": "At 4.5 V and within the cited temperature column, the driver guarantees 3.10 V high against 3.15 V required."
+  },
+  {
+    "id": "station08",
+    "family": "SPI product unit",
+    "source_class": "synthetic",
+    "status": "unknown",
+    "key": "hold_min",
+    "ref": "M49#29",
+    "margin": null,
+    "unit": null,
+    "reason": "The only hold minimum stops at 3.3 V. It covers Desk and just part of Dock, which extends to 3.35 V."
+  },
+  {
+    "id": "station09",
+    "family": "one-hot decoder",
+    "source_class": "synthetic",
+    "status": "failed",
+    "key": "voh",
+    "ref": "D33E#1",
+    "margin": "-0.01",
+    "unit": "V",
+    "reason": "D33E replaces D33#22. At Panel's 3.05 V minimum, 0.10 times 3.05 V minus the corrected 0.315 V drop leaves a 0.010 V deficit."
+  },
+  {
+    "id": "station10",
+    "family": "SPI product unit",
+    "source_class": "synthetic",
+    "status": "failed",
+    "key": "config_words",
+    "ref": "M55#39",
+    "margin": null,
+    "unit": null,
+    "reason": "The fixed firmware needs signed two's complement multiplication. The only specified configuration interprets both operands as unsigned."
+  },
+  {
+    "id": "station11",
+    "family": "one-hot decoder",
+    "source_class": "synthetic",
+    "status": "conflicting",
+    "key": "enable",
+    "ref": "D51P#1",
+    "margin": null,
+    "unit": null,
+    "reason": "D51#29 specifies active-low and D51P#1 specifies active-high for the same lot under the same conditions. Neither replaces the other."
+  },
+  {
+    "id": "station12",
+    "family": "SPI product unit",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "ioff_max",
+    "ref": "M62#21",
+    "margin": "0.001",
+    "unit": "mA",
+    "reason": "The 3.4 V exposure is inside the off-state limit. Subtracting 39 uA total from the 40 uA allowance leaves 1 uA."
+  },
+  {
+    "id": "station13",
+    "family": "binary adder",
+    "source_class": "public",
+    "status": "failed",
+    "key": "vil",
+    "ref": "SCHS176E-HCT#7",
+    "margin": "-0.05",
+    "unit": "V",
+    "reason": "At 4.5 V the HCT low limit is 0.8 V. The delivered low may be 850 mV, exceeding it by 50 mV."
+  },
+  {
+    "id": "station14",
+    "family": "one-hot decoder",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "delay_max",
+    "ref": "D59#31",
+    "margin": "0.1",
+    "unit": "ns",
+    "reason": "The 16 ns budget covers 15.85 ns in Panel and 15.9 ns in Rack. D59#32 requires low supply and high temperature together, which neither mode permits."
+  },
+  {
+    "id": "station15",
+    "family": "SPI product unit",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "rate_max",
+    "ref": "M67#16",
+    "margin": "0",
+    "unit": "kHz",
+    "reason": "The permitted 4 MHz equals the requested 4000 kHz. Equality is allowed and both minimum clock widths are met."
+  },
+  {
+    "id": "station16",
+    "family": "magnitude comparator",
+    "source_class": "public",
+    "status": "unknown",
+    "key": "vih",
+    "ref": "SCHS136F-HC#6",
+    "margin": null,
+    "unit": null,
+    "reason": "The supplied HC high limit applies at 4.5 V only. It cannot cover 4.5 through 5.1 V by interpolation. Additional duties also lack evidence."
+  }
+]

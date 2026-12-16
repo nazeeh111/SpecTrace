@@ -1,0 +1,1262 @@
+{
+  "format": "spectrace/1",
+  "id": "station12",
+  "title": "Audio window multiplier",
+  "privacy": "public",
+  "incumbent": "FICT-M20-FM6-S1-L09",
+  "candidate": "FICT-M62-FM6-S2-L69",
+  "board": {
+    "ref": "U48",
+    "profile": "spi-target",
+    "footprint": "FM-6/0.65",
+    "connections": {
+      "1": {
+        "role": "CS_N",
+        "net": "SELECT",
+        "peers": [
+          "HOST.8",
+          "R2.2"
+        ]
+      },
+      "2": {
+        "role": "SCK",
+        "net": "CLOCK",
+        "peers": [
+          "HOST.9"
+        ]
+      },
+      "3": {
+        "role": "GND",
+        "net": "COMMON",
+        "peers": [
+          "C6.2",
+          "HOST.4"
+        ]
+      },
+      "4": {
+        "role": "MOSI",
+        "net": "OP",
+        "peers": [
+          "HOST.10"
+        ]
+      },
+      "5": {
+        "role": "MISO",
+        "net": "RESULT",
+        "peers": [
+          "HOST.11"
+        ]
+      },
+      "6": {
+        "role": "VDD",
+        "net": "VA",
+        "peers": [
+          "HOST.1",
+          "C6.1",
+          "R2.1",
+          "L1.2"
+        ]
+      }
+    },
+    "modes": [
+      {
+        "name": "Desk",
+        "vdd": "2.9..3.2 V",
+        "temperature": "-10..55 C"
+      },
+      {
+        "name": "Dock",
+        "vdd": "3.25..3.35 V",
+        "temperature": "45..75 C"
+      }
+    ],
+    "fixed": {
+      "clearance": "1.2 mm",
+      "budget": "10 mA",
+      "driver_high": "2.55 V",
+      "driver_low": "220 mV",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "source_reserve": "75 uA",
+      "sink_reserve": "60 uA",
+      "drive": "push-pull-when-selected",
+      "boot": "previous-product-zero",
+      "off_state": "high-Z",
+      "off_peak": "3.4 V",
+      "off_budget": "40 uA",
+      "receiver_high": "2.3 V",
+      "receiver_low": "450 mV",
+      "load_high": "0.8 mA",
+      "load_low": "1.25 mA",
+      "capacitance": "12..25 pF",
+      "delay_budget": "65 ns"
+    },
+    "firmware": {
+      "protocol": "SPI",
+      "rate": "4 MHz",
+      "wait": "140 us",
+      "setup": "50..60 ns",
+      "hold": "24..30 ns",
+      "edge": "sample-rising, launch-falling",
+      "word": "16 bits",
+      "bit_order": "MSB-first",
+      "sck_high": "125..130 ns",
+      "sck_low": "125..135 ns",
+      "transfer_mode": "full-duplex, one word per select, preceding product returned",
+      "spi_mode": "CPOL0-CPHA0",
+      "cs": "active-low, 100 ns lead and trail, 500 ns minimum gap",
+      "image": "Strand MP16 release 1.3, no patches",
+      "config_words": "no setup words, signed 8 by 8, exact 16-bit two's complement product",
+      "io_map": "MOSI X[7:0] then Y[7:0], MISO previous P[15:0], otherwise high-Z"
+    }
+  },
+  "documents": [
+    {
+      "id": "M20",
+      "kind": "datasheet",
+      "source": "fixture:strand/M20",
+      "revision": "1",
+      "date": "2025-03-13",
+      "applies": [
+        "FICT-M20-FM6-S1-L09"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "FM-6/0.65",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "footprint",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "CS_N",
+            "2": "SCK",
+            "3": "GND",
+            "4": "MOSI",
+            "5": "MISO",
+            "6": "VDD"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "pins",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "height_max",
+          "grade": "max",
+          "value": "0.95 mm",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "height_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2.6 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vdd_min",
+            "column": "MIN",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vdd_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-25 C",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "temp_min",
+            "column": "MIN",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "temp_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "icc_max",
+          "grade": "max",
+          "value": "6 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "icc_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Total draw including simultaneous declared output loads and startup."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "2.15 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vih",
+            "column": "MIN",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "650 mV",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vil",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": "3.8 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "input_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "iih_max",
+          "grade": "max",
+          "value": "12 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iih_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Magnitude per driven input throughout the allowed signal range."
+            ]
+          }
+        },
+        {
+          "key": "iil_max",
+          "grade": "max",
+          "value": "12 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iil_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Magnitude per driven input throughout the allowed signal range."
+            ]
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "push-pull-when-selected",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "drive",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "SPI",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "protocol",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "6 MHz",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "rate_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "boot",
+          "grade": "statement",
+          "value": "previous-product-zero",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "boot",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "From application of the supply with select inactive through readiness in the specified mode."
+            ]
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "75 us",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "startup_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "From application of the supply with select inactive through readiness in the specified mode."
+            ]
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "off_state",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | VDD at zero, -25 C to 85 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "4 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "off_input_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | VDD at zero, -25 C to 85 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "ioff_max",
+          "grade": "max",
+          "value": "18 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "ioff_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | VDD at zero, -25 C to 85 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "voh",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "-250 mV"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "voh",
+            "column": "MIN",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "vol",
+          "grade": "max",
+          "value": "250 mV",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vol",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "ioh_test",
+          "grade": "max",
+          "value": "2 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "ioh_test",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "2 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iol_test",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "40 pF",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "cl_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "delay_max",
+          "grade": "max",
+          "value": "45 ns",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "delay_max",
+            "column": "MAX",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "22 ns",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "setup_min",
+            "column": "MIN",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "10 ns",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "hold_min",
+            "column": "MIN",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "edge",
+          "grade": "statement",
+          "value": "sample-rising, launch-falling",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "edge",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": "16 bits",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "word",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "bit_order",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "sck_high_min",
+          "grade": "min",
+          "value": "85 ns",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "sck_high_min",
+            "column": "MIN",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "sck_low_min",
+          "grade": "min",
+          "value": "85 ns",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "sck_low_min",
+            "column": "MIN",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "transfer_mode",
+          "grade": "statement",
+          "value": "full-duplex, one word per select, preceding product returned",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "transfer_mode",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "spi_mode",
+          "grade": "statement",
+          "value": "CPOL0-CPHA0",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "spi_mode",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "cs",
+          "grade": "statement",
+          "value": "active-low, 100 ns lead and trail, 500 ns minimum gap",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "cs",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "image",
+          "grade": "statement",
+          "value": "Strand MP16 release 1.3, no patches",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "image",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "config_words",
+          "grade": "statement",
+          "value": "no setup words, signed 8 by 8, exact 16-bit two's complement product",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "config_words",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "io_map",
+          "grade": "statement",
+          "value": "MOSI X[7:0] then Y[7:0], MISO previous P[15:0], otherwise high-Z",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "io_map",
+            "column": "STATEMENT",
+            "header": "FICT-M20-FM6-S1-L09 | 2.6 V to 3.6 V, -25 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "M62",
+      "kind": "datasheet",
+      "source": "fixture:strand/M62",
+      "revision": "1",
+      "date": "2025-03-13",
+      "applies": [
+        "FICT-M62-FM6-S2-L69"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "FM-6/0.65",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "footprint",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "CS_N",
+            "2": "SCK",
+            "3": "GND",
+            "4": "MOSI",
+            "5": "MISO",
+            "6": "VDD"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "pins",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "height_max",
+          "grade": "max",
+          "value": "1.05 mm",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "height_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2.75 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vdd_min",
+            "column": "MIN",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "3.5 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vdd_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-20 C",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "temp_min",
+            "column": "MIN",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "temp_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "icc_max",
+          "grade": "max",
+          "value": "8 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "icc_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Total draw including simultaneous declared output loads and startup."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "2.35 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vih",
+            "column": "MIN",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "500 mV",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vil",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "input_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "iih_max",
+          "grade": "max",
+          "value": "25 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iih_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Magnitude per driven input throughout the allowed signal range."
+            ]
+          }
+        },
+        {
+          "key": "iil_max",
+          "grade": "max",
+          "value": "25 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iil_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "Magnitude per driven input throughout the allowed signal range."
+            ]
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "push-pull-when-selected",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "drive",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "SPI",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "protocol",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "5 MHz",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "rate_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "boot",
+          "grade": "statement",
+          "value": "previous-product-zero",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "boot",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "From application of the supply with select inactive through readiness in the specified mode."
+            ]
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "100 us",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "startup_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "From application of the supply with select inactive through readiness in the specified mode."
+            ]
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "off_state",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | VDD at zero, -20 C to 85 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "off_input_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | VDD at zero, -20 C to 85 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "ioff_max",
+          "grade": "max",
+          "value": "39 uA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "ioff_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | VDD at zero, -20 C to 85 C",
+            "notes": [
+              "All signal pins exposed from zero through off_input_max. Leakage is a total magnitude."
+            ]
+          }
+        },
+        {
+          "key": "voh",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "-300 mV"
+          },
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "voh",
+            "column": "MIN",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "vol",
+          "grade": "max",
+          "value": "330 mV",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "vol",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "ioh_test",
+          "grade": "max",
+          "value": "1.6 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "ioh_test",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "1.6 mA",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "iol_test",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "35 pF",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "cl_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "delay_max",
+          "grade": "max",
+          "value": "52 ns",
+          "cite": {
+            "page": 1,
+            "table": "A. Interface envelope",
+            "row": "delay_max",
+            "column": "MAX",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": [
+              "All outputs concurrently, each from zero through the corresponding test current and cl_max. Delay includes every applicable path."
+            ]
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "40 ns",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "setup_min",
+            "column": "MIN",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "20 ns",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "hold_min",
+            "column": "MIN",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "edge",
+          "grade": "statement",
+          "value": "sample-rising, launch-falling",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "edge",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": "16 bits",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "word",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "bit_order",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "sck_high_min",
+          "grade": "min",
+          "value": "110 ns",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "sck_high_min",
+            "column": "MIN",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "sck_low_min",
+          "grade": "min",
+          "value": "115 ns",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "sck_low_min",
+            "column": "MIN",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "transfer_mode",
+          "grade": "statement",
+          "value": "full-duplex, one word per select, preceding product returned",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "transfer_mode",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "spi_mode",
+          "grade": "statement",
+          "value": "CPOL0-CPHA0",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "spi_mode",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "cs",
+          "grade": "statement",
+          "value": "active-low, 100 ns lead and trail, 500 ns minimum gap",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "cs",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "image",
+          "grade": "statement",
+          "value": "Strand MP16 release 1.3, no patches",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "image",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "config_words",
+          "grade": "statement",
+          "value": "no setup words, signed 8 by 8, exact 16-bit two's complement product",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "config_words",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        },
+        {
+          "key": "io_map",
+          "grade": "statement",
+          "value": "MOSI X[7:0] then Y[7:0], MISO previous P[15:0], otherwise high-Z",
+          "cite": {
+            "page": 2,
+            "table": "B. Transfer contract",
+            "row": "io_map",
+            "column": "STATEMENT",
+            "header": "FICT-M62-FM6-S2-L69 | 2.75 V to 3.5 V, -20 C to 85 C, all stated loads and interface modes unless qualified",
+            "notes": []
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

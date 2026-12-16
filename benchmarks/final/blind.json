@@ -1,0 +1,146 @@
+[
+  {
+    "id": "station01",
+    "status": "supported",
+    "key": "voh",
+    "ref": "D33#22",
+    "margin": "0.005",
+    "unit": "V",
+    "reason": "At the Panel minimum of 3.05 V, VOH minus the shared-rail receiver threshold is 0.10 × 3.05 − 0.300 = 0.005 V. All concurrent loads fit the 2 mA and 35 pF limits. Rack leaves 0.030 V."
+  },
+  {
+    "id": "station02",
+    "status": "supported",
+    "key": "setup_min",
+    "ref": "M28#28",
+    "margin": "0.25",
+    "unit": "ns",
+    "reason": "The shortest setup interval is 50 ns in both modes. The 49.75 ns minimum leaves 0.25 ns with the same signed arithmetic, clock edges and word sequence."
+  },
+  {
+    "id": "station03",
+    "status": "failed",
+    "key": "vdd_min",
+    "ref": "SCHS153C-HCT#1",
+    "margin": "-1.3",
+    "unit": "V",
+    "reason": "TI specifies 4.5 V as the HCT operating minimum. The 3.2 to 3.4 V supply gives 3.2 − 4.5 = −1.3 V at the low end. The HCT input thresholds start at 4.5 V."
+  },
+  {
+    "id": "station04",
+    "status": "failed",
+    "key": "iil_max",
+    "ref": "D38#13",
+    "margin": "-0.005",
+    "unit": "mA",
+    "reason": "The low driver has 130 µA of sink capacity left per driven input. D38 allows 135 µA per input throughout the signal range, leaving −5 µA in both modes."
+  },
+  {
+    "id": "station05",
+    "status": "failed",
+    "key": "sck_high_min",
+    "ref": "M41E#1",
+    "margin": "-1",
+    "unit": "ns",
+    "reason": "E1 replaces M41#33 for FM6 S3 lot L44 across both modes. Other timing and loads stand. The shortest high phase gives 125 − 126 = −1 ns."
+  },
+  {
+    "id": "station06",
+    "status": "unknown",
+    "key": "height_max",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "D42 gives the land pattern and pad map but omits maximum height. A guaranteed height at or below the 1.4 mm clearance would settle this check."
+  },
+  {
+    "id": "station07",
+    "status": "failed",
+    "key": "vih",
+    "ref": "SCHS136F-HC#6",
+    "margin": "-0.05",
+    "unit": "V",
+    "reason": "At exactly 4.5 V the HC minimum high is 3.15 V across the board temperatures. The loaded high gives 3.10 − 3.15 = −0.05 V. Section 5.4 note 1 uses the specified logic levels."
+  },
+  {
+    "id": "station08",
+    "status": "unknown",
+    "key": "hold_min",
+    "ref": "M49#29",
+    "margin": null,
+    "unit": null,
+    "reason": "The 20 ns hold minimum applies only from 2.75 through 3.30 V. Desk has 4 ns spare, but Dock reaches 3.35 V. A guaranteed hold requirement over the rest of Dock is missing."
+  },
+  {
+    "id": "station09",
+    "status": "failed",
+    "key": "voh",
+    "ref": "D33E#1",
+    "margin": "-0.01",
+    "unit": "V",
+    "reason": "E1 replaces D33#22 for FD10 S2 lot L18, covering concurrent loads through 2 mA and 35 pF. At 3.05 V in Panel, 0.10 × 3.05 − 0.315 = −0.010 V. Rack still has 0.015 V."
+  },
+  {
+    "id": "station10",
+    "status": "failed",
+    "key": "config_words",
+    "ref": "M55#39",
+    "margin": null,
+    "unit": null,
+    "reason": "The unchanged image requires signed 8 by 8 multiplication. M55 uses unsigned operands. For FF and 02 the next transaction returns 01FE instead of the required FFFE."
+  },
+  {
+    "id": "station11",
+    "status": "conflicting",
+    "key": "enable",
+    "ref": "D51P#1",
+    "margin": null,
+    "unit": null,
+    "reason": "D51#29 specifies active-low enable and D51P#1 specifies active-high for the same S1 lot L27 and modes. Neither supersedes the other. The board needs active-low. A lot-specific correction could resolve the disagreement."
+  },
+  {
+    "id": "station12",
+    "status": "supported",
+    "key": "ioff_max",
+    "ref": "M62#21",
+    "margin": "0.001",
+    "unit": "mA",
+    "reason": "At zero supply the leakage limit covers all exposed signal pins together through 3.6 V. The board exposes 3.4 V and allows 40 µA, leaving 40 − 39 = 1 µA."
+  },
+  {
+    "id": "station13",
+    "status": "failed",
+    "key": "vil",
+    "ref": "SCHS176E-HCT#7",
+    "margin": "-0.05",
+    "unit": "V",
+    "reason": "At 4.5 V and the declared temperatures, the HCT maximum low is 0.8 V. With a worst driven low of 850 mV, 0.800 − 0.850 = −0.050 V. Section 5.4 note 2 uses the specified logic levels."
+  },
+  {
+    "id": "station14",
+    "status": "supported",
+    "key": "delay_max",
+    "ref": "D59#31",
+    "margin": "0.1",
+    "unit": "ns",
+    "reason": "Rack is fully covered by D59#31 and leaves 16 − 15.90 = 0.10 ns. Panel has 0.15 ns under D59#27. D59#32 requires low supply and at least 60 °C together, outside both modes."
+  },
+  {
+    "id": "station15",
+    "status": "supported",
+    "key": "rate_max",
+    "ref": "M67#16",
+    "margin": "0",
+    "unit": "kHz",
+    "reason": "The 4 MHz firmware rate equals the inclusive 4 MHz maximum, leaving 0 kHz. Both 125 ns phase minima also meet the independent 110 ns high and 115 ns low limits."
+  },
+  {
+    "id": "station16",
+    "status": "unknown",
+    "key": "vih",
+    "ref": "SCHS136F-HC#6",
+    "margin": null,
+    "unit": null,
+    "reason": "The HC high threshold at 4.5 V leaves 0.80 V only at that point. Neither SCHS136F-HC#6 nor the low threshold in SCHS136F-HC#7 covers the rest of the 4.5 to 5.1 V mode. Other logic requirements lack evidence as well."
+  }
+]

@@ -1,0 +1,434 @@
+{
+  "format": "spectrace/1",
+  "id": "station07",
+  "title": "Bin magnitude comparison",
+  "privacy": "public",
+  "incumbent": "TI-CD74HCT85E",
+  "candidate": "TI-CD74HC85E",
+  "board": {
+    "ref": "U25",
+    "profile": "logic",
+    "footprint": "PDIP-16/2.54",
+    "connections": {
+      "1": {
+        "role": "B3",
+        "net": "SRC_B3",
+        "peers": [
+          "DRV.1"
+        ]
+      },
+      "2": {
+        "role": "LT_IN",
+        "net": "SRC_LT_IN",
+        "peers": [
+          "DRV.2"
+        ]
+      },
+      "3": {
+        "role": "EQ_IN",
+        "net": "SRC_EQ_IN",
+        "peers": [
+          "DRV.3"
+        ]
+      },
+      "4": {
+        "role": "GT_IN",
+        "net": "SRC_GT_IN",
+        "peers": [
+          "DRV.4"
+        ]
+      },
+      "5": {
+        "role": "GT_OUT",
+        "net": "OBS_GT_OUT",
+        "peers": [
+          "READ.5"
+        ]
+      },
+      "6": {
+        "role": "EQ_OUT",
+        "net": "OBS_EQ_OUT",
+        "peers": [
+          "READ.6"
+        ]
+      },
+      "7": {
+        "role": "LT_OUT",
+        "net": "OBS_LT_OUT",
+        "peers": [
+          "READ.7"
+        ]
+      },
+      "8": {
+        "role": "GND",
+        "net": "COM",
+        "peers": [
+          "DRV.20",
+          "READ.20",
+          "C2.2",
+          "REG.1"
+        ]
+      },
+      "9": {
+        "role": "B0",
+        "net": "SRC_B0",
+        "peers": [
+          "DRV.9"
+        ]
+      },
+      "10": {
+        "role": "A0",
+        "net": "SRC_A0",
+        "peers": [
+          "DRV.10"
+        ]
+      },
+      "11": {
+        "role": "B1",
+        "net": "SRC_B1",
+        "peers": [
+          "DRV.11"
+        ]
+      },
+      "12": {
+        "role": "A1",
+        "net": "SRC_A1",
+        "peers": [
+          "DRV.12"
+        ]
+      },
+      "13": {
+        "role": "A2",
+        "net": "SRC_A2",
+        "peers": [
+          "DRV.13"
+        ]
+      },
+      "14": {
+        "role": "B2",
+        "net": "SRC_B2",
+        "peers": [
+          "DRV.14"
+        ]
+      },
+      "15": {
+        "role": "A3",
+        "net": "SRC_A3",
+        "peers": [
+          "DRV.15"
+        ]
+      },
+      "16": {
+        "role": "VCC",
+        "net": "SUPPLY",
+        "peers": [
+          "C2.1",
+          "REG.3"
+        ]
+      }
+    },
+    "modes": [
+      {
+        "name": "Test",
+        "vdd": "4.5 V",
+        "temperature": "-10..65 C"
+      }
+    ],
+    "fixed": {
+      "clearance": "7 mm",
+      "budget": "20 mA",
+      "driver_high": "3.10 V",
+      "driver_low": "0.3 V",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "source_reserve": "100 uA",
+      "sink_reserve": "100 uA",
+      "drive": "push-pull",
+      "boot": "equal-inputs, equal asserted",
+      "off_state": "high-Z",
+      "off_peak": "0 V",
+      "off_budget": "20 uA",
+      "receiver_high": "2.2 V",
+      "receiver_low": "600 mV",
+      "load_high": "20 uA",
+      "load_low": "20 uA",
+      "capacitance": "15..35 pF",
+      "delay_budget": "500 ns"
+    },
+    "firmware": {
+      "protocol": "asynchronous-parallel",
+      "rate": "250 kHz",
+      "wait": "2 ms",
+      "function": "unsigned 4-bit magnitude, extend on equality",
+      "enable": "always",
+      "polarity": "active-high"
+    }
+  },
+  "documents": [
+    {
+      "id": "SCHS136F-HCT",
+      "kind": "datasheet",
+      "source": "https://www.ti.com/lit/ds/symlink/cd74hc85.pdf",
+      "revision": "SCHS136F",
+      "date": "2022-02",
+      "applies": [
+        "TI-CD74HCT85E"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "4.5 V",
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "VCC, HCT",
+            "column": "MIN",
+            "header": "HCT | operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "VCC, HCT",
+            "column": "MAX",
+            "header": "HCT | operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-55 C",
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "TA",
+            "column": "MIN",
+            "header": "HC and HCT | ambient operation",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "125 C",
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "TA",
+            "column": "MAX",
+            "header": "HC and HCT | ambient operation",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1"
+          },
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "VI, VO",
+            "column": "MAX",
+            "header": "Input terminal relative to GND | upper limit VCC",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "2 V",
+          "cite": {
+            "page": 5,
+            "table": "5.4 Electrical Characteristics",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "HCT | VCC 4.5..5.5 V, TA -55 to 125 C",
+            "notes": [
+              "1 | Inputs at specified logic limits unless otherwise indicated."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-55..125 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "0.8 V",
+          "cite": {
+            "page": 5,
+            "table": "5.4 Electrical Characteristics",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "HCT | VCC 4.5..5.5 V, TA -55 to 125 C",
+            "notes": [
+              "1 | Inputs at specified logic limits unless otherwise indicated."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-55..125 C",
+              "unit": "C"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "SCHS136F-HC",
+      "kind": "datasheet",
+      "source": "https://www.ti.com/lit/ds/symlink/cd74hc85.pdf",
+      "revision": "SCHS136F",
+      "date": "2022-02",
+      "applies": [
+        "TI-CD74HC85E"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2 V",
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "VCC, HC",
+            "column": "MIN",
+            "header": "HC | operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "6 V",
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "VCC, HC",
+            "column": "MAX",
+            "header": "HC | operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-55 C",
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "TA",
+            "column": "MIN",
+            "header": "HC and HCT | ambient operation",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "125 C",
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "TA",
+            "column": "MAX",
+            "header": "HC and HCT | ambient operation",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1"
+          },
+          "cite": {
+            "page": 4,
+            "table": "5.2 Recommended Operating Conditions",
+            "row": "VI, VO",
+            "column": "MAX",
+            "header": "Input terminal relative to GND | upper limit VCC",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "3.15 V",
+          "cite": {
+            "page": 5,
+            "table": "5.4 Electrical Characteristics",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "HC | VCC 4.5 V, TA -55 to 125 C",
+            "notes": [
+              "1 | Inputs at specified logic limits unless otherwise indicated."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-55..125 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "1.35 V",
+          "cite": {
+            "page": 5,
+            "table": "5.4 Electrical Characteristics",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "HC | VCC 4.5 V, TA -55 to 125 C",
+            "notes": [
+              "1 | Inputs at specified logic limits unless otherwise indicated."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-55..125 C",
+              "unit": "C"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

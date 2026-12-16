@@ -1,0 +1,426 @@
+{
+  "format": "spectrace/1",
+  "id": "station03",
+  "title": "Panel nibble steering",
+  "privacy": "public",
+  "incumbent": "TI-CD74HC157M96",
+  "candidate": "TI-CD74HCT157M96",
+  "board": {
+    "ref": "U21",
+    "profile": "logic",
+    "footprint": "SOIC-16/1.27",
+    "connections": {
+      "1": {
+        "role": "S",
+        "net": "SRC_S",
+        "peers": [
+          "DRV.1"
+        ]
+      },
+      "2": {
+        "role": "I0_1",
+        "net": "SRC_I0_1",
+        "peers": [
+          "DRV.2"
+        ]
+      },
+      "3": {
+        "role": "I1_1",
+        "net": "SRC_I1_1",
+        "peers": [
+          "DRV.3"
+        ]
+      },
+      "4": {
+        "role": "Y1",
+        "net": "OBS_Y1",
+        "peers": [
+          "READ.4"
+        ]
+      },
+      "5": {
+        "role": "I0_2",
+        "net": "SRC_I0_2",
+        "peers": [
+          "DRV.5"
+        ]
+      },
+      "6": {
+        "role": "I1_2",
+        "net": "SRC_I1_2",
+        "peers": [
+          "DRV.6"
+        ]
+      },
+      "7": {
+        "role": "Y2",
+        "net": "OBS_Y2",
+        "peers": [
+          "READ.7"
+        ]
+      },
+      "8": {
+        "role": "GND",
+        "net": "COM",
+        "peers": [
+          "DRV.20",
+          "READ.20",
+          "C2.2",
+          "REG.1"
+        ]
+      },
+      "9": {
+        "role": "Y3",
+        "net": "OBS_Y3",
+        "peers": [
+          "READ.9"
+        ]
+      },
+      "10": {
+        "role": "I1_3",
+        "net": "SRC_I1_3",
+        "peers": [
+          "DRV.10"
+        ]
+      },
+      "11": {
+        "role": "I0_3",
+        "net": "SRC_I0_3",
+        "peers": [
+          "DRV.11"
+        ]
+      },
+      "12": {
+        "role": "Y4",
+        "net": "OBS_Y4",
+        "peers": [
+          "READ.12"
+        ]
+      },
+      "13": {
+        "role": "I1_4",
+        "net": "SRC_I1_4",
+        "peers": [
+          "DRV.13"
+        ]
+      },
+      "14": {
+        "role": "I0_4",
+        "net": "SRC_I0_4",
+        "peers": [
+          "DRV.14"
+        ]
+      },
+      "15": {
+        "role": "EN_N",
+        "net": "SRC_EN_N",
+        "peers": [
+          "DRV.15"
+        ]
+      },
+      "16": {
+        "role": "VCC",
+        "net": "SUPPLY",
+        "peers": [
+          "C2.1",
+          "REG.3"
+        ]
+      }
+    },
+    "modes": [
+      {
+        "name": "Test",
+        "vdd": "3.2..3.4 V",
+        "temperature": "-10..65 C"
+      }
+    ],
+    "fixed": {
+      "clearance": "2.1 mm",
+      "budget": "20 mA",
+      "driver_high": "3 V",
+      "driver_low": "0.2 V",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "source_reserve": "100 uA",
+      "sink_reserve": "100 uA",
+      "drive": "push-pull",
+      "boot": "disabled-low",
+      "off_state": "high-Z",
+      "off_peak": "0 V",
+      "off_budget": "20 uA",
+      "receiver_high": "2.2 V",
+      "receiver_low": "600 mV",
+      "load_high": "20 uA",
+      "load_low": "20 uA",
+      "capacitance": "15..35 pF",
+      "delay_budget": "500 ns"
+    },
+    "firmware": {
+      "protocol": "asynchronous-parallel",
+      "rate": "250 kHz",
+      "wait": "2 ms",
+      "function": "quad 2-to-1 mux, S selects bank, disabled low",
+      "enable": "active-low",
+      "polarity": "noninverting"
+    }
+  },
+  "documents": [
+    {
+      "id": "SCHS153C-HC",
+      "kind": "datasheet",
+      "source": "https://www.ti.com/lit/ds/symlink/cd74hc157.pdf",
+      "revision": "SCHS153C",
+      "date": "2003-10",
+      "applies": [
+        "TI-CD74HC157M96"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2 V",
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "VCC, HC",
+            "column": "lower endpoint",
+            "header": "HC | operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "6 V",
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "VCC, HC",
+            "column": "upper endpoint",
+            "header": "HC | operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-55 C",
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "TA",
+            "column": "lower endpoint",
+            "header": "HC and HCT | ambient operation",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "125 C",
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "TA",
+            "column": "upper endpoint",
+            "header": "HC and HCT | ambient operation",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "VI, VO",
+            "column": "upper endpoint",
+            "header": "Input terminal relative to GND | upper limit VCC",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "3.15 V",
+          "cite": {
+            "page": 3,
+            "table": "DC Electrical Specifications",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "HC | VCC 4.5 V, TA -55 to 125 C",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-55..125 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "1.35 V",
+          "cite": {
+            "page": 3,
+            "table": "DC Electrical Specifications",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "HC | VCC 4.5 V, TA -55 to 125 C",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-55..125 C",
+              "unit": "C"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "SCHS153C-HCT",
+      "kind": "datasheet",
+      "source": "https://www.ti.com/lit/ds/symlink/cd74hc157.pdf",
+      "revision": "SCHS153C",
+      "date": "2003-10",
+      "applies": [
+        "TI-CD74HCT157M96"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "4.5 V",
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "VCC, HCT",
+            "column": "lower endpoint",
+            "header": "HCT | operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "VCC, HCT",
+            "column": "upper endpoint",
+            "header": "HCT | operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-55 C",
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "TA",
+            "column": "lower endpoint",
+            "header": "HC and HCT | ambient operation",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "125 C",
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "TA",
+            "column": "upper endpoint",
+            "header": "HC and HCT | ambient operation",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Operating Conditions",
+            "row": "VI, VO",
+            "column": "upper endpoint",
+            "header": "Input terminal relative to GND | upper limit VCC",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "2 V",
+          "cite": {
+            "page": 4,
+            "table": "DC Electrical Specifications",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "HCT | VCC 4.5..5.5 V, TA -55 to 125 C",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-55..125 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "0.8 V",
+          "cite": {
+            "page": 4,
+            "table": "DC Electrical Specifications",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "HCT | VCC 4.5..5.5 V, TA -55 to 125 C",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-55..125 C",
+              "unit": "C"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}
