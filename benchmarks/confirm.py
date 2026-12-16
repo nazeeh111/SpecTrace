@@ -12,7 +12,7 @@ from spectrace.codec import canonical, digest, read, require, save
 
 
 def fingerprint(root):
-    pairs = (root / "benchmarks" / "confirmation.sha256").read_text().splitlines()
+    pairs = (root / "benchmarks" / "release.sha256").read_text().splitlines()
     require(len(pairs) == 7, "Expected the seven frozen evaluator files")
     for line in pairs:
         expected, path = line.split(maxsplit=1)
@@ -21,8 +21,8 @@ def fingerprint(root):
         )
 
 
-def run(check):
-    folder = Path(__file__).resolve().parent / "confirmation"
+def run(check, final=False):
+    folder = Path(__file__).resolve().parent / ("final" if final else "confirmation")
     root = folder.parents[1]
     fingerprint(root)
     expected, other = references(folder)
@@ -60,4 +60,6 @@ def run(check):
 if __name__ == "__main__":
     ap = ArgumentParser()
     ap.add_argument("--check", action="store_true")
-    run(ap.parse_args().check)
+    ap.add_argument("--final", action="store_true", help="Use the fresh release assessment")
+    args = ap.parse_args()
+    run(args.check, args.final)

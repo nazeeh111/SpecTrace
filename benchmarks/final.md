@@ -1,0 +1,9 @@
+# Fresh release assessment
+
+Follow the unchanged scoring protocol. Lock the evaluator before reading or scoring the new inputs. Two separate AI readers must construct and check the reference decisions without seeing engine output. Keep the inputs, first reading, second reading and first application results separate. Include every case in reporting.
+
+Use new functional families. Exclude simple buffers, majority voters, Pico, addressable LEDs, PCA and TCA9517, 9555 expanders, 24xx256 memories, HC and HCT86 gates, 7476A or 7477A converters, fictional sensor and converter profiles already tested, PIC16C6x, 1G79 flip-flops, DS1307 and DS1338 real-time clocks, event counters and CRC units. A profile can be reused. An earlier family or its variants cannot.
+
+Use the documented data model. Include completely specified decisions, deliberately incomplete evidence and at least one applicable source change. Keep at least two distinct functions. Use published datasheets on assumed boards for any commercial device examples. Separate these from closed fictional specifications. An incomplete real device must never be labeled supported. Supply exact component identities, operating envelopes, board connections and firmware duties within the selected profile.
+
+Each position is a stand-alone public JSON case without labels or reviews. Both references use id, status, key, ref, margin, unit and reason. The first reference additionally includes family and source_class, either public or synthetic. Use minimum or maximum cell locators as one-based document ID references. Use decimal strings in canonical units. Set inapplicable fields to null. A supported candidate requires a near-boundary numeric witness. Label every requirement on the supplied evidence and record a decisive witness for each candidate. Use the reference status and signed margin even if a different alternative would be easier to compute.

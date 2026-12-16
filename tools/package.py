@@ -6,11 +6,12 @@ import json
 import zipfile
 from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from spectrace import __version__
 from spectrace.codec import canonical, read, require
 from spectrace.demo import NAMES, example
-from spectrace.replay import replay, seal, verify
+from spectrace.replay import backup, history, record, replay, restore, seal, verify
 
 
 def write(archive, name, data):
@@ -70,19 +71,59 @@ def build(root, out):
     bundle = out / (name + "-replay.zip")
     with zipfile.ZipFile(bundle, "w") as archive:
         for key in NAMES:
-            record = seal(replay(example(key)))
-            verify(record)
-            write(archive, key + ".replay.json", canonical(record) + "\n")
+            bundle_record = seal(replay(example(key)))
+            verify(bundle_record)
+            write(archive, key + ".replay.json", canonical(bundle_record) + "\n")
+        pending = example("sync")
+        pending["documents"].append({**example("E1"), "status": "pending", "rows": []})
+        write(archive, "pending.replay.json", canonical(seal(replay(pending))) + "\n")
+        with TemporaryDirectory() as tmp:
+            db = Path(tmp) / "trigger.db"
+            for state in (example("sync"), pending, example("corrected")):
+                record(db, state)
+            views = history(db, "sync")
+            require(
+                [verify(v["bundle"])["candidate"]["status"] for v in views]
+                == ["supported", "unknown", "failed"],
+                "Missing review state",
+            )
+            head = views[-1]["head"]
+            preserved = backup(views)
+            target = Path(tmp) / "restored.db"
+            restore(target, preserved, expected=head)
+            require(history(target, "sync") == views, "Release archive could not recover")
+        write(archive, "trigger-journal.json", canonical(preserved) + "\n")
+        write(archive, "trigger-head.txt", head + "\n")
         write(
             archive,
             "README.txt",
-            "Run python3 SpecTrace-"
-            + __version__
-            + ".pyz replay corrected.replay.json\nUse Python 3.11+. All dossiers are document checks. Hardware untested.\n",
+            f"""SpecTrace {__version__} public review collection
+Use Python 3.11 or later. Run inside the extracted directory with the matching app.
+
+python3 SpecTrace-{__version__}.pyz replay sync.replay.json
+python3 SpecTrace-{__version__}.pyz replay pending.replay.json
+python3 SpecTrace-{__version__}.pyz replay corrected.replay.json
+
+The fictional U4 timing margin goes from +0.5 ns to -1.5 ns. The pending
+source withholds support. U9 is the unaffected control. Rebuild a new
+journal and compare its head with the copy kept separately for this release.
+
+python3 SpecTrace-{__version__}.pyz recover trigger-journal.json restored.db --head {head}
+python3 SpecTrace-{__version__}.pyz history restored.db sync
+
+The PIC16C64A transfer compares a real timing correction on an assumed board.
+The position was incomplete before this new high-time failure.
+
+python3 SpecTrace-{__version__}.pyz replay clock.replay.json
+python3 SpecTrace-{__version__}.pyz replay clock-erratum.replay.json
+
+Every decision concerns document support only. No hardware was tested.
+""",
         )
     with zipfile.ZipFile(bundle) as archive:
-        for key in NAMES:
+        for key in (*NAMES, "pending"):
             verify(json.loads(archive.read(key + ".replay.json")))
+    print("Trigger journal head", head)
     for artifact in (app, bundle):
         print(sha256(artifact.read_bytes()).hexdigest(), artifact.name)
 

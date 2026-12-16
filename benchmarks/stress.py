@@ -90,7 +90,7 @@ def main(check=False):
         "false_endorsements": sum(t["outcome"] == "supported" for t in tests),
     }
     result = {"summary": summary, "cases": records}
-    target = BASE / "results" / "stress.json"
+    target = BASE / "results" / "stress-repaired.json"
     if check:
         require(canonical(result) == canonical(read(target)), "Stress results changed")
     else:

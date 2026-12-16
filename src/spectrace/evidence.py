@@ -367,6 +367,7 @@ class Evidence:
         possible = []
         uncertain = []
         excluded = []
+        incomplete_changes = []
         for ref, (row, doc, state) in self.rows.items():
             if row["key"] != key or ref in self.suppressed:
                 continue
@@ -379,6 +380,8 @@ class Evidence:
                 continue
             if row["grade"] != grade or incompatible(cite, grade):
                 excluded.append(ref)
+                if doc["kind"] in ("erratum", "notice"):
+                    incomplete_changes.append(ref)
                 continue
             val = row["value"]
             if unit:
@@ -392,6 +395,14 @@ class Evidence:
         refs = [x[2] for x in possible]
         if uncertain:
             raise Gap(f"Unresolved conditions for {key}", refs + uncertain)
+        # A bulletin about this requirement may have lost its guarantee
+        # and its replacement link together. Never fall back to a previous
+        # sheet in that situation. A companion typical or stress column is
+        # harmless when the same bulletin supplies the actual limit.
+        usable = {self.rows[ref][1]["id"] for ref in refs}
+        unresolved = [ref for ref in incomplete_changes if self.rows[ref][1]["id"] not in usable]
+        if unresolved:
+            raise Gap(f"Applicable correction lacks a usable {grade} for {key}", refs + unresolved)
         if not possible:
             raise Gap(f"No applicable {grade} evidence for {key}", excluded)
         val, rel, _ = possible[0]
