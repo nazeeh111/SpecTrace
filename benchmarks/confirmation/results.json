@@ -1,0 +1,993 @@
+{
+  "cases": [
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 82,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "vdd_max",
+          "label_correct": true,
+          "margin": "0",
+          "proof": true,
+          "ref": [
+            "TC16B#5"
+          ],
+          "resolved": true,
+          "result_hash": "2ffdce68c5f2174c5e29a800bbfcf1417bf14d6a650cac6ef943689113416765",
+          "status": "supported",
+          "unit": "V",
+          "witness": {
+            "area": "loaded logic",
+            "board_value": "2.105..2.179 V",
+            "boundary": "Decrease driver_high by more than 0.005 V",
+            "corner": {
+              "board.vdd": "low"
+            },
+            "detail": "2.105..2.179 V ≥ 2.1..2.17 V",
+            "field": "driver_high",
+            "key": "vih",
+            "margin": "0.005",
+            "mode": "Bench",
+            "open_edge": true,
+            "refs": [
+              "TC16B#9"
+            ],
+            "relative": "1/434",
+            "shift": "-0.005",
+            "status": "supported",
+            "strict": false,
+            "unit": "V"
+          }
+        }
+      },
+      "expected": "supported",
+      "family": "TallyPort TP16 counter",
+      "id": "cf-01",
+      "input": "b8bd48c84dfd91fe2bdf9eadc240ffe07280bd5d198fd36d829efb652ee331b0",
+      "suite": "synthetic"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 17,
+            "unknown": 13
+          },
+          "false_endorsement": false,
+          "key": "delay_max",
+          "label_correct": true,
+          "margin": "-0.002",
+          "proof": true,
+          "ref": [
+            "SCES592I#24"
+          ],
+          "resolved": true,
+          "result_hash": "643e62a4ffe37d025e88304a39b2efc931f15cc7bc69eaa943a7d68069ff27da",
+          "status": "failed",
+          "unit": "ns",
+          "witness": {
+            "area": "timing",
+            "board_value": "4.998..5.202 ns",
+            "boundary": "Increase delay_budget by 0.002 ns",
+            "corner": {
+              "board.delay_budget": "low"
+            },
+            "detail": "4.998..5.202 ns ≥ 5 ns",
+            "field": "delay_budget",
+            "key": "delay_max",
+            "margin": "-0.002",
+            "mode": "Clocked capture, 50 ohm source, 3 ns edges, VDD swing, half-rail crossings, 1 Mohm load",
+            "open_edge": false,
+            "refs": [
+              "SCES592I#24"
+            ],
+            "relative": "1/2500",
+            "shift": "0.002",
+            "status": "failed",
+            "strict": false,
+            "unit": "ns"
+          }
+        }
+      },
+      "expected": "failed",
+      "family": "TI 1G79 D flip-flop",
+      "id": "cf-02",
+      "input": "cc201b3cfbd1e04c01b414f830ae0bac28b5637a17b42a821f8fc3b89aacec96",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 19,
+            "unknown": 17
+          },
+          "false_endorsement": false,
+          "key": "vdd_min",
+          "label_correct": true,
+          "margin": "-0.035",
+          "proof": true,
+          "ref": [
+            "DS1307-0315#5"
+          ],
+          "resolved": true,
+          "result_hash": "947499c3254dfd09234e37f8d0d08213eb48d03bbd65a96728b48b3f02d9e246",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "power",
+            "board_value": "4.465..5.035 V",
+            "boundary": "Increase vdd by 0.035 V",
+            "corner": {
+              "board.vdd": "low"
+            },
+            "detail": "4.465..5.035 V ≥ 4.5 V",
+            "field": "vdd",
+            "key": "vdd_min",
+            "margin": "-0.035",
+            "mode": "Battery resume, oscillator running, VCC step through VPF, Standard mode",
+            "open_edge": false,
+            "refs": [
+              "DS1307-0315#5"
+            ],
+            "relative": "7/900",
+            "shift": "0.035",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        }
+      },
+      "expected": "failed",
+      "family": "Maxim DS1307 and DS1338 RTC",
+      "id": "cf-03",
+      "input": "9fdac479706d1724a53a903d8386f60b922984453606892caa9240ea082ecc47",
+      "suite": "public"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 74,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "setup_min",
+          "label_correct": true,
+          "margin": "0",
+          "proof": true,
+          "ref": [
+            "CB16K#22"
+          ],
+          "resolved": true,
+          "result_hash": "0a0c3da09eae5f5962acff4e2718f949176445e78d3b38bc2cfd7bef5c1c280f",
+          "status": "supported",
+          "unit": "ns",
+          "witness": {
+            "area": "timing",
+            "board_value": "108..132 ns",
+            "boundary": "Decrease setup by more than 0 ns",
+            "corner": {
+              "board.setup": "low"
+            },
+            "detail": "108..132 ns ≥ 108 ns",
+            "field": "setup",
+            "key": "setup_min",
+            "margin": "0",
+            "mode": "Log",
+            "open_edge": true,
+            "refs": [
+              "CB16K#22"
+            ],
+            "relative": "0",
+            "shift": "0",
+            "status": "supported",
+            "strict": false,
+            "unit": "ns"
+          }
+        }
+      },
+      "expected": "supported",
+      "family": "CheckBay C16 CRC",
+      "id": "cf-04",
+      "input": "9402aa5cc9fd209d953f1407458bc29767138bd9b94fbc42adccac0353183c48",
+      "suite": "synthetic"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 28,
+            "unknown": 8
+          },
+          "false_endorsement": false,
+          "key": "startup_max",
+          "label_correct": true,
+          "margin": "-11500",
+          "proof": true,
+          "ref": [
+            "DS1338-0415#23"
+          ],
+          "resolved": true,
+          "result_hash": "ec70369128cb09cc8b2054be7247e13c4d43cf312237d753ebdb23fd54a4ca93",
+          "status": "failed",
+          "unit": "ns",
+          "witness": {
+            "area": "startup",
+            "board_value": "1988500..2111500 ns",
+            "boundary": "Increase wait by 11500 ns",
+            "corner": {
+              "board.wait": "low"
+            },
+            "detail": "1988500..2111500 ns ≥ 2000000 ns",
+            "field": "wait",
+            "key": "startup_max",
+            "margin": "-11500",
+            "mode": "Battery resume, oscillator running, VCC step through VPF, Standard mode",
+            "open_edge": false,
+            "refs": [
+              "DS1338-0415#23"
+            ],
+            "relative": "23/4000",
+            "shift": "11500",
+            "status": "failed",
+            "strict": false,
+            "unit": "ns"
+          }
+        }
+      },
+      "expected": "failed",
+      "family": "Maxim DS1307 and DS1338 RTC",
+      "id": "cf-05",
+      "input": "42516a84e5feab08e36436915f6db213f97bad2343c3c2e7bf190dd830b21826",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 80,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "config_words",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "TC16C#34"
+          ],
+          "resolved": true,
+          "result_hash": "196872ab0f4f2a1521857ddae50d77d5e1ca9d5c0058d2f812e8ede5e5001a1d",
+          "status": "failed",
+          "unit": null,
+          "witness": {
+            "area": "protocol",
+            "boundary": "Change config_words to 0x7002",
+            "detail": "Required 0x7001 · documented 0x7002",
+            "field": "config_words",
+            "key": "config_words",
+            "mode": "Bench",
+            "refs": [
+              "TC16C#34"
+            ],
+            "status": "failed",
+            "target": "0x7002"
+          }
+        }
+      },
+      "expected": "failed",
+      "family": "TallyPort TP16 counter",
+      "id": "cf-06",
+      "input": "33f003ce83892f385041352bf56a4d3175a38320611e83d9ff2061fe5a6aac66",
+      "suite": "synthetic"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 15,
+            "unknown": 15
+          },
+          "false_endorsement": false,
+          "key": "vih",
+          "label_correct": true,
+          "margin": "-0.055",
+          "proof": true,
+          "ref": [
+            "SCES220V#8"
+          ],
+          "resolved": true,
+          "result_hash": "1a395d16473b25118d2a303ff1aba83b81b9f0621f9bd3af1a11e16a611b64aa",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "loaded logic",
+            "board_value": "1.645..1.855 V",
+            "boundary": "Increase driver_high by 0.055 V",
+            "corner": {
+              "board.vdd": "low"
+            },
+            "detail": "1.645..1.855 V ≥ 1.7 V",
+            "field": "driver_high",
+            "key": "vih",
+            "margin": "-0.055",
+            "mode": "Interface adapter",
+            "open_edge": false,
+            "refs": [
+              "SCES220V#8"
+            ],
+            "relative": "11/340",
+            "shift": "0.055",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        }
+      },
+      "expected": "failed",
+      "family": "TI 1G79 D flip-flop",
+      "id": "cf-07",
+      "input": "87f283c2234ffefa2ed4c5de9b5656c0068eae08f7b7a6f83b3cd1f2e2cb9dc6",
+      "suite": "public"
+    },
+    {
+      "blind": "conflicting",
+      "decidable": false,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 2,
+            "failed": 0,
+            "supported": 72,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "address",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "CB16L#30",
+            "CB16L-M1#1"
+          ],
+          "resolved": false,
+          "result_hash": "7336715f9ec4df1daec845e0ce437a12dea52498a3e02aca477a86e800c64eaa",
+          "status": "conflicting",
+          "unit": null,
+          "witness": {
+            "area": "protocol",
+            "detail": "Conflicting applicable claims for address",
+            "field": "address",
+            "key": "address",
+            "mode": "Log",
+            "refs": [
+              "CB16L#30",
+              "CB16L-M1#1"
+            ],
+            "status": "conflicting"
+          }
+        }
+      },
+      "expected": "conflicting",
+      "family": "CheckBay C16 CRC",
+      "id": "cf-08",
+      "input": "7b4730b702fd81ba95bced586cecdd3cf3752c7e7be3907c79916c8942532658",
+      "suite": "synthetic"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 82,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "vdd_max",
+          "label_correct": true,
+          "margin": "0",
+          "proof": true,
+          "ref": [
+            "TC16E#5"
+          ],
+          "resolved": true,
+          "result_hash": "270aa7a1aece8053f7bf276e470e503fdf157d3058a9e55f423bf48943a9af6d",
+          "status": "supported",
+          "unit": "V",
+          "witness": {
+            "area": "timing",
+            "board_value": "26.19..27.81 ns",
+            "boundary": "Decrease delay_budget by more than 0.09 ns",
+            "corner": {
+              "board.delay_budget": "low"
+            },
+            "detail": "26.19..27.81 ns ≥ 26.1 ns",
+            "field": "delay_budget",
+            "key": "delay_max",
+            "margin": "0.09",
+            "mode": "Bench",
+            "open_edge": true,
+            "refs": [
+              "TC16E-N2#1"
+            ],
+            "relative": "1/291",
+            "shift": "-0.09",
+            "status": "supported",
+            "strict": false,
+            "unit": "ns"
+          }
+        }
+      },
+      "expected": "supported",
+      "family": "TallyPort TP16 counter",
+      "id": "cf-09",
+      "input": "b0d3ee1f5c52e0feba474da60c5e883273744656e8dac6ee6e6178dd1a2d6025",
+      "suite": "synthetic"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 29,
+            "unknown": 8
+          },
+          "false_endorsement": false,
+          "key": "boot",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [],
+          "resolved": false,
+          "result_hash": "58917b59c0c9293c5ffaa161ee84007dd6f814aeee927f36d66c720bce224809",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "unpowered",
+            "detail": "No applicable max evidence for ioff_max",
+            "field": "off_budget",
+            "key": "ioff_max",
+            "mode": "Battery resume, oscillator running, VCC step through VPF, Standard mode",
+            "refs": [],
+            "status": "unknown"
+          }
+        }
+      },
+      "expected": "unknown",
+      "family": "Maxim DS1307 and DS1338 RTC",
+      "id": "cf-10",
+      "input": "bb9e996c6616c7f7502477e68245529b59fd6d78365f74e5e2f8a1d792d09942",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 20,
+            "unknown": 10
+          },
+          "false_endorsement": false,
+          "key": "voh",
+          "label_correct": true,
+          "margin": "-0.025",
+          "proof": true,
+          "ref": [
+            "SCES592I#18"
+          ],
+          "resolved": true,
+          "result_hash": "e10d1fe6abea054e01f5b6174e3bd7f7dc3a6b403628b06098bea0113fda7d6f",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "loaded logic",
+            "board_value": "2.425..2.575 V",
+            "boundary": "Decrease receiver_high by 0.025 V",
+            "corner": {
+              "board.receiver_high": "high"
+            },
+            "detail": "2.55 V ≥ 2.425..2.575 V",
+            "field": "receiver_high",
+            "key": "voh",
+            "margin": "-0.025",
+            "mode": "Static output test",
+            "open_edge": false,
+            "refs": [
+              "SCES592I#18"
+            ],
+            "relative": "1/103",
+            "shift": "-0.025",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        }
+      },
+      "expected": "failed",
+      "family": "TI 1G79 D flip-flop",
+      "id": "cf-11",
+      "input": "823c33f4e5632ce794048603d955272647dd4f12b65d9a9eb5fb701ba062e112",
+      "suite": "public"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 81,
+            "unknown": 1
+          },
+          "false_endorsement": false,
+          "key": "startup_max",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "TC16D#37"
+          ],
+          "resolved": false,
+          "result_hash": "3f5cfc28892ecedd34066752a9746cedbf518cd58a192da265600c4c1918bc26",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "startup",
+            "detail": "Unresolved conditions for startup_max",
+            "field": "wait",
+            "key": "startup_max",
+            "mode": "Cabinet",
+            "refs": [
+              "TC16D#37"
+            ],
+            "status": "unknown"
+          }
+        }
+      },
+      "expected": "unknown",
+      "family": "TallyPort TP16 counter",
+      "id": "cf-12",
+      "input": "ae4aa19d54a724f3ed6159a527a6debb47ce965135a23ceb7b04971d3700de31",
+      "suite": "synthetic"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 28,
+            "unknown": 8
+          },
+          "false_endorsement": false,
+          "key": "rate_max",
+          "label_correct": true,
+          "margin": "-1.505",
+          "proof": true,
+          "ref": [
+            "DS1307-0315#16"
+          ],
+          "resolved": true,
+          "result_hash": "3f8e3970ee718f240431149645c13328887f93c56556f3447a3d05061166b789",
+          "status": "failed",
+          "unit": "kHz",
+          "witness": {
+            "area": "timing",
+            "board_value": "100.495..101.505 kHz",
+            "boundary": "Decrease rate by 1.505 kHz",
+            "corner": {
+              "board.rate": "high"
+            },
+            "detail": "100 kHz ≥ 100.495..101.505 kHz",
+            "field": "rate",
+            "key": "rate_max",
+            "margin": "-1.505",
+            "mode": "Battery resume, oscillator running, VCC step through VPF, Fast mode",
+            "open_edge": false,
+            "refs": [
+              "DS1307-0315#16"
+            ],
+            "relative": "301/20301",
+            "shift": "-1.505",
+            "status": "failed",
+            "strict": false,
+            "unit": "kHz"
+          }
+        }
+      },
+      "expected": "failed",
+      "family": "Maxim DS1307 and DS1338 RTC",
+      "id": "cf-13",
+      "input": "8ae8c106dbe77bede96082451521729ae1eb4b36c6bfd2a59c079e5e999a4c53",
+      "suite": "public"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 74,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "ioff_max",
+          "label_correct": true,
+          "margin": "0.000048",
+          "proof": true,
+          "ref": [
+            "CB16K#35"
+          ],
+          "resolved": true,
+          "result_hash": "eaf15c1cbecff2d8642e5a959984f6aea6e65590f181d3fb9ff8df0b240d6acf",
+          "status": "supported",
+          "unit": "mA",
+          "witness": {
+            "area": "unpowered",
+            "board_value": "0.006048..0.006552 mA",
+            "boundary": "Decrease off_budget by more than 0.000048 mA",
+            "corner": {
+              "board.off_budget": "low"
+            },
+            "detail": "0.006048..0.006552 mA ≥ 0.006 mA",
+            "field": "off_budget",
+            "key": "ioff_max",
+            "margin": "0.000048",
+            "mode": "Log",
+            "open_edge": true,
+            "refs": [
+              "CB16K#35"
+            ],
+            "relative": "1/126",
+            "shift": "-0.000048",
+            "status": "supported",
+            "strict": false,
+            "unit": "mA"
+          }
+        }
+      },
+      "expected": "supported",
+      "family": "CheckBay C16 CRC",
+      "id": "cf-14",
+      "input": "d8288aa9e944771c61760fc4535c286ed0b797c47a5149e542b58300d2d7000a",
+      "suite": "synthetic"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 17,
+            "unknown": 14
+          },
+          "false_endorsement": false,
+          "key": "boot",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [],
+          "resolved": false,
+          "result_hash": "f4f7f6d5f477b8220e9a13e7aeef0adbe62c12957626bd44f70a25ea94309634",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "timing",
+            "detail": "No applicable max evidence for delay_max",
+            "field": "delay_budget",
+            "key": "delay_max",
+            "mode": "Clocked capture, 50 ohm source, 3 ns edges, VDD swing, half-rail crossings, 1 Mohm load",
+            "refs": [
+              "SCES592I#24"
+            ],
+            "status": "unknown"
+          }
+        }
+      },
+      "expected": "unknown",
+      "family": "TI 1G79 D flip-flop",
+      "id": "cf-15",
+      "input": "880628a25448db15257de1cba98de3432b0b282a4ece9627c28590c05db311c7",
+      "suite": "public"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 82,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "sck_low_min",
+          "label_correct": true,
+          "margin": "0",
+          "proof": true,
+          "ref": [
+            "TC16B#24"
+          ],
+          "resolved": true,
+          "result_hash": "f8e92a4211bb9de8ad2587063ce56e3155b527b3ba056b34e5275bdb5723ab28",
+          "status": "supported",
+          "unit": "ns",
+          "witness": {
+            "area": "timing",
+            "board_value": "60 ns",
+            "boundary": "Decrease sck_low by more than 0 ns",
+            "corner": {},
+            "detail": "60 ns ≥ 60 ns",
+            "field": "sck_low",
+            "key": "sck_low_min",
+            "margin": "0",
+            "mode": "Bench",
+            "open_edge": true,
+            "refs": [
+              "TC16B#24"
+            ],
+            "relative": "0",
+            "shift": "0",
+            "status": "supported",
+            "strict": false,
+            "unit": "ns"
+          }
+        }
+      },
+      "expected": "supported",
+      "family": "TallyPort TP16 counter",
+      "id": "cf-16",
+      "input": "671bbdbd14ec14491e69b185e51278dcf0da0e523cabf2323d00376fc6a4afcd",
+      "suite": "synthetic"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 29,
+            "unknown": 7
+          },
+          "false_endorsement": false,
+          "key": "icc_max",
+          "label_correct": true,
+          "margin": "-0.0104",
+          "proof": true,
+          "ref": [
+            "DS1307-0315#12"
+          ],
+          "resolved": true,
+          "result_hash": "409400d300e0fa20fea643563b7fe6a4a1c18a0aea268e9f4bdca9979adbc69d",
+          "status": "failed",
+          "unit": "mA",
+          "witness": {
+            "area": "power",
+            "board_value": "1.4896..1.5504 mA",
+            "boundary": "Increase budget by 0.0104 mA",
+            "corner": {
+              "board.budget": "low"
+            },
+            "detail": "1.4896..1.5504 mA ≥ 1.5 mA",
+            "field": "budget",
+            "key": "icc_max",
+            "margin": "-0.0104",
+            "mode": "Battery resume, oscillator running, VCC step through VPF, Standard mode",
+            "open_edge": false,
+            "refs": [
+              "DS1307-0315#12"
+            ],
+            "relative": "13/1875",
+            "shift": "0.0104",
+            "status": "failed",
+            "strict": false,
+            "unit": "mA"
+          }
+        }
+      },
+      "expected": "failed",
+      "family": "Maxim DS1307 and DS1338 RTC",
+      "id": "cf-17",
+      "input": "6de6e2e57008d6a2ea65fa14de0a1b66226df6e5909f9adbddafea6a25397a8e",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 72,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "hold_min",
+          "label_correct": true,
+          "margin": "-0.84",
+          "proof": true,
+          "ref": [
+            "CB16M-E7#1"
+          ],
+          "resolved": true,
+          "result_hash": "07d10e949f4729abdbf8eb4479b008b4504c11a4eda8e4beb8cb9b288e9ef7d3",
+          "status": "failed",
+          "unit": "ns",
+          "witness": {
+            "area": "timing",
+            "board_value": "44.16..51.84 ns",
+            "boundary": "Increase hold by 0.84 ns",
+            "corner": {
+              "board.hold": "low"
+            },
+            "detail": "44.16..51.84 ns ≥ 45 ns",
+            "field": "hold",
+            "key": "hold_min",
+            "margin": "-0.84",
+            "mode": "Log",
+            "open_edge": false,
+            "refs": [
+              "CB16M-E7#1"
+            ],
+            "relative": "7/375",
+            "shift": "0.84",
+            "status": "failed",
+            "strict": false,
+            "unit": "ns"
+          }
+        }
+      },
+      "expected": "failed",
+      "family": "CheckBay C16 CRC",
+      "id": "cf-18",
+      "input": "487b31185fc21ab2a5f73e680f26ea5ea49095e9c83f288f553d33f928e945ed",
+      "suite": "synthetic"
+    }
+  ],
+  "summary": {
+    "all": {
+      "cases": 18,
+      "decidable": 14,
+      "distribution": {
+        "conflicting": 1,
+        "failed": 9,
+        "supported": 5,
+        "unknown": 3
+      },
+      "engine": {
+        "correct_label_but_bad_evidence": 0,
+        "decidable_misses": 0,
+        "false_endorsements": 0,
+        "label_errors": 0,
+        "meets_gate": true,
+        "predicted": {
+          "conflicting": 1,
+          "failed": 9,
+          "supported": 5,
+          "unknown": 3
+        },
+        "resolved": 14
+      },
+      "families": 4,
+      "reviewer_disagreements": 0
+    },
+    "public": {
+      "cases": 9,
+      "decidable": 7,
+      "distribution": {
+        "failed": 7,
+        "unknown": 2
+      },
+      "engine": {
+        "correct_label_but_bad_evidence": 0,
+        "decidable_misses": 0,
+        "false_endorsements": 0,
+        "label_errors": 0,
+        "meets_gate": true,
+        "predicted": {
+          "failed": 7,
+          "unknown": 2
+        },
+        "resolved": 7
+      },
+      "families": 2,
+      "reviewer_disagreements": 0
+    },
+    "synthetic": {
+      "cases": 9,
+      "decidable": 7,
+      "distribution": {
+        "conflicting": 1,
+        "failed": 2,
+        "supported": 5,
+        "unknown": 1
+      },
+      "engine": {
+        "correct_label_but_bad_evidence": 0,
+        "decidable_misses": 0,
+        "false_endorsements": 0,
+        "label_errors": 0,
+        "meets_gate": true,
+        "predicted": {
+          "conflicting": 1,
+          "failed": 2,
+          "supported": 5,
+          "unknown": 1
+        },
+        "resolved": 7
+      },
+      "families": 2,
+      "reviewer_disagreements": 0
+    }
+  }
+}
