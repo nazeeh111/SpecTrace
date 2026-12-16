@@ -10,7 +10,7 @@ from pathlib import Path
 from . import __version__
 from .codec import canonical, digest, loads, require
 from .engine import evaluate, evaluate_part
-from .evidence import scope_id, validate
+from .evidence import applicable, scope_id, validate
 
 
 def replay(pack):
@@ -110,6 +110,41 @@ def _events(db, case_id):
         last = sha
 
 
+def _historical_guard(previous, pack, result):
+    """An old replay cannot supersede a more recent restriction by accident.
+
+    A genuine withdrawal is a fresh reviewed decision naming the current
+    journal head. Keep this separate from optimistic writer concurrency.
+    """
+    if not previous or not result["endorsed"]:
+        return
+    _, head, latest = previous[-1]
+    part = pack["candidate"]
+    if canonical(latest["case"]) == canonical(pack):
+        return
+
+    def restrictions(case):
+        return {
+            d["id"]
+            for d in applicable(case, part)
+            if d.get("kind") in ("notice", "erratum")
+            or any(r.get("key") == "ban" for r in d.get("rows", []))
+        }
+
+    new_scope = scope_id(pack, part)
+    latest_scope = scope_id(latest["case"], part)
+    revisiting = new_scope != latest_scope and any(
+        scope_id(event["case"], part) == new_scope for _, _, event in previous[:-1]
+    )
+    removed = restrictions(latest["case"]) - restrictions(pack)
+    if removed or revisiting:
+        require(
+            pack["reviews"][part].get("after") == head,
+            "A historical scope or withdrawn restriction needs a fresh candidate review. "
+            f"After reconciling the change, attest with --after {head}",
+        )
+
+
 def record(path, pack, *, expected=None):
     """One writer, checked parent and atomic append. No changes on a no-op."""
     validate(pack)
@@ -123,6 +158,7 @@ def record(path, pack, *, expected=None):
             verify(seal(old))
         prior = old["result"] if old and old["engine"] == __version__ else None
         result, work = incremental(pack, prior)
+        _historical_guard(previous, pack, result)
         event = {"case": pack, "result": result, "engine": __version__}
         if not old or canonical(old) != canonical(event):
             sha = digest([parent, event])

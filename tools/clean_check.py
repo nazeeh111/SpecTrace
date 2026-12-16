@@ -64,6 +64,9 @@ def test(cli):
         assert (r["key"], r["margin"], r["unit"], r["refs"]) == ("delay_max", "-1.5", "ns", ["E1#1"])
         assert json.loads(run("replay", "decision.json", "--json")) == after
         assert json.loads(run("replay", "old.replay.json", "--json")) == out[0]
+        live = json.loads(run("replay", "old.replay.json", "--against", "reviewed.json", "--json"))
+        assert live["current"] == after and live["invalidated"] == ["candidate"]
+        run("check", "old.json", "--journal", "runs.db", ok=False)
         journal = run("history", "runs.db", "sync", "--backup", "backup.json")
         run("recover", "backup.json", "new.db")
         assert run("history", "new.db", "sync") == journal

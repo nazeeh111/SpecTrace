@@ -1,0 +1,2423 @@
+{
+  "cases": {
+    "mv-b4": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-B4-T8-B7-L2502-D#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.enable"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.function"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.polarity"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Battery.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Battery.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.vdd"
+      }
+    ],
+    "mv-u7": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-U7-T8-B7-L2502-D#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.enable"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.function"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.polarity"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Battery.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Battery.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.vdd"
+      }
+    ],
+    "mv-v1": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "MILLARC-MV07-V1-T8-B7-L2502-D#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.enable"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.function"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.polarity"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Battery.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Battery.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Dock.vdd"
+      }
+    ],
+    "od-b7": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#31"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#32"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#33"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#34"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#35"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-B7-S5-C4-L2440-D#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.address"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.arbitration"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.bit_order"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.commands"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.hold"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.registers"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.setup"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.stretch"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.word"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.open_drain"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Interior.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Interior.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Sunlit.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Sunlit.vdd"
+      }
+    ],
+    "od-j6": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#31"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#32"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#33"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#34"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#35"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#36"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "FENNLOW-OD58-J6-S5-C4-L2440-D#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.address"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.arbitration"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.bit_order"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.commands"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.hold"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.registers"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.setup"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.stretch"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.word"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.open_drain"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Interior.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Interior.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Sunlit.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Sunlit.vdd"
+      }
+    ],
+    "rs-k4": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#31"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#32"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#33"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#34"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#35"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#36"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#37"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#38"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#39"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#40"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#41"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#42"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#43"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#44"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#45"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#46"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#8"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#9"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.acquisition"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.bit_order"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.bits"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.coding"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.commands"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.conversion"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.cs"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.edge"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.hold"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.registers"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.sample_rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.setup"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.spi_mode"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.word"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.reference"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_r"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Readout.analog"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Readout.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Readout.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Warm.analog"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Warm.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Warm.vdd"
+      }
+    ],
+    "rs-r9": [
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#1"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#10"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#11"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#12"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#13"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#14"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#15"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#16"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#17"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#18"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#19"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#2"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#20"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#21"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#22"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#23"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#24"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#25"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#26"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#27"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#28"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#29"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#3"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#30"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#31"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#32"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#33"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#34"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#35"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#36"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#37"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#38"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#39"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#4"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#40"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#41"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#42"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#43"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#44"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#45"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#5"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#6"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#7"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "unknown",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-D#9"
+      },
+      {
+        "kind": "evidence",
+        "outcome": "failed",
+        "removed": "QUOINFIELD-RS15-R9-M10-E2-L2413-E#1"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.acquisition"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.bit_order"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.bits"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.coding"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.commands"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.conversion"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.cs"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.edge"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.hold"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.protocol"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.registers"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.sample_rate"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.setup"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.spi_mode"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.wait"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "firmware.word"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.boot"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.capacitance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.clearance"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.delay_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.drive"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.driver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.input_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.load_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_budget"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_peak"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.off_state"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_high"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.receiver_low"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.reference"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.sink_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_r"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "fixed.source_reserve"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Readout.analog"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Readout.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Readout.vdd"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Warm.analog"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Warm.temperature"
+      },
+      {
+        "kind": "input",
+        "outcome": "unknown",
+        "removed": "Warm.vdd"
+      }
+    ]
+  },
+  "false_endorsements": 0,
+  "missing_guarantee": 250,
+  "missing_input": 230,
+  "omissions": 480,
+  "original_positions": 7
+}

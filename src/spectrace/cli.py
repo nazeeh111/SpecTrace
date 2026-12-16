@@ -134,6 +134,10 @@ def parser():
     command("scope", "print the digests a reviewer must inspect", "case")
     p = emit(command("attest", "record extent of a completed scope review", "case", "role", "digest"))
     p.add_argument("--reviewer", required=True)
+    p.add_argument(
+        "--after",
+        help="current journal head when withdrawing a restriction or restoring an earlier scope",
+    )
     p.add_argument("--reason", required=True)
     p = command("report", "write a portable interactive HTML report")
     p.add_argument("cases", nargs="*")
@@ -298,6 +302,12 @@ def run(a):
         require(a.role in ("incumbent", "candidate"), "Choose candidate or incumbent")
         pack = validate(read(a.case))
         review(pack, pack[a.role], a.reviewer, a.reason, a.digest)
+        if a.after:
+            require(
+                len(a.after) == 64 and all(c in "0123456789abcdef" for c in a.after),
+                "Expected current journal SHA-256",
+            )
+            pack["reviews"][pack[a.role]]["after"] = a.after
         save(a.output, pack)
     elif cmd in ("app", "report"):
         from .app import page, serve

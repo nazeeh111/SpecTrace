@@ -34,11 +34,12 @@ jobs:
           python tools/clean_check.py spectrace
           python tools/package.py
           python tools/clean_check.py python "$PWD/dist/SpecTrace-0.2.0.pyz"
-          python benchmarks/score.py --output local/scoring
+          python benchmarks/score.py --check
+          python benchmarks/omissions.py --check
           python benchmarks/compare.py --check
           spectrace evaluate benchmarks/comparisons/balanced/results.json -o local/experiment.json
           python -c 'import json; assert json.load(open("local/experiment.json")) == json.load(open("benchmarks/comparisons/balanced/langfuse.json"))'
-          spectrace evaluate local/scoring/results.json -o local/scores.json
+          spectrace evaluate benchmarks/results/results.json -o local/scores.json
           python -m pytest --override-ini=pythonpath= -q --tb=short -rs
       - name: Test a public TI PDF in scratch space
         run: |

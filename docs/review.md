@@ -37,3 +37,11 @@ LangSmith tracing is disabled around extraction and review. `spectrace evaluate 
 ## What can be replayed
 
 The exported JSON contains normalized sources, file fingerprints where provided, requirements, receipts, status details, signed margins and the engine version. `spectrace replay FILE` checks the SHA-256 and reconstructs the decision without a model or framework. Match the engine version to the commit that generated the file. A digest can detect accidental changes. It provides no protection against an adversary who can replace both the input and digest. Keep independent copies of journal heads. SQLite transactions protect interrupted writes, and the hash chain covers each recorded prior event. Rebuilding a journal verifies each backup before writing to a new path.
+
+## Reopening and recovering reviews
+
+`spectrace replay original.json --against current.json` checks the old proof, compares full input scopes including uncited material and computes the current decision. Historical verification by itself establishes the result on the saved snapshot only. A stale scope invalidates the relevant role even if no previously cited row changed.
+
+The journal numbers revisions per position. Its backup includes ordered envelopes and the final head. For recovery, compare an independently retained head using `spectrace recover backup.json restored.db --head SHA256`. A different head, reordered record, invalid hash or irreproducible current-engine decision stops recovery. Older-engine envelopes remain archival records. Reproduce them with their original version before relying on the old result.
+
+The append path checks the current journal head. To prevent a stale writer from winning a race, pass `spectrace check CASE --journal DB --parent HEAD`. Restoring support by reopening a superseded scope or withdrawing a restriction requires a new signed-off decision naming the latest head, using `spectrace attest CASE candidate DIGEST --reviewer NAME --reason REASON --after HEAD -o REVIEWED`. Inspect the newly applicable and withdrawn material before doing this. Only a journal containing the later evidence can detect a rollback. A standalone offline file cannot know which other records exist.

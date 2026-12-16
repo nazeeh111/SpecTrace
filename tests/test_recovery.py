@@ -114,3 +114,50 @@ def test_earlier_engine_is_archived(tmp_path):
     restore(target, [seal(frozen)])
     assert history(target, "sync")[0]["bundle"]["payload"] == frozen
     assert record(target, p)["work"]["recomputed"] == ["incumbent", "candidate"]
+
+
+def test_stale_reactivation_requires_fresh_disposition(tmp_path):
+    from spectrace.codec import save
+    from spectrace.evidence import scope_id
+
+    path = tmp_path / "history"
+    old = example("sync")
+    record(path, old)
+    fixed = record(path, example("corrected"))
+    with pytest.raises(Invalid, match="historical scope"):
+        record(path, old, expected=fixed["head"])
+    assert len(history(path, "sync")) == 2
+    supplied = tmp_path / "old.json"
+    updated = tmp_path / "updated.json"
+    save(supplied, old)
+    assert (
+        main(
+            [
+                "attest",
+                str(supplied),
+                "candidate",
+                scope_id(old, old["candidate"]),
+                "--reviewer",
+                "Test engineer",
+                "--reason",
+                "Issuer withdrew E1 in controlled exercise",
+                "--after",
+                fixed["head"],
+                "-o",
+                str(updated),
+            ]
+        )
+        == 0
+    )
+    third = record(path, read(updated))
+    assert third["position"] == 3 and third["result"]["endorsed"]
+    assert len(history(path, "sync")) == 3
+
+
+def test_uncited_notice_cannot_vanish(tmp_path):
+    path = tmp_path / "history"
+    p = example("sync")
+    p["documents"].append({**example("E1"), "status": "pending", "rows": []})
+    record(path, p)
+    with pytest.raises(Invalid, match="withdrawn"):
+        record(path, example("sync"))
