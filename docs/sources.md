@@ -23,9 +23,25 @@ The [second starting installation](../src/spectrace/examples/pixel-shifted.json)
 
 | Source | Finding for required clock stretching across the repeater |
 |---|---|
-| [SCPS157D, March 2012, p. 12](https://atta.szlcsc.com/upload/public/pdf/source/20140425/1457707046536.pdf#page=12) | Unknown. The B→C entry records removal of affirmative support references, with no min/max change. C→D changed top marking. The [D description on p. 1](https://www.elektronikjk.com/elementy_czynne/IC/PCA9517.pdf#page=1) supplies no positive stretching guarantee. |
+| [SCPS157D, 20 pages, March 2012](https://www.elektronikjk.com/elementy_czynne/IC/PCA9517.pdf#page=1) | Unknown in this copy alone. Page 1 transitions directly from unpowered tolerance to ordering. Page 12 records removal of affirmative support references in B→C and a marking change in C→D. |
+| [SCPS157D, 23 pages, March 2012](https://atta.szlcsc.com/upload/public/pdf/source/20140425/1457707046536.pdf#page=1) | Failed. The copy carrying the new-design warning explicitly rules out both functions immediately before ordering information. Both copies bear the same revision code. Neither supports stretching. |
 | [SCPS157E, June 2014, p. 1 §2](https://www.ti.com/lit/ds/symlink/pca9517.pdf#page=1) | Failed. The final paragraph explicitly excludes cross-repeater stretching and arbitration. The D→E entry on p. 2 adds four errata. It does not establish support in D. |
 | [SCPS157E, p. 10 §8.2.1 and Fig. 5](https://www.ti.com/lit/ds/symlink/pca9517.pdf#page=10) | A separate B-side rise-time accelerator restriction concerns overshoot around the static offset. Removing acceleration would not erase the independent §2 prohibition. |
 | [SCPS242D, July 2017, TCA9517 §9.3.5](https://www.ti.com/lit/ds/symlink/tca9517.pdf#page=11) | A different part. The hand-off needs overshoot control. No measured or otherwise proven hand-off bound is supplied here. Sections 10.2.2.1–2 on p. 13 discuss pullups and contention. |
 
-The declared I²C position needs stretching without B-side acceleration. At 3.3 V on B, SCPS157E §6.3 note 2 reserves 0.3 VCCB for the first low. Use the §6.5 VILC maximum of 0.4 V for a subsequent low. A declared 0.35 V has 0.05 V margin. Section 6.6 requires 100 ns before START and after STOP, with both sides idle per note 1. The D and E cases demonstrate a loss of uncertainty, never a prior endorsement. The separate fictional [E1](../src/spectrace/examples/E1.json) exercises a supported-to-failed numerical correction.
+The declared I²C position needs stretching without B-side acceleration. At 3.3 V on B, SCPS157E §6.3 note 2 reserves 0.3 VCCB for the first low. Use the §6.5 VILC maximum of 0.4 V for a subsequent low. A declared 0.35 V has 0.05 V margin. Section 6.6 requires 100 ns before START and after STOP, with both sides idle per note 1. Treat the marked D copy and E as negative evidence. The silent D copy alone cannot establish a prior endorsement. An initial fixture incorrectly paired that silent interpretation with the marked archive URL. The live content check exposed the mismatch, and the two source records now have separate identities. The separate fictional [E1](../src/spectrace/examples/E1.json) exercises a supported-to-failed numerical correction.
+
+## A manufacturer correction with a numeric reversal
+
+The fictional E1 example exercises a complete positive decision. The Microchip pair demonstrates a narrower, real timing reversal with other duties deliberately open.
+
+Use the [PIC16C64A-04/P](https://www.digikey.ca/en/products/detail/microchip-technology/PIC16C64A-04-P/249100) at silicon revision A in continuous SPI target mode. The unchanged board supplies 1,180–1,220 ns high, 1,500–1,600 ns low and an instruction cycle TCY of 1,000–1,010 ns. These are hypothetical pin bounds. [Microchip DS30234D p. 205, parameter 2](https://ww1.microchip.com/downloads/en/DeviceDoc/30234D.pdf#page=205) gives TCY = 4/FOSC. The maximum instruction period controls both minima.
+
+| Evidence for the A suffix | High minimum at 1,010 ns TCY | High margin | Low margin |
+|---|---:|---:|---:|
+| [DS30234D p. 211, Table 19-8, 71* and 72*, Min](https://ww1.microchip.com/downloads/en/DeviceDoc/30234D.pdf#page=211) | 1,010 + 20 = 1,030 ns | +150 ns | +470 ns |
+| [DS80095A p. 3, Table 2, 71 and 72, Continuous, New Specification Min](https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/Errata/80095a.pdf#page=3) | 1.25 × 1,010 + 30 = 1,292.5 ns | −112.5 ns | +207.5 ns |
+
+Table 19-8 marks the original bounds as characterized without production testing. Its dagger applies to the center column. The erratum's note 1 ties 73A to the 71A/72A single-byte option. Its 40 ns alternative is inapplicable to the continuous transfer. The no-A PIC16C64 uses [Table 18-8 on p. 195](https://ww1.microchip.com/downloads/en/DeviceDoc/30234D.pdf#page=195). Its evidence remains unchanged. The date for D records the 1997 marking on the specification pages, without inferring an issue month from the contact appendix. The errata sheet bears the 2/01 printing on p. 8.
+
+Only the SCK connection is supplied. No conclusion about the rest of the pin map, configuration words, executable image or startup sequence follows. The high-time **requirement** moves from supported to failed. The **position** moves from unknown to failed. The 112.5 ns change is local to one bound and would require checking the clock period and all other requirements again.

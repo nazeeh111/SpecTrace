@@ -759,6 +759,7 @@
           "value": false
         }
       ],
+      "sha256": "bdd9a889c16f5f5a063e7468a8a9b6d20cb903584df44e691eb3bc805b9d1436",
       "source": "https://www.ti.com/lit/ds/symlink/pca9517.pdf",
       "status": "validated"
     }
@@ -771,8 +772,8 @@
     "TI PCA9517DR": {
       "by": "SpecTrace document pass",
       "complete": true,
-      "reason": "Scope inspected. Unresolved conditions stay open. No measurement or unit qualification.",
-      "scope": "3c034d7b8d604caeaf40ded1e3c96299505db54b2c729dc8990e8cd194908e63"
+      "reason": "Checked this copy's description, revision history and electrical rows. Do not transfer evidence between byte variants.",
+      "scope": "f3791e5c15339dbdf228db50500b9caee74dd43a1302a7a615fd59c8cce76208"
     },
     "TI TCA9517DR": {
       "by": "SpecTrace document pass",

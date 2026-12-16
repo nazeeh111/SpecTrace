@@ -84,7 +84,19 @@ def archived(directory):
             "Check revisions B, C and D",
         )
         hits = [i for i in range(1, 13) if "clockstretch" in pages[i]]
-        require(hits == [12], "Review historical body for a stretching claim")
+        print(
+            "D first-page restriction",
+            "doesnotsupportclockstretching" in pages[1],
+            "hits",
+            hits,
+            flush=True,
+        )
+        require(
+            hits == [1, 12]
+            and "doesnotsupportclockstretching" in pages[1]
+            and "notrecommendedfornewdesigns" in pages[1],
+            "Unexpected marked D copy",
+        )
         print(
             "SCPS157D", sha256(raw).hexdigest(), len(pages), "pages, body mentions stretching on", hits
         )
@@ -92,7 +104,51 @@ def archived(directory):
         path.unlink()
 
 
+def plain(directory):
+    urls = [
+        "https://www.elektronikjk.com/elementy_czynne/IC/PCA9517.pdf",
+        "https://datasheet.octopart.com/PCA9517P-Texas-Instruments-datasheet-13281598.pdf",
+    ]
+    for i, url in enumerate(urls):
+        try:
+            with urlopen(url, timeout=30) as stream:
+                raw = stream.read(10_000_000)
+            if not raw.startswith(b"%PDF-"):
+                continue
+        except OSError as ex:
+            print("Unreachable plain D mirror", i, type(ex).__name__)
+            continue
+        path = Path(directory) / "plain-D.pdf"
+        with path.open("xb") as out:
+            out.write(raw)
+        try:
+            doc = import_document(
+                path,
+                doc_id="D",
+                revision="D",
+                date="2012-03",
+                kind="datasheet",
+                applies=["TI PCA9517DR"],
+            )
+            pages = {p["page"]: re.sub(r"\s+", "", p["text"].lower()) for p in doc["pages"]}
+            hits = [n for n in range(1, 13) if "clockstretch" in pages[n]]
+            print("Plain SCPS157D", i, sha256(raw).hexdigest(), len(pages), "pages", hits)
+            require(
+                len(pages) == 20
+                and "scps157d" in pages[1]
+                and "pca9517dr" in pages[1]
+                and hits == [12]
+                and "deletedallreferences" in pages[12],
+                "Unexpected unmarked D copy",
+            )
+            return
+        finally:
+            path.unlink()
+    raise RuntimeError("No plain D mirror accessible")
+
+
 if __name__ == "__main__":
     main(sys.argv[1])
     if "--archive" in sys.argv:
         archived(sys.argv[1])
+        plain(sys.argv[1])

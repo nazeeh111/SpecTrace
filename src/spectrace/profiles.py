@@ -110,7 +110,14 @@ REPEATER = [
     lower("loaded logic", "b_vol", "b_receiver_low", "V", "max"),
     lower("loaded logic", "vol", "receiver_low", "V", "max"),
 ]
+SPI_TARGET = [
+    lower("timing", "sck_high_min", "sck_high", "ns"),
+    lower("timing", "sck_low_min", "sck_low", "ns"),
+    *same("protocol", "transfer_mode", "spi_mode", "cs", "image", "config_words", "io_map"),
+]
+
 PROFILES = {
+    "spi-target": COMMON + OUTPUT + SYNC + SPI_TARGET,
     "logic": COMMON + OUTPUT + same("protocol", "function", "enable", "polarity"),
     "pixel": COMMON + PIXEL,
     "spi-adc": COMMON + OUTPUT + SYNC + ADC + same("protocol", "spi_mode", "cs"),
@@ -122,6 +129,12 @@ PROFILES = {
 }
 BUS_SIDES = {"i2c": ("",), "repeater": ("", "b_")}
 FW_FIELDS = {
+    "sck_high",
+    "sck_low",
+    "transfer_mode",
+    "image",
+    "config_words",
+    "io_map",
     "protocol",
     "rate",
     "wait",

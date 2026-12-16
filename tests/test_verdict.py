@@ -284,7 +284,7 @@ def test_real_examples():
     assert evaluate(example("pixel-shifted"))["candidate"]["status"] == "unknown"
     p["board"]["modes"][0]["vdd"] = "4.75..5.25 V"
     assert row(p, "vih")["status"] == "unknown"
-    assert row(example("pca-d"), "stretch")["status"] == "unknown"
+    assert row(example("pca-d-plain"), "stretch")["status"] == "unknown"
     p = example("pca-e")
     assert row(p, "stretch")["status"] == "failed"
     assert row(p, "b_vilc")["margin"] == "0.05"
@@ -308,3 +308,25 @@ def test_pixel_period_consistency():
     p = example("pixel-shifted")
     p["board"]["firmware"]["t0h"] = "310 ns"
     assert "bit period" in row(p, "inventory")["detail"]
+
+
+def test_same_revision_different_bytes():
+    initial = example("pca-d-plain")
+    changed = example("pca-d")
+    assert initial["documents"][1]["revision"] == changed["documents"][1]["revision"] == "D"
+    assert row(initial, "stretch")["status"] == "unknown"
+    assert row(changed, "stretch")["status"] == "failed"
+    changed["reviews"] = initial["reviews"]
+    now, work = incremental(changed, evaluate(initial))
+    assert now == evaluate(changed) and work == {"recomputed": ["candidate"], "reused": ["incumbent"]}
+    assert "stale" in now["candidate"]["requirements"][-1]["detail"]
+
+
+def test_silicon_revision_clock():
+    first = example("clock")
+    corrected = example("clock-erratum")
+    assert row(first, "sck_high_min")["margin"] == "150"
+    assert row(corrected, "sck_high_min")["margin"] == "-112.5"
+    assert row(corrected, "sck_low_min")["margin"] == "207.5"
+    corrected["board"]["firmware"]["transfer_mode"] = "single-byte"
+    assert row(corrected, "sck_high_min")["status"] == "unknown"

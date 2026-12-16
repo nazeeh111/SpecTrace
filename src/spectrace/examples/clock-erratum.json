@@ -1,0 +1,286 @@
+{
+  "board": {
+    "connections": {
+      "18": {
+        "net": "CLK",
+        "peers": [
+          "J1.3"
+        ],
+        "role": "SCK"
+      }
+    },
+    "firmware": {
+      "bit_order": "MSB-first",
+      "cs": "active-low",
+      "image": "unchanged board image",
+      "protocol": "SPI",
+      "rate": "360..370 kHz",
+      "sck_high": "1180..1220 ns",
+      "sck_low": "1500..1600 ns",
+      "spi_mode": 0,
+      "transfer_mode": "continuous",
+      "word": 8
+    },
+    "fixed": {
+      "boot": "SPI ready",
+      "clearance": "6 mm",
+      "drive": "push-pull",
+      "instruction_period": "1000..1010 ns"
+    },
+    "footprint": "PDIP-40/600mil",
+    "modes": [
+      {
+        "name": "Continuous clock",
+        "temperature": "25 C",
+        "vdd": "5 V"
+      }
+    ],
+    "profile": "spi-target",
+    "ref": "U7"
+  },
+  "candidate": "Microchip PIC16C64A-04/P (silicon A)",
+  "documents": [
+    {
+      "applies": [
+        "Microchip PIC16C64-04/P"
+      ],
+      "date": "1997",
+      "id": "C64",
+      "kind": "datasheet",
+      "revision": "DS30234D",
+      "rows": [
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SCK input width · target mode · ns",
+            "notes": [
+              "Load circuit in Fig. 18-1",
+              "† Guidance applies only to the center column",
+              "TCY is the instruction cycle, DS30234D p. 205, row 2 for 64A"
+            ],
+            "page": 195,
+            "row": "71 · TSCH",
+            "table": "18-8 · SPI mode requirements"
+          },
+          "grade": "min",
+          "key": "sck_high_min",
+          "value": {
+            "of": "instruction_period",
+            "offset": "20 ns",
+            "scale": "1"
+          },
+          "when": {
+            "instruction_period": {
+              "range": "1000..1010 ns",
+              "unit": "ns"
+            },
+            "temperature": "25 C",
+            "transfer_mode": "continuous",
+            "vdd": "5 V"
+          }
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SCK input width · target mode · ns",
+            "notes": [
+              "Load circuit in Fig. 18-1",
+              "† Guidance applies only to the center column",
+              "TCY is the instruction cycle, DS30234D p. 205, row 2 for 64A"
+            ],
+            "page": 195,
+            "row": "72 · TSCL",
+            "table": "18-8 · SPI mode requirements"
+          },
+          "grade": "min",
+          "key": "sck_low_min",
+          "value": {
+            "of": "instruction_period",
+            "offset": "20 ns",
+            "scale": "1"
+          },
+          "when": {
+            "instruction_period": {
+              "range": "1000..1010 ns",
+              "unit": "ns"
+            },
+            "temperature": "25 C",
+            "transfer_mode": "continuous",
+            "vdd": "5 V"
+          }
+        }
+      ],
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/30234D.pdf",
+      "status": "validated"
+    },
+    {
+      "applies": [
+        "Microchip PIC16C64A-04/P (silicon A)"
+      ],
+      "date": "1997",
+      "id": "C64A",
+      "kind": "datasheet",
+      "revision": "DS30234D",
+      "rows": [
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SCK input width · target mode · ns",
+            "notes": [
+              "Load circuit in Fig. 19-1",
+              "† Guidance applies only to the center column",
+              "* Characterized limit, no production test assertion",
+              "TCY is the instruction cycle, DS30234D p. 205, row 2 for 64A"
+            ],
+            "page": 211,
+            "row": "71* · TSCH",
+            "table": "19-8 · SPI mode requirements"
+          },
+          "grade": "min",
+          "key": "sck_high_min",
+          "value": {
+            "of": "instruction_period",
+            "offset": "20 ns",
+            "scale": "1"
+          },
+          "when": {
+            "instruction_period": {
+              "range": "1000..1010 ns",
+              "unit": "ns"
+            },
+            "temperature": "25 C",
+            "transfer_mode": "continuous",
+            "vdd": "5 V"
+          }
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SCK input width · target mode · ns",
+            "notes": [
+              "Load circuit in Fig. 19-1",
+              "† Guidance applies only to the center column",
+              "* Characterized limit, no production test assertion",
+              "TCY is the instruction cycle, DS30234D p. 205, row 2 for 64A"
+            ],
+            "page": 211,
+            "row": "72* · TSCL",
+            "table": "19-8 · SPI mode requirements"
+          },
+          "grade": "min",
+          "key": "sck_low_min",
+          "value": {
+            "of": "instruction_period",
+            "offset": "20 ns",
+            "scale": "1"
+          },
+          "when": {
+            "instruction_period": {
+              "range": "1000..1010 ns",
+              "unit": "ns"
+            },
+            "temperature": "25 C",
+            "transfer_mode": "continuous",
+            "vdd": "5 V"
+          }
+        }
+      ],
+      "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/30234D.pdf",
+      "status": "validated"
+    },
+    {
+      "applies": [
+        "Microchip PIC16C64A-04/P (silicon A)"
+      ],
+      "date": "2001-02",
+      "id": "DS80095A",
+      "kind": "erratum",
+      "revision": "DS80095A",
+      "rows": [
+        {
+          "cite": {
+            "column": "New Specification / Min",
+            "header": "PIC16C64A silicon A · SCK input width · target mode · ns",
+            "notes": [
+              "Note 1 ties 73A to the single-byte 71A and 72A alternatives",
+              "Original minimum in neighboring column · TCY + 20 ns",
+              "TCY is the instruction cycle, DS30234D p. 205, row 2 for 64A"
+            ],
+            "page": 3,
+            "row": "71 · TSCH · continuous",
+            "table": "Table 2 · SPI correction"
+          },
+          "grade": "min",
+          "key": "sck_high_min",
+          "replaces": "C64A#1",
+          "value": {
+            "of": "instruction_period",
+            "offset": "30 ns",
+            "scale": "1.25"
+          },
+          "when": {
+            "instruction_period": {
+              "range": "1000..1010 ns",
+              "unit": "ns"
+            },
+            "temperature": "25 C",
+            "transfer_mode": "continuous",
+            "vdd": "5 V"
+          }
+        },
+        {
+          "cite": {
+            "column": "New Specification / Min",
+            "header": "PIC16C64A silicon A · SCK input width · target mode · ns",
+            "notes": [
+              "Note 1 ties 73A to the single-byte 71A and 72A alternatives",
+              "Original minimum in neighboring column · TCY + 20 ns",
+              "TCY is the instruction cycle, DS30234D p. 205, row 2 for 64A"
+            ],
+            "page": 3,
+            "row": "72 · TSCL · continuous",
+            "table": "Table 2 · SPI correction"
+          },
+          "grade": "min",
+          "key": "sck_low_min",
+          "replaces": "C64A#2",
+          "value": {
+            "of": "instruction_period",
+            "offset": "30 ns",
+            "scale": "1.25"
+          },
+          "when": {
+            "instruction_period": {
+              "range": "1000..1010 ns",
+              "unit": "ns"
+            },
+            "temperature": "25 C",
+            "transfer_mode": "continuous",
+            "vdd": "5 V"
+          }
+        }
+      ],
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/OTH/ProductDocuments/Errata/80095a.pdf",
+      "status": "validated"
+    }
+  ],
+  "format": "spectrace/1",
+  "id": "continuous",
+  "incumbent": "Microchip PIC16C64-04/P",
+  "privacy": "public",
+  "reviews": {
+    "Microchip PIC16C64-04/P": {
+      "by": "SpecTrace document pass",
+      "complete": true,
+      "reason": "Continuous SCK timing extract. Only clock input is mapped. Remaining device requirements unresolved.",
+      "scope": "35ca53cb31e82f4b27e9b75de1ea4d78d47b3fa065e36b1d9d92fe97add266a4"
+    },
+    "Microchip PIC16C64A-04/P (silicon A)": {
+      "by": "SpecTrace document pass",
+      "complete": true,
+      "reason": "Continuous SCK timing extract. Only clock input is mapped. Remaining device requirements unresolved.",
+      "scope": "7593de37328b2b5383ac7f59052f545cb800adfb0791a46e52ef89fbdc670aee"
+    }
+  },
+  "title": "Continuous SPI input"
+}

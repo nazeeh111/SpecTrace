@@ -22,6 +22,7 @@ Every position compares the declared footprint, worst-case height, full pad func
 | --- | --- |
 | logic | Output high/low under load, test currents, capacitive load, propagation, function, enable and polarity |
 | pixel | Single receiver, word length, color and bit order, high and low times of both symbols, strict reset when specified |
+| spi-target | Serial target, SCK high and low width, transfer mode, configuration words, unchanged image identifier and I/O mapping |
 | spi-adc | Output load and timing, setup, hold, edge, commands, register behavior, word, code, reference, input range, source resistance, sample rate, acquisition, conversion, resolution, mode and CS |
 | i2c | Address, word and bit order, commands, registers, setup, hold, stretching, arbitration, output low and passive bus |
 | repeater | Two passive segments, both supplies, contention after first low, B-side acceleration, cascade, enable sequencing, propagation in both directions and bus protocol |
@@ -36,7 +37,7 @@ Quantities are decimal strings such as `"3300 mV"`, `"1.7..1.9 V"` or `{"nominal
 
 ## Evidence and scope
 
-A document has a unique `id` without #, `kind` (datasheet, board, firmware, erratum or notice), `source` (HTTPS URL, local content address or fixture identifier), `revision`, `date` (YYYY-MM or YYYY-MM-DD), `applies` (exact identities), `status` and `rows`. Use `["*"]` for a possible global prohibition, never for a guarantee. Keep the raw SHA-256 on local imports. A pending document immediately withholds endorsement. Do not transcribe a later PDF into an older revision.
+A document has a unique `id` without #, `kind` (datasheet, board, firmware, erratum or notice), `source` (HTTPS URL, local content address or fixture identifier), `revision`, `date` (YYYY, YYYY-MM or YYYY-MM-DD), `applies` (exact identities), `status` and `rows`. Use `["*"]` for a possible global prohibition, never for a guarantee. Keep the raw SHA-256 on local imports. A pending document immediately withholds endorsement. Do not transcribe a later PDF into an older revision.
 
 A row has a `key`, `grade`, `value` and a `cite` object containing a positive printed `page`, `table` or section, `row`, `column`, `header` including conditions, and `notes` including all relevant footnotes. Use an explicit empty array when no footnote applies. Encode material restrictions as `when` guards or `ban` rows as well. The engine cannot infer the meaning of prose. A `target` can narrow a multi-part document. Check each variant explicitly. Expected grades are min, max or statement. Typical, simulated, example and absolute data have their own ineligible grades. For an erratum, reference an earlier fact with `"replaces":"document-id#1"` (one-based). A new applicable `ban` is a statement whose value explains the prohibition. Never overwrite the old document to issue a correction.
 

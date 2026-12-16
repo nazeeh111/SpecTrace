@@ -17,6 +17,8 @@ const payload = () => cases[index].payload;
 const summary = () => payload().result[role];
 const keys = {
   delay_max: "Propagation delay",
+  sck_high_min: "SCK high time",
+  sck_low_min: "SCK low time",
   ioff_max: "Off-state leakage",
   iih_max: "High input leakage",
   iil_max: "Low input leakage",

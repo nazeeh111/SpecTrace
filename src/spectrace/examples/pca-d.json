@@ -499,19 +499,253 @@
         },
         {
           "cite": {
-            "column": "Changes",
-            "header": "SCPS157D",
+            "column": "MIN",
+            "header": "Operating free-air range",
             "notes": [
-              "Clock stretching and arbitration support references removed before D",
-              "C → D concerns package marking"
+              "(1) Low-voltage rail"
             ],
-            "page": 12,
-            "row": "B → C",
-            "table": "Revision History"
+            "page": 4,
+            "row": "VCCA",
+            "table": "Recommended Operating Conditions"
           },
-          "grade": "example",
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "0.9 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [
+              "(1) Low-voltage rail"
+            ],
+            "page": 4,
+            "row": "VCCA",
+            "table": "Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "5.5 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 4,
+            "row": "VCCB",
+            "table": "Recommended Operating Conditions"
+          },
+          "grade": "min",
+          "key": "vccb_min",
+          "value": "2.7 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 4,
+            "row": "VCCB",
+            "table": "Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "vccb_max",
+          "value": "5.5 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 4,
+            "row": "TA",
+            "table": "Recommended Operating Conditions"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-40 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 4,
+            "row": "TA",
+            "table": "Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "85 C"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 4,
+            "row": "VIH · SDAA/SCLA",
+            "table": "Recommended Operating Conditions"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.7"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 4,
+            "row": "VIL · SDAA/SCLA",
+            "table": "Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.28"
+          }
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 4,
+            "row": "VIH · SDAB/SCLB",
+            "table": "Recommended Operating Conditions"
+          },
+          "grade": "min",
+          "key": "b_vih",
+          "value": {
+            "of": "vccb",
+            "scale": "0.7"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [
+              "(2) First low only, subsequent lows use VILC"
+            ],
+            "page": 4,
+            "row": "VIL · SDAB/SCLB",
+            "table": "Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "b_vil",
+          "value": {
+            "of": "vccb",
+            "scale": "0.3"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VCCB 2.7–5.5 V · TA −40 to 85 °C · GND 0 V",
+            "notes": [
+              "p. 4 note 2 · applies after the initial low"
+            ],
+            "page": 5,
+            "row": "VILC · SDAB/SCLB",
+            "table": "Electrical Characteristics"
+          },
+          "grade": "max",
+          "key": "b_vilc",
+          "value": "0.4 V",
+          "when": {
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "vccb": {
+              "range": "2.7..5.5 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Recommended free-air temperature",
+            "notes": [
+              "(1) Both bus and repeater port idle on EN changes"
+            ],
+            "page": 5,
+            "row": "tsu · before START",
+            "table": "Timing Requirements"
+          },
+          "grade": "min",
+          "key": "enable_setup_min",
+          "value": "100 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Recommended free-air temperature",
+            "notes": [
+              "(1) Both bus and repeater port idle on EN changes"
+            ],
+            "page": 5,
+            "row": "th · after STOP",
+            "table": "Timing Requirements"
+          },
+          "grade": "min",
+          "key": "enable_hold_min",
+          "value": "100 ns"
+        },
+        {
+          "cite": {
+            "column": "Note 1",
+            "header": "Recommended free-air temperature",
+            "notes": [
+              "(1) Both bus and repeater port idle on EN changes"
+            ],
+            "page": 5,
+            "row": "tsu and th",
+            "table": "Timing Requirements"
+          },
+          "grade": "statement",
+          "key": "enable_idle",
+          "value": true
+        },
+        {
+          "cite": {
+            "column": "Across repeater",
+            "header": "PCA9517 · SCPS157D · copy bearing NRND marking",
+            "notes": [
+              "p. 12 · support references removed in B to C. C to D only changes marking.",
+              "The 20-page copy bearing the same revision lacks this sentence."
+            ],
+            "page": 1,
+            "row": "Last paragraph before ordering table",
+            "table": "Description / ordering information"
+          },
+          "grade": "statement",
           "key": "stretch",
-          "value": "No positive support claim"
+          "value": false
+        },
+        {
+          "cite": {
+            "column": "Across repeater",
+            "header": "PCA9517 · SCPS157D · copy bearing NRND marking",
+            "notes": [
+              "p. 12 · support references removed in B to C. C to D only changes marking.",
+              "The 20-page copy bearing the same revision lacks this sentence."
+            ],
+            "page": 1,
+            "row": "Last paragraph before ordering table",
+            "table": "Description / ordering information"
+          },
+          "grade": "statement",
+          "key": "arbitration",
+          "value": false
         }
       ],
       "source": "https://atta.szlcsc.com/upload/public/pdf/source/20140425/1457707046536.pdf",
@@ -526,8 +760,8 @@
     "TI PCA9517DR": {
       "by": "SpecTrace document pass",
       "complete": true,
-      "reason": "Scope inspected. Unresolved conditions stay open. No measurement or unit qualification.",
-      "scope": "cbb6f45f75e11c4e79cb7aefa71b0835d1bb443df03e6da416afb3171a7ee86f"
+      "reason": "Checked this copy's description, revision history and electrical rows. Do not transfer evidence between byte variants.",
+      "scope": "7c1c2bc24bd15a3a1030686aa527c010d2602aa57c7078703f3f2907565210e2"
     },
     "TI TCA9517DR": {
       "by": "SpecTrace document pass",
@@ -536,5 +770,5 @@
       "scope": "de700cbb6584e813707edffb6a807450d464d80a2f99df43321ff2f5f1d2a240"
     }
   },
-  "title": "Clock stretching · SCPS157D"
+  "title": "PCA9517 · D, 23 pages"
 }

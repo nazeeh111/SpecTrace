@@ -7,7 +7,18 @@ from .codec import loads, require, save
 from .engine import evaluate
 from .replay import incremental, replay, seal, verify
 
-NAMES = ("sync", "corrected", "control", "pixel", "pixel-shifted", "pca-d", "pca-e")
+NAMES = (
+    "sync",
+    "corrected",
+    "control",
+    "pixel",
+    "pixel-shifted",
+    "pca-d-plain",
+    "pca-d",
+    "pca-e",
+    "clock",
+    "clock-erratum",
+)
 
 
 def example(name):
@@ -46,6 +57,7 @@ def drill(directory=None):
         if directory:
             save(directory / (name + ".replay.json"), bundle)
     return {
+        "continuous_spi": clock_change(),
         "before": a,
         "pending": "unknown",
         "after": b,
@@ -64,3 +76,26 @@ def citation(case, ref):
         row = doc["rows"][int(index) - 1]
         out.update(row)
     return out
+
+
+def clock_change():
+    first = evaluate(example("clock"))
+    after, work = incremental(example("clock-erratum"), first)
+    require(
+        after == evaluate(example("clock-erratum")) and first["incumbent"] == after["incumbent"],
+        "SPI correction drift",
+    )
+
+    def pulse(r):
+        return next(row for row in r["candidate"]["requirements"] if row["key"] == "sck_high_min")
+
+    before = pulse(first)
+    amended = pulse(after)
+    require(
+        before.get("margin") == "150" and amended.get("margin") == "-112.5", "Unexpected SCK margins"
+    )
+    require(
+        not (first["endorsed"] or after["endorsed"]),
+        "A clock-only extract cannot prove a complete position",
+    )
+    return {"before": before, "after": amended, "work": work}

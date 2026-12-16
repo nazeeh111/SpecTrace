@@ -34,6 +34,8 @@ class Gap(Invalid):
 
 
 def date_ok(value):
+    if nonempty(value) and re.fullmatch(r"[1-9]\d{3}", value):
+        return True
     if not nonempty(value) or not re.fullmatch(r"\d{4}-\d{2}(?:-\d{2})?", value):
         return False
     try:

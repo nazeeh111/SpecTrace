@@ -161,6 +161,14 @@ def run(a):
             )
             print(demo["change"])
             print("Unrelated U9 remains supported · full recomputation and four replays agree")
+            spi = demo["continuous_spi"]
+            print(
+                "Microchip DS80095A · continuous SCK high",
+                margin(spi["before"]),
+                "→",
+                margin(spi["after"]),
+            )
+            print("Timing reversal only · other MCU requirements remain unknown")
     elif cmd == "example":
         save(a.output, example(a.name))
     elif cmd in ("check", "replay"):
@@ -296,7 +304,18 @@ def run(a):
 
         cases = [read(f) for f in a.cases] or [
             example(k)
-            for k in ("corrected", "sync", "control", "pixel", "pixel-shifted", "pca-d", "pca-e")
+            for k in (
+                "corrected",
+                "sync",
+                "control",
+                "pixel",
+                "pixel-shifted",
+                "pca-d-plain",
+                "pca-d",
+                "pca-e",
+                "clock",
+                "clock-erratum",
+            )
         ]
         if cmd == "report":
             a.output.parent.mkdir(exist_ok=True, parents=True)
