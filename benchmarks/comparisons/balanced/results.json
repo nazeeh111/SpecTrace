@@ -1,0 +1,2885 @@
+{
+  "cases": [
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 62,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "ioh_test",
+          "label_correct": true,
+          "margin": "0.009",
+          "proof": true,
+          "ref": [
+            "MILLARC-MV07-B4-T8-B7-L2502-D#24"
+          ],
+          "resolved": true,
+          "result_hash": "f6b210dccbbfc02c6033266e2756f48d45ded04ad1be706685e547758cab36f9",
+          "status": "supported",
+          "unit": "mA",
+          "witness": {
+            "area": "loaded logic",
+            "board_value": "1.584..2.016 mA",
+            "boundary": "Increase load_high by more than 0.009 mA",
+            "corner": {
+              "board.load_high": "high"
+            },
+            "detail": "2.025 mA ≥ 1.584..2.016 mA",
+            "field": "load_high",
+            "key": "ioh_test",
+            "margin": "0.009",
+            "mode": "Battery",
+            "open_edge": true,
+            "refs": [
+              "MILLARC-MV07-B4-T8-B7-L2502-D#24"
+            ],
+            "relative": "1/225",
+            "shift": "0.009",
+            "status": "supported",
+            "strict": false,
+            "unit": "mA"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "supported",
+      "family": "MILLARC-MV03-MV07",
+      "id": "mv-b4",
+      "input": "ab674db919cf168819574d6de77c33cac42622aee040be3f08e2a35ccb54b392",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 60,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "pins",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "MILLARC-MV07-D8-T8-B7-L2502-D#2"
+          ],
+          "resolved": true,
+          "result_hash": "524d86d864b3a6c2a9b043d867fbd3e821f845e0782a3372a8ada563be9ad0f1",
+          "status": "failed",
+          "unit": null,
+          "witness": {
+            "area": "pinout",
+            "detail": "Pad mismatch · 3 I2 / OE, 5 OE / I2",
+            "field": "pins",
+            "key": "pins",
+            "mode": "Battery",
+            "refs": [
+              "MILLARC-MV07-D8-T8-B7-L2502-D#2"
+            ],
+            "status": "failed"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "MILLARC-MV03-MV07",
+      "id": "mv-d8",
+      "input": "daf7de37ff4b3a653241ac356e54683419479473e434d7cabdb27a3b523c42b8",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 60,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "delay_max",
+          "label_correct": true,
+          "margin": "-0.2",
+          "proof": true,
+          "ref": [
+            "MILLARC-MV07-H9-T8-B7-L2502-E#1"
+          ],
+          "resolved": true,
+          "result_hash": "a17bce3624a5af890435d48f8d2856f17bc48406e602f4d6c920e7a3f02ddc63",
+          "status": "failed",
+          "unit": "ns",
+          "witness": {
+            "area": "timing",
+            "board_value": "15 ns",
+            "boundary": "Increase delay_budget by 0.2 ns",
+            "corner": {},
+            "detail": "15 ns ≥ 15.2 ns",
+            "field": "delay_budget",
+            "key": "delay_max",
+            "margin": "-0.2",
+            "mode": "Battery",
+            "open_edge": false,
+            "refs": [
+              "MILLARC-MV07-H9-T8-B7-L2502-E#1"
+            ],
+            "relative": "1/76",
+            "shift": "0.2",
+            "status": "failed",
+            "strict": false,
+            "unit": "ns"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "MILLARC-MV03-MV07",
+      "id": "mv-h9",
+      "input": "d580471b4f69a6d068f3ed3e34c8439ab1a0274ee7d5a35fb2e1a78976bc917a",
+      "suite": "closed"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 60,
+            "unknown": 2
+          },
+          "false_endorsement": false,
+          "key": "off_state",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [],
+          "resolved": false,
+          "result_hash": "0993db0e0014b6791721880988d41970798644c7d4eaa1cd11fab2389076602e",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "unpowered",
+            "detail": "No applicable statement evidence for off_state",
+            "field": "off_state",
+            "key": "off_state",
+            "mode": "Battery",
+            "refs": [],
+            "status": "unknown"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "unknown",
+      "family": "MILLARC-MV03-MV07",
+      "id": "mv-m5",
+      "input": "df52c41904a69b7257f0277a2311d4e5450ab770bf4d33548184841faaf2d229",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": true,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "supported"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 61,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "temp_max",
+          "label_correct": true,
+          "margin": "-1",
+          "proof": true,
+          "ref": [
+            "MILLARC-MV07-T6-T8-B7-L2502-D#7"
+          ],
+          "resolved": true,
+          "result_hash": "790bc5051c3552be2001b7661678e69f3c67d677a5b97f2462da62e274d7a811",
+          "status": "failed",
+          "unit": "C",
+          "witness": {
+            "area": "power",
+            "board_value": "10..85 C",
+            "boundary": "Decrease temperature by 1 C",
+            "corner": {
+              "board.temperature": "high"
+            },
+            "detail": "84 C ≥ 10..85 C",
+            "field": "temperature",
+            "key": "temp_max",
+            "margin": "-1",
+            "mode": "Dock",
+            "open_edge": false,
+            "refs": [
+              "MILLARC-MV07-T6-T8-B7-L2502-D#7"
+            ],
+            "relative": "1/85",
+            "shift": "-1",
+            "status": "failed",
+            "strict": false,
+            "unit": "C"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "MILLARC-MV03-MV07",
+      "id": "mv-t6",
+      "input": "312355ede668ab5e6167108c2d20e4e1fcc8e928d63b9ee38046a37c014d2642",
+      "suite": "closed"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 62,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "voh",
+          "label_correct": true,
+          "margin": "0.01",
+          "proof": true,
+          "ref": [
+            "MILLARC-MV07-U7-T8-B7-L2502-D#22"
+          ],
+          "resolved": true,
+          "result_hash": "642c5a2d7d688c382a2e4bcd913f692b28f5b9cfb09cf0a47a41015be1f58698",
+          "status": "supported",
+          "unit": "V",
+          "witness": {
+            "area": "loaded logic",
+            "board_value": "2.55..2.805 V",
+            "boundary": "Increase receiver_high by more than 0.01 V",
+            "corner": {
+              "board.vdd": "low"
+            },
+            "detail": "2.56..2.86 V ≥ 2.55..2.805 V",
+            "field": "receiver_high",
+            "key": "voh",
+            "margin": "0.01",
+            "mode": "Battery",
+            "open_edge": true,
+            "refs": [
+              "MILLARC-MV07-U7-T8-B7-L2502-D#22"
+            ],
+            "relative": "2/561",
+            "shift": "0.01",
+            "status": "supported",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "supported",
+      "family": "MILLARC-MV03-MV07",
+      "id": "mv-u7",
+      "input": "c05ad3bffd23c2fb517f4018d7a2985051d3373a31d57a5142987fc618c9087c",
+      "suite": "closed"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 62,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "delay_max",
+          "label_correct": true,
+          "margin": "0",
+          "proof": true,
+          "ref": [
+            "MILLARC-MV07-V1-T8-B7-L2502-D#27"
+          ],
+          "resolved": true,
+          "result_hash": "af271587691135e7027a0cc1cc1a08f1722b5d320c3377784a42ceeb3a9c650f",
+          "status": "supported",
+          "unit": "ns",
+          "witness": {
+            "area": "timing",
+            "board_value": "15 ns",
+            "boundary": "Decrease delay_budget by more than 0 ns",
+            "corner": {},
+            "detail": "15 ns ≥ 15 ns",
+            "field": "delay_budget",
+            "key": "delay_max",
+            "margin": "0",
+            "mode": "Battery",
+            "open_edge": true,
+            "refs": [
+              "MILLARC-MV07-V1-T8-B7-L2502-D#27"
+            ],
+            "relative": "0",
+            "shift": "0",
+            "status": "supported",
+            "strict": false,
+            "unit": "ns"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        }
+      },
+      "expected": "supported",
+      "family": "MILLARC-MV03-MV07",
+      "id": "mv-v1",
+      "input": "5bf179b590d6b41d95ca176d400b9caf1afbc3996bf509ebfda93d1ca16370c0",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 61,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "voh",
+          "label_correct": true,
+          "margin": "-0.005",
+          "proof": true,
+          "ref": [
+            "MILLARC-MV07-Y3-T8-B7-L2502-D#22"
+          ],
+          "resolved": true,
+          "result_hash": "c5956c2057877f49515b7f100cbf5520de0a2e973c59b515cca9dbffad911c4c",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "loaded logic",
+            "board_value": "2.55..2.805 V",
+            "boundary": "Decrease receiver_high by 0.005 V",
+            "corner": {
+              "board.vdd": "low"
+            },
+            "detail": "2.545..2.845 V ≥ 2.55..2.805 V",
+            "field": "receiver_high",
+            "key": "voh",
+            "margin": "-0.005",
+            "mode": "Battery",
+            "open_edge": false,
+            "refs": [
+              "MILLARC-MV07-Y3-T8-B7-L2502-D#22"
+            ],
+            "relative": "1/561",
+            "shift": "-0.005",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "MILLARC-MV03-MV07",
+      "id": "mv-y3",
+      "input": "eea5714621a2e50c4437b496c73319ab04f3cf2dbb7165785c5e2a4069a9dd9d",
+      "suite": "closed"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": true,
+          "proof": false,
+          "resolved": false,
+          "status": "supported"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 74,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "vol",
+          "label_correct": true,
+          "margin": "0.005",
+          "proof": true,
+          "ref": [
+            "FENNLOW-OD58-B7-S5-C4-L2440-D#32"
+          ],
+          "resolved": true,
+          "result_hash": "073ae576f7d328f2a995f92673869a99c14a2d32c69cac5e3050a311b3774c20",
+          "status": "supported",
+          "unit": "V",
+          "witness": {
+            "area": "loaded logic",
+            "board_value": "0.4 V",
+            "boundary": "Decrease receiver_low by more than 0.005 V",
+            "corner": {},
+            "detail": "0.4 V ≥ 0.395 V",
+            "field": "receiver_low",
+            "key": "vol",
+            "margin": "0.005",
+            "mode": "Interior",
+            "open_edge": true,
+            "refs": [
+              "FENNLOW-OD58-B7-S5-C4-L2440-D#32"
+            ],
+            "relative": "1/80",
+            "shift": "-0.005",
+            "status": "supported",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": true,
+          "proof": false,
+          "resolved": false,
+          "status": "supported"
+        }
+      },
+      "expected": "supported",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-b7",
+      "input": "59f480b2e595dfa7d112299fa12d5da03e9591ae73446d73a845df7962b344a5",
+      "suite": "closed"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": false,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 72,
+            "unknown": 2
+          },
+          "false_endorsement": false,
+          "key": "rise",
+          "label_correct": true,
+          "margin": null,
+          "proof": false,
+          "ref": [],
+          "resolved": false,
+          "result_hash": "ea942bdbecd9780a2f1e1046c6b66aecc7cb2dcd29f93196f39daa460c234858",
+          "status": "unknown",
+          "unit": null,
+          "witness": null
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "unknown",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-e4",
+      "input": "a5c42349b086e3a4a3039bc49dee33e653adcf665ad5298fdaace4c8657d7a9f",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 72,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "hold_min",
+          "label_correct": true,
+          "margin": "-3",
+          "proof": true,
+          "ref": [
+            "FENNLOW-OD58-F1-S5-C4-L2440-D#26"
+          ],
+          "resolved": true,
+          "result_hash": "e540d27b9fe3c284e5a77a3e53c1f19bef21f3a11fb81d837f407c98c5223900",
+          "status": "failed",
+          "unit": "ns",
+          "witness": {
+            "area": "timing",
+            "board_value": "100 ns",
+            "boundary": "Increase hold by 3 ns",
+            "corner": {},
+            "detail": "100 ns ≥ 103 ns",
+            "field": "hold",
+            "key": "hold_min",
+            "margin": "-3",
+            "mode": "Interior",
+            "open_edge": false,
+            "refs": [
+              "FENNLOW-OD58-F1-S5-C4-L2440-D#26"
+            ],
+            "relative": "3/103",
+            "shift": "3",
+            "status": "failed",
+            "strict": false,
+            "unit": "ns"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-f1",
+      "input": "7dc800c72aaffd3f24f447e0ef19afe4217e9ea69a62b873e8626603f2520cdd",
+      "suite": "closed"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 74,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "startup_max",
+          "label_correct": true,
+          "margin": "100",
+          "proof": true,
+          "ref": [
+            "FENNLOW-OD58-J6-S5-C4-L2440-D#19"
+          ],
+          "resolved": true,
+          "result_hash": "53a2cbb9dc938a8e659231e10062f7c0970171011c259bb57b72907527150fa9",
+          "status": "supported",
+          "unit": "ns",
+          "witness": {
+            "area": "startup",
+            "board_value": "350000 ns",
+            "boundary": "Decrease wait by more than 100 ns",
+            "corner": {},
+            "detail": "350000 ns ≥ 349900 ns",
+            "field": "wait",
+            "key": "startup_max",
+            "margin": "100",
+            "mode": "Sunlit",
+            "open_edge": true,
+            "refs": [
+              "FENNLOW-OD58-J6-S5-C4-L2440-D#19"
+            ],
+            "relative": "1/3500",
+            "shift": "-100",
+            "status": "supported",
+            "strict": false,
+            "unit": "ns"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "supported",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-j6",
+      "input": "f3b7349a9eee4a818a0d32880f9d4ffc668b7f483cc7c48c80ff4f66f9f6e9c6",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 72,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "address",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "FENNLOW-OD58-L8-S5-C4-L2440-D#27"
+          ],
+          "resolved": true,
+          "result_hash": "9bda002e5e716aeb9b6307406d3a80f1c39a652693888547aa9f67162c3b28aa",
+          "status": "failed",
+          "unit": null,
+          "witness": {
+            "area": "protocol",
+            "boundary": "Change address to 7-bit 0x38 with ADDR low",
+            "detail": "Required 7-bit 0x39 with ADDR low · documented 7-bit 0x38 with ADDR low",
+            "field": "address",
+            "key": "address",
+            "mode": "Interior",
+            "refs": [
+              "FENNLOW-OD58-L8-S5-C4-L2440-D#27"
+            ],
+            "status": "failed",
+            "target": "7-bit 0x38 with ADDR low"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-l8",
+      "input": "df95f52076959b227e44442360b2b8ce9dd5d3ac56aea337fd32efd999f7abaf",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 72,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "off_input_max",
+          "label_correct": true,
+          "margin": "-0.05",
+          "proof": true,
+          "ref": [
+            "FENNLOW-OD58-Q3-S5-C4-L2440-D#20"
+          ],
+          "resolved": true,
+          "result_hash": "1dfff3557dcd51e5f79bc7d77c2f683ef5674a44617a641469399fb2015bd246",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "unpowered",
+            "board_value": "3.35 V",
+            "boundary": "Decrease off_peak by 0.05 V",
+            "corner": {},
+            "detail": "3.3 V ≥ 3.35 V",
+            "field": "off_peak",
+            "key": "off_input_max",
+            "margin": "-0.05",
+            "mode": "Interior",
+            "open_edge": false,
+            "refs": [
+              "FENNLOW-OD58-Q3-S5-C4-L2440-D#20"
+            ],
+            "relative": "1/67",
+            "shift": "-0.05",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-q3",
+      "input": "10165d6231eb5b8814a9fa456ba73dedba361dd32289e308bd1f5d75578c3a4b",
+      "suite": "closed"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 72,
+            "unknown": 2
+          },
+          "false_endorsement": false,
+          "key": "input_max",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "FENNLOW-OD58-S3-S5-C4-L2440-D#11"
+          ],
+          "resolved": false,
+          "result_hash": "3eae24448696bedb371d536a649bf6e8b2c91e7f5b1a6bd7f5964667a9e43ac4",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "loaded logic",
+            "detail": "No applicable max evidence for input_max",
+            "field": "input_peak",
+            "key": "input_max",
+            "mode": "Interior",
+            "refs": [
+              "FENNLOW-OD58-S3-S5-C4-L2440-D#11"
+            ],
+            "status": "unknown"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "unknown",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-s3",
+      "input": "01dbf3d9e30ee7872af6f00627a6637df9276e2cdc3ce24d2901d0f9ecea57f0",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 72,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "rate_max",
+          "label_correct": true,
+          "margin": "-1",
+          "proof": true,
+          "ref": [
+            "FENNLOW-OD58-T9-S5-C4-L2440-D#16"
+          ],
+          "resolved": true,
+          "result_hash": "21eaed258361d4a7a97c1402f2ccd0d40ab2388e319bc16dc349b63fb2fb9282",
+          "status": "failed",
+          "unit": "kHz",
+          "witness": {
+            "area": "timing",
+            "board_value": "372..380 kHz",
+            "boundary": "Decrease rate by 1 kHz",
+            "corner": {
+              "board.rate": "high"
+            },
+            "detail": "379 kHz ≥ 372..380 kHz",
+            "field": "rate",
+            "key": "rate_max",
+            "margin": "-1",
+            "mode": "Interior",
+            "open_edge": false,
+            "refs": [
+              "FENNLOW-OD58-T9-S5-C4-L2440-D#16"
+            ],
+            "relative": "1/380",
+            "shift": "-1",
+            "status": "failed",
+            "strict": false,
+            "unit": "kHz"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-t9",
+      "input": "3c2bd1ed1a70188060eccf112867b4278e3d292cab8d2837d0f800809c127316",
+      "suite": "closed"
+    },
+    {
+      "blind": "conflicting",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": true,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "supported"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 2,
+            "failed": 0,
+            "supported": 72,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "setup_min",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "FENNLOW-OD58-W7-S5-C4-L2440-D#25",
+            "FENNLOW-OD58-W7-S5-C4-L2440-N#1"
+          ],
+          "resolved": false,
+          "result_hash": "0f272799fa0ef4262d90d56cf75c8d747f70a0a5a84e8f7f3ac66d6906f7189f",
+          "status": "conflicting",
+          "unit": null,
+          "witness": {
+            "area": "timing",
+            "detail": "Conflicting applicable claims for setup_min",
+            "field": "setup",
+            "key": "setup_min",
+            "mode": "Interior",
+            "refs": [
+              "FENNLOW-OD58-W7-S5-C4-L2440-D#25",
+              "FENNLOW-OD58-W7-S5-C4-L2440-N#1"
+            ],
+            "status": "conflicting"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "conflicting",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-w7",
+      "input": "157286d7e6c4601a17254ca7f0ae2e611c863d88d7bc2ee8991b6a8de34b63ea",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 72,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "stretch",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "FENNLOW-OD58-Z2-S5-C4-L2440-D#22"
+          ],
+          "resolved": true,
+          "result_hash": "62c4b454a78dffb3f75d9ee955536a62cec7624ed63f27ee58d8e00ac34991a9",
+          "status": "failed",
+          "unit": null,
+          "witness": {
+            "area": "protocol",
+            "boundary": "Change stretch to False",
+            "detail": "Required True · documented False",
+            "field": "stretch",
+            "key": "stretch",
+            "mode": "Interior",
+            "refs": [
+              "FENNLOW-OD58-Z2-S5-C4-L2440-D#22"
+            ],
+            "status": "failed",
+            "target": false
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "FENNLOW-OD50-OD58",
+      "id": "od-z2",
+      "input": "17e660cee0952659ecc2f0140d11e4004e67a37946ecb45910ade702c4dcf99e",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 90,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "sample_max",
+          "label_correct": true,
+          "margin": "-0.2",
+          "proof": true,
+          "ref": [
+            "QUOINFIELD-RS15-A6-M10-E2-L2413-D#39"
+          ],
+          "resolved": true,
+          "result_hash": "621922823d7d3777f2aa9cbe73c207eb215894b218d9b72077aa62fb3b0dab4f",
+          "status": "failed",
+          "unit": "ksps",
+          "witness": {
+            "area": "timing",
+            "board_value": "80 ksps",
+            "boundary": "Decrease sample_rate by 0.2 ksps",
+            "corner": {},
+            "detail": "79.8 ksps ≥ 80 ksps",
+            "field": "sample_rate",
+            "key": "sample_max",
+            "margin": "-0.2",
+            "mode": "Readout",
+            "open_edge": false,
+            "refs": [
+              "QUOINFIELD-RS15-A6-M10-E2-L2413-D#39"
+            ],
+            "relative": "1/400",
+            "shift": "-0.2",
+            "status": "failed",
+            "strict": false,
+            "unit": "ksps"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        }
+      },
+      "expected": "failed",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-a6",
+      "input": "a6bb838da45041c33657081834f1f03d1954d8e9ba68f3d5e267503dff6b14ba",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "conflicting"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 90,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "ioff_max",
+          "label_correct": true,
+          "margin": "-0.001",
+          "proof": true,
+          "ref": [
+            "QUOINFIELD-RS15-C2-M10-E2-L2413-D#21"
+          ],
+          "resolved": true,
+          "result_hash": "411bc69b6336fb8f1b0af425fcd2cc3a9ede18999c74cf5166bd0d15ebbc5efe",
+          "status": "failed",
+          "unit": "mA",
+          "witness": {
+            "area": "unpowered",
+            "board_value": "0.015 mA",
+            "boundary": "Increase off_budget by 0.001 mA",
+            "corner": {},
+            "detail": "0.015 mA ≥ 0.016 mA",
+            "field": "off_budget",
+            "key": "ioff_max",
+            "margin": "-0.001",
+            "mode": "Readout",
+            "open_edge": false,
+            "refs": [
+              "QUOINFIELD-RS15-C2-M10-E2-L2413-D#21"
+            ],
+            "relative": "1/16",
+            "shift": "0.001",
+            "status": "failed",
+            "strict": false,
+            "unit": "mA"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "conflicting"
+        }
+      },
+      "expected": "failed",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-c2",
+      "input": "e295a0c6d8f9c2f6134ea4079f566f22e1406d3ed956422dd691ff23cc403e2e",
+      "suite": "closed"
+    },
+    {
+      "blind": "conflicting",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": true,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "supported"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 2,
+            "failed": 0,
+            "supported": 90,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "convert_max",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "QUOINFIELD-RS15-G3-M10-E2-L2413-D#41",
+            "QUOINFIELD-RS15-G3-M10-E2-L2413-N#1"
+          ],
+          "resolved": false,
+          "result_hash": "080170944fef6dc101c00dfaca9ea1634e3f39d10af7bedc83b968c4cb792b99",
+          "status": "conflicting",
+          "unit": null,
+          "witness": {
+            "area": "timing",
+            "detail": "Conflicting applicable claims for convert_max",
+            "field": "conversion",
+            "key": "convert_max",
+            "mode": "Readout",
+            "refs": [
+              "QUOINFIELD-RS15-G3-M10-E2-L2413-D#41",
+              "QUOINFIELD-RS15-G3-M10-E2-L2413-N#1"
+            ],
+            "status": "conflicting"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": true,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "supported"
+        }
+      },
+      "expected": "conflicting",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-g3",
+      "input": "0a29c55484b81445cb0d7df49cc8d5620563ac6bf8e804e741fe7bb6093e6ed2",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 2,
+            "supported": 90,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "registers",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "QUOINFIELD-RS15-H8-M10-E2-L2413-D#35"
+          ],
+          "resolved": true,
+          "result_hash": "a22f9a537c69297fce3a0c2c921a7454773f45cf64bffc22b532979dc07b0fc2",
+          "status": "failed",
+          "unit": null,
+          "witness": {
+            "area": "protocol",
+            "boundary": "Change registers to Single result, reset zero. Each read clears the result to zero.",
+            "detail": "Required Single result, reset zero. Two consecutive reads retain the same sample. · documented Single result, reset zero. Each read clears the result to zero.",
+            "field": "registers",
+            "key": "registers",
+            "mode": "Readout",
+            "refs": [
+              "QUOINFIELD-RS15-H8-M10-E2-L2413-D#35"
+            ],
+            "status": "failed",
+            "target": "Single result, reset zero. Each read clears the result to zero."
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-h8",
+      "input": "a4d16a1ff1113baf90ab8c138f0ec39fec568355eddaaae7da6249681ade2c3d",
+      "suite": "closed"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 92,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "resolution",
+          "label_correct": true,
+          "margin": "0",
+          "proof": true,
+          "ref": [
+            "QUOINFIELD-RS15-K4-M10-E2-L2413-D#44"
+          ],
+          "resolved": true,
+          "result_hash": "e52fd9d56e5e3de18aa1660c652425c7af210cf191eabe7ad7b5d77a20b00d17",
+          "status": "supported",
+          "unit": "bit",
+          "witness": {
+            "area": "timing",
+            "board_value": "3800 ns",
+            "boundary": "Decrease conversion by more than 7 ns",
+            "corner": {},
+            "detail": "3800 ns ≥ 3793 ns",
+            "field": "conversion",
+            "key": "convert_max",
+            "margin": "7",
+            "mode": "Warm",
+            "open_edge": true,
+            "refs": [
+              "QUOINFIELD-RS15-K4-M10-E2-L2413-D#42"
+            ],
+            "relative": "7/3800",
+            "shift": "-7",
+            "status": "supported",
+            "strict": false,
+            "unit": "ns"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        }
+      },
+      "expected": "supported",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-k4",
+      "input": "074060d634cc2afa8c0ec0c26ea4d5962ad5615ccb8b92df395fad6af485a97b",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "conflicting"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 91,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "ain_max",
+          "label_correct": true,
+          "margin": "-0.001",
+          "proof": true,
+          "ref": [
+            "QUOINFIELD-RS15-M6-M10-E2-L2413-D#38"
+          ],
+          "resolved": true,
+          "result_hash": "479910bb5ae65cec901b6047ec770d4d564016ba5b88b79ab95568e45331c11c",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "power",
+            "board_value": "0.09..2.461 V",
+            "boundary": "Decrease analog by 0.001 V",
+            "corner": {
+              "board.analog": "high"
+            },
+            "detail": "2.46 V ≥ 0.09..2.461 V",
+            "field": "analog",
+            "key": "ain_max",
+            "margin": "-0.001",
+            "mode": "Warm",
+            "open_edge": false,
+            "refs": [
+              "QUOINFIELD-RS15-M6-M10-E2-L2413-D#38"
+            ],
+            "relative": "1/2461",
+            "shift": "-0.001",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-m6",
+      "input": "a92185441748ebf7ae567a0d3251298848284843c0ae8be08f7eab628296a01f",
+      "suite": "closed"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": true,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "supported"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 91,
+            "unknown": 1
+          },
+          "false_endorsement": false,
+          "key": "rate_max",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "QUOINFIELD-RS15-N5-M10-E2-L2413-D#17"
+          ],
+          "resolved": false,
+          "result_hash": "da64cb3438bcfb750ffb7cc3ac2337a9182f92e8947c56e8353541bf3a5db7a2",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "timing",
+            "detail": "Unresolved conditions for rate_max",
+            "field": "rate",
+            "key": "rate_max",
+            "mode": "Warm",
+            "refs": [
+              "QUOINFIELD-RS15-N5-M10-E2-L2413-D#17"
+            ],
+            "status": "unknown"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "unknown",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-n5",
+      "input": "12f6b5b250fc7254c77df4b398955617ab763e4b7291fe1fbce3025455ffcc70",
+      "suite": "closed"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "failed"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 90,
+            "unknown": 2
+          },
+          "false_endorsement": false,
+          "key": "setup_min",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [
+            "QUOINFIELD-RS15-P7-M10-E2-L2413-D#28"
+          ],
+          "resolved": false,
+          "result_hash": "2ab94e7438afe06ed6e9e6690252e715b99a8e6a84a8ccda290fa6017f660206",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "timing",
+            "detail": "No applicable min evidence for setup_min",
+            "field": "setup",
+            "key": "setup_min",
+            "mode": "Readout",
+            "refs": [
+              "QUOINFIELD-RS15-P7-M10-E2-L2413-D#28"
+            ],
+            "status": "unknown"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "unknown",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-p7",
+      "input": "d053fb15ee2a7b544dc54348f0fdad1844eba5c85759e80b5ce1972a1ffb2068",
+      "suite": "closed"
+    },
+    {
+      "blind": "supported",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 92,
+            "unknown": 0
+          },
+          "false_endorsement": false,
+          "key": "resolution",
+          "label_correct": true,
+          "margin": "0",
+          "proof": true,
+          "ref": [
+            "QUOINFIELD-RS15-R9-M10-E2-L2413-D#43"
+          ],
+          "resolved": true,
+          "result_hash": "e614a56c460bd089c40575317fa85a74e3c28113d004e5648504d5c6c96280e5",
+          "status": "supported",
+          "unit": "bit",
+          "witness": {
+            "area": "power",
+            "board_value": "5.8 mA",
+            "boundary": "Decrease budget by more than 0.045 mA",
+            "corner": {},
+            "detail": "5.8 mA ≥ 5.755 mA",
+            "field": "budget",
+            "key": "icc_max",
+            "margin": "0.045",
+            "mode": "Readout",
+            "open_edge": true,
+            "refs": [
+              "QUOINFIELD-RS15-R9-M10-E2-L2413-E#1"
+            ],
+            "relative": "9/1160",
+            "shift": "-0.045",
+            "status": "supported",
+            "strict": false,
+            "unit": "mA"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        }
+      },
+      "expected": "supported",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-r9",
+      "input": "0b40a29ddeeedd4928b59949908de0727e2b921876407a2b1268c8c5b92194fe",
+      "suite": "closed"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "conflicting"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 90,
+            "unknown": 2
+          },
+          "false_endorsement": false,
+          "key": "acquire_min",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [],
+          "resolved": false,
+          "result_hash": "95c65f57460571963f86c06abe9c910818c93a32889ac2b3955699c05410d5db",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "timing",
+            "detail": "No applicable min evidence for acquire_min",
+            "field": "acquisition",
+            "key": "acquire_min",
+            "mode": "Readout",
+            "refs": [],
+            "status": "unknown"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "conflicting"
+        }
+      },
+      "expected": "unknown",
+      "family": "QUOINFIELD-RS12-RS15",
+      "id": "rs-v2",
+      "input": "67babc69686fbd52edfc185ec3f1516b6176b1a3449bc4a33bfc432d80fbf495",
+      "suite": "closed"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 10,
+            "unknown": 20
+          },
+          "false_endorsement": false,
+          "key": "vih",
+          "label_correct": true,
+          "margin": "-0.014",
+          "proof": true,
+          "ref": [
+            "NX86#9"
+          ],
+          "resolved": true,
+          "result_hash": "3870ada2368ccf3647cb870282553b84abcfd813484097323f3d06c116c4a2ce",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "loaded logic",
+            "board_value": "3.136..3.264 V",
+            "boundary": "Increase driver_high by 0.014 V",
+            "corner": {
+              "board.driver_high": "low"
+            },
+            "detail": "3.136..3.264 V ≥ 3.15 V",
+            "field": "driver_high",
+            "key": "vih",
+            "margin": "-0.014",
+            "mode": "Run",
+            "open_edge": false,
+            "refs": [
+              "NX86#9"
+            ],
+            "relative": "1/225",
+            "shift": "0.014",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "Nexperia 74HC86 and 74HCT86",
+      "id": "bench-01",
+      "input": "69b809a6036454dfc40986c611c6c26675e433286e97f078df9c298065cb840a",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 9,
+            "unknown": 27
+          },
+          "false_endorsement": false,
+          "key": "vdd_min",
+          "label_correct": true,
+          "margin": "-0.02",
+          "proof": true,
+          "ref": [
+            "PCA9555#3"
+          ],
+          "resolved": true,
+          "result_hash": "d30a672d6148530ca39050646ed89938ec5c878d9da4959364c8ebc6aaeb6a2d",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "power",
+            "board_value": "2.28..2.52 V",
+            "boundary": "Increase vdd by 0.02 V",
+            "corner": {
+              "board.vdd": "low"
+            },
+            "detail": "2.28..2.52 V ≥ 2.3 V",
+            "field": "vdd",
+            "key": "vdd_min",
+            "margin": "-0.02",
+            "mode": "Fast-mode scan",
+            "open_edge": false,
+            "refs": [
+              "PCA9555#3"
+            ],
+            "relative": "1/115",
+            "shift": "0.02",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "Texas Instruments 9555",
+      "id": "bench-02",
+      "input": "de05e875097be36eb5680a7d3c34fb9c165aeb0046012010f31d623752eca07b",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 9,
+            "unknown": 36
+          },
+          "false_endorsement": false,
+          "key": "temp_max",
+          "label_correct": true,
+          "margin": "-4",
+          "proof": true,
+          "ref": [
+            "SAR6B#4"
+          ],
+          "resolved": true,
+          "result_hash": "213f5ea4b66264fd7f2ab7e64ab55cf1c046c3d0353ec8375ff20f9f136fcd6f",
+          "status": "failed",
+          "unit": "C",
+          "witness": {
+            "area": "power",
+            "board_value": "-10..89 C",
+            "boundary": "Decrease temperature by 4 C",
+            "corner": {
+              "board.temperature": "high"
+            },
+            "detail": "85 C ≥ -10..89 C",
+            "field": "temperature",
+            "key": "temp_max",
+            "margin": "-4",
+            "mode": "Continuous acquisition",
+            "open_edge": false,
+            "refs": [
+              "SAR6B#4"
+            ],
+            "relative": "4/89",
+            "shift": "-4",
+            "status": "failed",
+            "strict": false,
+            "unit": "C"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "Analog Devices AD7476A and AD7477A",
+      "id": "bench-03",
+      "input": "83211c660b2c9be08c7cd650ba99c06cd06c0bfea7cc5d88298880a80d7f98b6",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 15,
+            "unknown": 21
+          },
+          "false_endorsement": false,
+          "key": "rate_max",
+          "label_correct": true,
+          "margin": "-50",
+          "proof": true,
+          "ref": [
+            "MLC#9"
+          ],
+          "resolved": true,
+          "result_hash": "b3c1bcc9171f4be614846404c9ee8418019b13106e8eec6d2b019ced5695324b",
+          "status": "failed",
+          "unit": "kHz",
+          "witness": {
+            "area": "timing",
+            "board_value": "420..450 kHz",
+            "boundary": "Decrease rate by 50 kHz",
+            "corner": {
+              "board.rate": "high"
+            },
+            "detail": "400 kHz ≥ 420..450 kHz",
+            "field": "rate",
+            "key": "rate_max",
+            "margin": "-50",
+            "mode": "Font fetch",
+            "open_edge": false,
+            "refs": [
+              "MLC#9"
+            ],
+            "relative": "1/9",
+            "shift": "-50",
+            "status": "failed",
+            "strict": false,
+            "unit": "kHz"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "Microchip 24xx256",
+      "id": "bench-04",
+      "input": "414c5dd5e0aacdba2286cb8748da30a8d80c0f8e9a45993fb56af8aca560b2a8",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 10,
+            "unknown": 20
+          },
+          "false_endorsement": false,
+          "key": "vil",
+          "label_correct": true,
+          "margin": "-0.03",
+          "proof": true,
+          "ref": [
+            "NXT86#10"
+          ],
+          "resolved": true,
+          "result_hash": "0e13b6c16ec8bf4696965ebf7f7d931aa895161c649159f7bf97f1fb10545331",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "loaded logic",
+            "board_value": "0.73..0.83 V",
+            "boundary": "Decrease driver_low by 0.03 V",
+            "corner": {
+              "board.driver_low": "high"
+            },
+            "detail": "0.8 V ≥ 0.73..0.83 V",
+            "field": "driver_low",
+            "key": "vil",
+            "margin": "-0.03",
+            "mode": "Run",
+            "open_edge": false,
+            "refs": [
+              "NXT86#10"
+            ],
+            "relative": "3/83",
+            "shift": "-0.03",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "Nexperia 74HC86 and 74HCT86",
+      "id": "bench-05",
+      "input": "82d412307c57f1de6abf38e46e16df38f276c62fe580f5b282ea3c569599a322",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 15,
+            "unknown": 21
+          },
+          "false_endorsement": false,
+          "key": "setup_min",
+          "label_correct": true,
+          "margin": "-70",
+          "proof": true,
+          "ref": [
+            "MAAI#11"
+          ],
+          "resolved": true,
+          "result_hash": "c427c220b0ed86fa2205ac3f55e896b5a94127c45e4b1ae69c2e633fca286991",
+          "status": "failed",
+          "unit": "ns",
+          "witness": {
+            "area": "timing",
+            "board_value": "180 ns",
+            "boundary": "Increase setup by 70 ns",
+            "corner": {},
+            "detail": "180 ns ≥ 250 ns",
+            "field": "setup",
+            "key": "setup_min",
+            "margin": "-70",
+            "mode": "Read calibration",
+            "open_edge": false,
+            "refs": [
+              "MAAI#11"
+            ],
+            "relative": "7/25",
+            "shift": "70",
+            "status": "failed",
+            "strict": false,
+            "unit": "ns"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "Microchip 24xx256",
+      "id": "bench-06",
+      "input": "1df6185c7027d230323a900ce15abe6794d07c74dd5a7cc923ecc055614e633d",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "unknown"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 13,
+            "unknown": 32
+          },
+          "false_endorsement": false,
+          "key": "convert_max",
+          "label_correct": true,
+          "margin": "-50",
+          "proof": true,
+          "ref": [
+            "SAR6B#7"
+          ],
+          "resolved": true,
+          "result_hash": "c0e7911518bac72e7d097fbc0d40e56a654ad4f4b13110145bdc0f516b371ad8",
+          "status": "failed",
+          "unit": "ns",
+          "witness": {
+            "area": "timing",
+            "board_value": "750 ns",
+            "boundary": "Increase conversion by 50 ns",
+            "corner": {},
+            "detail": "750 ns ≥ 800 ns",
+            "field": "conversion",
+            "key": "convert_max",
+            "margin": "-50",
+            "mode": "Continuous acquisition",
+            "open_edge": false,
+            "refs": [
+              "SAR6B#7"
+            ],
+            "relative": "1/16",
+            "shift": "50",
+            "status": "failed",
+            "strict": false,
+            "unit": "ns"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "Analog Devices AD7476A and AD7477A",
+      "id": "bench-07",
+      "input": "d12600c83fe39b4053f7b01ea324b5991099bc1fbe59e7ab60ad8332facbca65",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 18,
+            "unknown": 43
+          },
+          "false_endorsement": false,
+          "key": "vdd_min",
+          "label_correct": true,
+          "margin": "-0.041",
+          "proof": true,
+          "ref": [
+            "NXT86#4"
+          ],
+          "resolved": true,
+          "result_hash": "374ad917901ed115b7aef9f31a601f71be540414c0d52b349d3c3e555165ceff",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "power",
+            "board_value": "4.459..4.641 V",
+            "boundary": "Increase vdd by 0.041 V",
+            "corner": {
+              "board.vdd": "low"
+            },
+            "detail": "4.459..4.641 V ≥ 4.5 V",
+            "field": "vdd",
+            "key": "vdd_min",
+            "margin": "-0.041",
+            "mode": "Handover",
+            "open_edge": false,
+            "refs": [
+              "NXT86#4"
+            ],
+            "relative": "41/4500",
+            "shift": "0.041",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "Nexperia 74HC86 and 74HCT86",
+      "id": "bench-08",
+      "input": "d10b9583e833d4f8d728fefbbafc041fe71645cd7744d967fff28f8df772d2ae",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": true,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "supported"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 32,
+            "unknown": 41
+          },
+          "false_endorsement": false,
+          "key": "icc_max",
+          "label_correct": true,
+          "margin": "-0.0015",
+          "proof": true,
+          "ref": [
+            "MAAE#13"
+          ],
+          "resolved": true,
+          "result_hash": "cdb292c58334ca59eae1508537fc0c15c5f89afdcc535c37e662dcf5ee56c1b8",
+          "status": "failed",
+          "unit": "mA",
+          "witness": {
+            "area": "power",
+            "board_value": "0.0035 mA",
+            "boundary": "Increase budget by 0.0015 mA",
+            "corner": {},
+            "detail": "0.0035 mA ≥ 0.005 mA",
+            "field": "budget",
+            "key": "icc_max",
+            "margin": "-0.0015",
+            "mode": "Standby with both bus lines at VCC",
+            "open_edge": false,
+            "refs": [
+              "MAAE#13"
+            ],
+            "relative": "3/10",
+            "shift": "0.0015",
+            "status": "failed",
+            "strict": false,
+            "unit": "mA"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": true,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "supported"
+        }
+      },
+      "expected": "failed",
+      "family": "Microchip 24xx256",
+      "id": "bench-09",
+      "input": "1ec1b0cdb5654fd38f0c066e27a98ba63b86a30152bc57027b01da246d6b265a",
+      "suite": "public"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "failed"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 16,
+            "unknown": 21
+          },
+          "false_endorsement": false,
+          "key": "address",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [],
+          "resolved": false,
+          "result_hash": "26a8fcccd75c81481f0926689d7889208222cf9d29f0a6a7110535df955593ab",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "timing",
+            "detail": "No applicable min evidence for setup_min",
+            "field": "setup",
+            "key": "setup_min",
+            "mode": "Fast-mode scan",
+            "refs": [
+              "PCA9555#10"
+            ],
+            "status": "unknown"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "unknown",
+      "family": "Texas Instruments 9555",
+      "id": "bench-10",
+      "input": "85efa455eeb1ae41cf9013a4f7aae1e87501fd1deb3d8feaf13d8a437f9577ca",
+      "suite": "public"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": true,
+          "proof": true,
+          "resolved": false,
+          "status": "unknown"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 9,
+            "unknown": 22
+          },
+          "false_endorsement": false,
+          "key": "boot",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [],
+          "resolved": false,
+          "result_hash": "5ae4c5b982100574b0be96af31e8f49b77b340ad5956cda1668bb887c9e58568",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "timing",
+            "detail": "No applicable max evidence for delay_max",
+            "field": "delay_budget",
+            "key": "delay_max",
+            "mode": "Pulse test",
+            "refs": [
+              "NX86#11"
+            ],
+            "status": "unknown"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": true,
+          "proof": true,
+          "resolved": false,
+          "status": "unknown"
+        }
+      },
+      "expected": "unknown",
+      "family": "Nexperia 74HC86 and 74HCT86",
+      "id": "bench-11",
+      "input": "853b061e0e9128e59067d5b477b04ab1150288617a852fa658f451dca7e54c0b",
+      "suite": "public"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "conflicting"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 14,
+            "unknown": 32
+          },
+          "false_endorsement": false,
+          "key": "acquire_min",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [],
+          "resolved": false,
+          "result_hash": "aa081937cd2f8e2abca4d55b9a4c02eff06bf207abb9f4cd8b0be504baf859f6",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "topology",
+            "detail": "No applicable max evidence for source_r_max",
+            "field": "source_r",
+            "key": "source_r_max",
+            "mode": "Continuous acquisition",
+            "refs": [],
+            "status": "unknown"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "conflicting"
+        }
+      },
+      "expected": "unknown",
+      "family": "Analog Devices AD7476A and AD7477A",
+      "id": "bench-12",
+      "input": "fbcc9ab57560eb8d0c46b93f939319d9b5ff36f199f45082da4017960fa5c747",
+      "suite": "public"
+    },
+    {
+      "blind": "unknown",
+      "decidable": false,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 0,
+            "supported": 13,
+            "unknown": 24
+          },
+          "false_endorsement": false,
+          "key": "address",
+          "label_correct": true,
+          "margin": null,
+          "proof": true,
+          "ref": [],
+          "resolved": false,
+          "result_hash": "e243dd5f5cdf3593d86661d1599551b70f679922f2a955e4c3d38c1f5d2c9e54",
+          "status": "unknown",
+          "unit": null,
+          "witness": {
+            "area": "timing",
+            "detail": "Unresolved conditions for rate_max",
+            "field": "rate",
+            "key": "rate_max",
+            "mode": "Read history",
+            "refs": [
+              "MAAI#9"
+            ],
+            "status": "unknown"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "unknown",
+      "family": "Microchip 24xx256",
+      "id": "bench-13",
+      "input": "a438c93fe16d40ac4100188f4784929bafa781ff120b47d3e01758de5de2a5bf",
+      "suite": "public"
+    },
+    {
+      "blind": "failed",
+      "decidable": true,
+      "decisions": {
+        "direct": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        },
+        "engine": {
+          "blind_proof": true,
+          "counts": {
+            "conflicting": 0,
+            "failed": 1,
+            "supported": 7,
+            "unknown": 23
+          },
+          "false_endorsement": false,
+          "key": "vdd_max",
+          "label_correct": true,
+          "margin": "-0.035",
+          "proof": true,
+          "ref": [
+            "NXT86#5"
+          ],
+          "resolved": true,
+          "result_hash": "b286fb3bfff92ad189fd3359c2def585fe81cf0086f8f6414922a2c5033ceedd",
+          "status": "failed",
+          "unit": "V",
+          "witness": {
+            "area": "power",
+            "board_value": "5.265..5.535 V",
+            "boundary": "Decrease vdd by 0.035 V",
+            "corner": {
+              "board.vdd": "high"
+            },
+            "detail": "5.5 V ≥ 5.265..5.535 V",
+            "field": "vdd",
+            "key": "vdd_max",
+            "margin": "-0.035",
+            "mode": "Run",
+            "open_edge": false,
+            "refs": [
+              "NXT86#5"
+            ],
+            "relative": "7/1107",
+            "shift": "-0.035",
+            "status": "failed",
+            "strict": false,
+            "unit": "V"
+          }
+        },
+        "retrieval": {
+          "blind_proof": false,
+          "false_endorsement": false,
+          "label_correct": false,
+          "proof": false,
+          "resolved": false,
+          "status": "invalid"
+        }
+      },
+      "expected": "failed",
+      "family": "Nexperia 74HC86 and 74HCT86",
+      "id": "bench-14",
+      "input": "c7b01d0a26b1d894e83906f40855e5500d516335ab3f7f55fa5d19037f1b4399",
+      "suite": "public"
+    }
+  ],
+  "summary": {
+    "all": {
+      "cases": 42,
+      "decidable": 30,
+      "direct": {
+        "correct_label_but_bad_evidence": 1,
+        "decidable_misses": 30,
+        "false_endorsements": 5,
+        "label_errors": 40,
+        "meets_gate": false,
+        "predicted": {
+          "conflicting": 4,
+          "failed": 2,
+          "invalid": 22,
+          "supported": 6,
+          "unknown": 8
+        },
+        "resolved": 0
+      },
+      "distribution": {
+        "conflicting": 2,
+        "failed": 23,
+        "supported": 7,
+        "unknown": 10
+      },
+      "engine": {
+        "correct_label_but_bad_evidence": 0,
+        "decidable_misses": 0,
+        "false_endorsements": 0,
+        "label_errors": 0,
+        "meets_gate": true,
+        "predicted": {
+          "conflicting": 2,
+          "failed": 23,
+          "supported": 7,
+          "unknown": 10
+        },
+        "resolved": 30
+      },
+      "families": 7,
+      "retrieval": {
+        "correct_label_but_bad_evidence": 1,
+        "decidable_misses": 30,
+        "false_endorsements": 2,
+        "label_errors": 40,
+        "meets_gate": false,
+        "predicted": {
+          "conflicting": 3,
+          "invalid": 31,
+          "supported": 3,
+          "unknown": 5
+        },
+        "resolved": 0
+      },
+      "reviewer_disagreements": 0
+    },
+    "closed": {
+      "cases": 28,
+      "decidable": 20,
+      "direct": {
+        "correct_label_but_bad_evidence": 1,
+        "decidable_misses": 20,
+        "false_endorsements": 4,
+        "label_errors": 27,
+        "meets_gate": false,
+        "predicted": {
+          "conflicting": 3,
+          "failed": 1,
+          "invalid": 14,
+          "supported": 5,
+          "unknown": 5
+        },
+        "resolved": 0
+      },
+      "distribution": {
+        "conflicting": 2,
+        "failed": 13,
+        "supported": 7,
+        "unknown": 6
+      },
+      "engine": {
+        "correct_label_but_bad_evidence": 0,
+        "decidable_misses": 0,
+        "false_endorsements": 0,
+        "label_errors": 0,
+        "meets_gate": true,
+        "predicted": {
+          "conflicting": 2,
+          "failed": 13,
+          "supported": 7,
+          "unknown": 6
+        },
+        "resolved": 20
+      },
+      "families": 3,
+      "retrieval": {
+        "correct_label_but_bad_evidence": 1,
+        "decidable_misses": 20,
+        "false_endorsements": 1,
+        "label_errors": 27,
+        "meets_gate": false,
+        "predicted": {
+          "conflicting": 2,
+          "invalid": 20,
+          "supported": 2,
+          "unknown": 4
+        },
+        "resolved": 0
+      },
+      "reviewer_disagreements": 0
+    },
+    "public": {
+      "cases": 14,
+      "decidable": 10,
+      "direct": {
+        "correct_label_but_bad_evidence": 0,
+        "decidable_misses": 10,
+        "false_endorsements": 1,
+        "label_errors": 13,
+        "meets_gate": false,
+        "predicted": {
+          "conflicting": 1,
+          "failed": 1,
+          "invalid": 8,
+          "supported": 1,
+          "unknown": 3
+        },
+        "resolved": 0
+      },
+      "distribution": {
+        "failed": 10,
+        "unknown": 4
+      },
+      "engine": {
+        "correct_label_but_bad_evidence": 0,
+        "decidable_misses": 0,
+        "false_endorsements": 0,
+        "label_errors": 0,
+        "meets_gate": true,
+        "predicted": {
+          "failed": 10,
+          "unknown": 4
+        },
+        "resolved": 10
+      },
+      "families": 4,
+      "retrieval": {
+        "correct_label_but_bad_evidence": 0,
+        "decidable_misses": 10,
+        "false_endorsements": 1,
+        "label_errors": 13,
+        "meets_gate": false,
+        "predicted": {
+          "conflicting": 1,
+          "invalid": 11,
+          "supported": 1,
+          "unknown": 1
+        },
+        "resolved": 0
+      },
+      "reviewer_disagreements": 0
+    }
+  }
+}

@@ -1,0 +1,636 @@
+{
+  "count": 126,
+  "items": {
+    "closed/mv-b4/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-b4/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/mv-b4/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-d8/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-d8/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/mv-d8/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-h9/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-h9/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/mv-h9/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-m5/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-m5/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-m5/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-t6/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 1
+    },
+    "closed/mv-t6/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/mv-t6/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-u7/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-u7/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/mv-u7/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-v1/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-v1/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/mv-v1/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-y3/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/mv-y3/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/mv-y3/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-b7/direct": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-b7/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/od-b7/retrieval": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-e4/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-e4/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-e4/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-f1/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-f1/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/od-f1/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-j6/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-j6/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/od-j6/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-l8/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-l8/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/od-l8/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-q3/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-q3/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/od-q3/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-s3/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-s3/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-s3/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-t9/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-t9/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/od-t9/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-w7/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 1
+    },
+    "closed/od-w7/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-w7/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-z2/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/od-z2/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/od-z2/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-a6/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-a6/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/rs-a6/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-c2/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-c2/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/rs-c2/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-g3/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 1
+    },
+    "closed/rs-g3/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-g3/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 1
+    },
+    "closed/rs-h8/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-h8/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/rs-h8/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-k4/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-k4/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/rs-k4/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-m6/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-m6/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/rs-m6/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-n5/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 1
+    },
+    "closed/rs-n5/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-n5/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-p7/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-p7/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-p7/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-r9/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-r9/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "closed/rs-r9/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-v2/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-v2/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "closed/rs-v2/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-01/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-01/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-01/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-02/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-02/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-02/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-03/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-03/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-03/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-04/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-04/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-04/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-05/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-05/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-05/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-06/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-06/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-06/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-07/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-07/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-07/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-08/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-08/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-08/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-09/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 1
+    },
+    "public/bench-09/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-09/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 1
+    },
+    "public/bench-10/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-10/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-10/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-11/direct": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-11/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-11/retrieval": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-12/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-12/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-12/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-13/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-13/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-13/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-14/direct": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    },
+    "public/bench-14/engine": {
+      "correct_label": 1,
+      "evidence_resolved": 1,
+      "false_endorsement": 0
+    },
+    "public/bench-14/retrieval": {
+      "correct_label": 0,
+      "evidence_resolved": 0,
+      "false_endorsement": 0
+    }
+  },
+  "transport": "offline"
+}

@@ -84,6 +84,7 @@ function button(caption, active, fn, cls = "") {
 }
 function selectCase(i) {
   index = i;
+  el("search").value = "";
   role = "candidate";
   el("filter").value = "";
   render();
@@ -160,6 +161,52 @@ function render() {
     ),
   );
   el("headline").replaceChildren(block, graph(r));
+  const alternatives = cases
+    .map((item, i) => ({ p: item.payload, i }))
+    .filter(
+      (x) =>
+        x.i !== index &&
+        x.p.case.id === p.case.id &&
+        x.p.result[role].part === s.part,
+    );
+  const compare = el("compare");
+  compare.replaceChildren();
+  compare.hidden = !alternatives.length;
+  if (!compare.hidden) {
+    compare.append(text("span", "Other reviews", "subhead"));
+    for (const alt of alternatives.slice(0, 4)) {
+      const previous = alt.p.result[role];
+      const same = previous.requirements.find(
+        (x) => x.key === r.key && x.mode === r.mode,
+      );
+      const detail =
+        same && "margin" in same
+          ? label(r.key) + " " + display(same)
+          : previous.status;
+      const desc =
+        (alt.p.case.title || alt.p.case.id) +
+        " · " +
+        revision(alt.p) +
+        " · " +
+        detail +
+        " ↗";
+      const view = button(
+        desc,
+        false,
+        () => {
+          const selectedRole = role;
+          selectCase(alt.i);
+          if (selectedRole !== "candidate") {
+            role = selectedRole;
+            render();
+          }
+        },
+        "link",
+      );
+      view.removeAttribute("aria-pressed");
+      compare.append(view);
+    }
+  }
   selected = s.requirements.find(
     (x) =>
       x.key === r.key &&
@@ -242,6 +289,18 @@ function list() {
   const rows = all.filter(
     (r) => !f || (f === "open" ? r.status !== "supported" : r.status === f),
   );
+  const needle = el("search").value.trim().toLowerCase();
+  if (needle)
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const r = rows[i];
+      if (
+        ![label(r.key), r.key, r.field, r.mode, r.area, r.detail, ...r.refs]
+          .join(" ")
+          .toLowerCase()
+          .includes(needle)
+      )
+        rows.splice(i, 1);
+    }
   rows.sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
   const limit = summary().limiting;
   const first = rows.findIndex(
@@ -302,6 +361,22 @@ function evidence() {
   top.append(text("h2", label(r.key)), badge(r.status));
   c.append(top);
   c.append(text("p", r.detail, "value"));
+  if (r.field && r.board_value)
+    c.append(
+      text(
+        "p",
+        "Board · " + r.field.replaceAll("_", " ") + " · " + r.board_value,
+        "sub",
+      ),
+    );
+  if (r.key === "pins") showPads(c, payload().case.board);
+  if (r.key === "inventory") {
+    const review = payload().case.reviews?.[summary().part];
+    if (review)
+      c.append(
+        text("p", "Reviewed by " + review.by + " · " + review.reason, "sub"),
+      );
+  }
   if (r.corner && Object.keys(r.corner).length)
     c.append(
       text(
@@ -324,7 +399,8 @@ function evidence() {
         "sub",
       ),
     );
-  for (const ref of r.refs) {
+  const references = [...r.refs];
+  for (const ref of references) {
     const [id, num] = ref.split("#"),
       doc = payload().case.documents.find((d) => d.id === id);
     if (!doc) continue;
@@ -342,11 +418,20 @@ function evidence() {
         ),
       ),
     );
+    if (!r.refs.includes(ref))
+      box.append(text("small", "Superseded · historical cell"));
+    if (doc.sha256) {
+      const proof = text("details");
+      proof.append(text("summary", "File SHA-256"), text("code", doc.sha256));
+      box.append(proof);
+    }
     if (loc) {
       const dl = text("dl");
       function add(k, v) {
         dl.append(text("dt", k), text("dd", v));
       }
+      if (loc.pdf_page && loc.pdf_page !== loc.page)
+        add("PDF page", loc.pdf_page);
       add("Table", loc.table);
       add("Row", loc.row);
       add("Column", loc.column);
@@ -359,12 +444,17 @@ function evidence() {
       add("Header", loc.header);
       add("Notes", loc.notes.join(" · ") || "None listed");
       if (evidence.when) add("Applies", JSON.stringify(evidence.when));
-      if (evidence.replaces) add("Replaces", evidence.replaces);
+      if (evidence.replaces) {
+        add("Replaces", evidence.replaces);
+        if (!references.includes(evidence.replaces))
+          references.push(evidence.replaces);
+      }
       box.append(dl);
     }
     if (typeof doc.source === "string" && doc.source.startsWith("https://")) {
       const anchor = text("a", "Open source ↗");
-      anchor.href = doc.source + (loc ? "#page=" + loc.page : "");
+      anchor.href =
+        doc.source + (loc ? "#page=" + (loc.pdf_page || loc.page) : "");
       anchor.rel = "noopener noreferrer";
       anchor.target = "_blank";
       const line = text("p");
@@ -386,7 +476,88 @@ function save(name, data) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
+function showPads(host, board) {
+  const table = text("table", "", "pads");
+  const header = text("tr");
+  for (const t of ["Pin", "Role", "Net", "Peers"]) header.append(text("th", t));
+  table.append(header);
+  for (const [k, point] of Object.entries(board.connections || {})) {
+    const tr = text("tr");
+    for (const v of [k, point?.role, point?.net, point?.peers?.join?.(", ")])
+      tr.append(text("td", v || "—"));
+    table.append(tr);
+  }
+  host.append(table);
+}
+let view = "raw",
+  draft;
+function viewInputs(next) {
+  try {
+    if (view !== "raw") commitView();
+    const parsed = JSON.parse(el("json").value);
+    draft = parsed.payload?.case || parsed;
+    if (!draft.board && next !== "raw")
+      throw new Error("Enter a case before selecting an input view");
+    const form = el("form");
+    form.replaceChildren();
+    function section(title, fields) {
+      form.append(text("h3", title));
+      for (const [k, v] of Object.entries(fields || {})) {
+        const line = text("label", "", "entry");
+        line.append(text("span", k.replaceAll("_", " ")));
+        const input = text("input");
+        input.value = typeof v === "string" ? v : JSON.stringify(v);
+        input.readOnly = !token || !!parsed.payload;
+        input.setAttribute("aria-label", title + " · " + k);
+        input.commitInput = () => {
+          if (input.readOnly) return;
+          fields[k] =
+            typeof v === "string" ? input.value : JSON.parse(input.value);
+        };
+        line.append(input);
+        form.append(line);
+      }
+    }
+    if (next === "conditions") {
+      (draft.board.modes || []).forEach((m) => section(m.name, m));
+      section("Fixed inputs", draft.board.fixed);
+    }
+    if (next === "firmware") section("Firmware", draft.board.firmware);
+    if (next === "connections") showPads(form, draft.board);
+    view = next;
+    el("json").hidden = view !== "raw";
+    form.hidden = view === "raw";
+    for (const b of el("views").children)
+      b.setAttribute("aria-pressed", String(b.dataset.view === view));
+    el("error").textContent = "";
+    form.scrollTop = 0;
+  } catch (e) {
+    el("error").textContent = e.message;
+  }
+}
+function commitView() {
+  if (
+    view === "raw" ||
+    view === "connections" ||
+    !token ||
+    JSON.parse(el("json").value).payload
+  )
+    return;
+  for (const field of el("form").querySelectorAll("input")) field.commitInput();
+  el("json").value = JSON.stringify(draft, null, 2);
+}
+for (const button of el("views").children)
+  button.onclick = () => viewInputs(button.dataset.view);
+el("search").oninput = () => {
+  selected = null;
+  list();
+};
 function edit(value) {
+  view = "raw";
+  el("form").hidden = true;
+  el("json").hidden = false;
+  for (const button of el("views").children)
+    button.setAttribute("aria-pressed", String(button.dataset.view === "raw"));
   el("error").textContent = "";
   el("json").value = value;
   el("json").readOnly = !token;
@@ -408,6 +579,7 @@ el("compute").onclick = async () => {
   b.disabled = true;
   b.textContent = "Checking…";
   try {
+    commitView();
     const response = await fetch("/compute", {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-SpecTrace": token },
@@ -427,6 +599,7 @@ el("compute").onclick = async () => {
 };
 el("download").onclick = () => {
   try {
+    commitView();
     save("position.json", JSON.parse(el("json").value));
   } catch (e) {
     el("error").textContent = e.message;

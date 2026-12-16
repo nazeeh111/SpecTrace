@@ -69,7 +69,12 @@ def test_public_ui(tmp_path):
                 info.value.save_as(tmp_path / "output.json")
                 assert verify(read(tmp_path / "output.json"))["candidate"]["status"] == "failed"
                 page.get_by_role("button", name="Edit inputs").click()
-                field = page.get_by_label("Case JSON")
+                page.get_by_role("button", name="Connections", exact=True).click()
+                assert "PAD2.1" in page.locator("#form").inner_text()
+                page.get_by_role("button", name="Firmware", exact=True).click()
+                assert page.get_by_label("Firmware · t1l", exact=True).input_value() == "500 ns"
+                page.get_by_role("button", name="Case JSON", exact=True).click()
+                field = page.get_by_label("Case JSON", exact=True)
                 field.fill('{"broken":true}')
                 page.get_by_role("button", name="Recompute").click()
                 page.locator("#error").get_by_text("Expected spectrace/1", exact=False).wait_for(
@@ -82,6 +87,13 @@ def test_public_ui(tmp_path):
                 field.fill(json.dumps(data))
                 page.get_by_role("button", name="Recompute").click()
                 page.get_by_text("−2.5 ns", exact=True).first.wait_for(timeout=5000)
+                page.get_by_label("Find a requirement").fill("delay_max")
+                assert page.locator("#rows button").count() == 1
+                page.get_by_role("button", name="Edit inputs").click()
+                page.get_by_role("button", name="Conditions", exact=True).click()
+                page.get_by_label("Fixed inputs · delay_budget", exact=True).fill("9 ns")
+                page.get_by_role("button", name="Recompute").click()
+                page.get_by_text("−0.5 ns", exact=True).first.wait_for(timeout=5000)
                 assert not errors, errors
                 browser.close()
         finally:

@@ -810,6 +810,7 @@
               "p. 594 · GPIO drive strength and bank current limits, 50 mA each direction in Table 646"
             ],
             "page": 592,
+            "pdf_page": 593,
             "row": "VOH at IOVDD = 3.3 V",
             "table": "§5.5.3.4 · Table 646"
           },
@@ -840,6 +841,7 @@
               "p. 594 · GPIO drive strength and bank current limits, 50 mA each direction in Table 646"
             ],
             "page": 592,
+            "pdf_page": 593,
             "row": "VOL at IOVDD = 3.3 V",
             "table": "§5.5.3.4 · Table 646"
           },
@@ -875,13 +877,13 @@
       "by": "SpecTrace document pass",
       "complete": true,
       "reason": "Scope inspected. Unresolved conditions stay open. No measurement or unit qualification.",
-      "scope": "ce223e1e15c653a274fe657b727e523c9d123c5e8b130add7940f9178e2136d4"
+      "scope": "161d1932e4bf68baa544741005488881b10c0ee56ab9cceef15308883aeeeed3"
     },
     "Worldsemi WS2812B-V5/W": {
       "by": "SpecTrace document pass",
       "complete": true,
       "reason": "Scope inspected. Unresolved conditions stay open. No measurement or unit qualification.",
-      "scope": "fb10d77a11ad59519a7f95e75ef5a25474da316db7c6666086546b5fe18bdb78"
+      "scope": "88d36c3e6cd329a22b2ebd488d2c2954092f66c5806a592825b81ccc6667f10c"
     }
   },
   "title": "Pico to NeoPixel"

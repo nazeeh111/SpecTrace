@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from spectrace.codec import require
+from spectrace.demo import example
 from spectrace.extract import extract
 from spectrace.imports import import_document
 
@@ -39,6 +40,10 @@ def main(directory):
         require(
             "pending" == pack["document"]["status"] and not pack["document"]["rows"],
             "PDF unexpectedly became authoritative",
+        )
+        require(
+            sha256(raw).hexdigest() == example("pca-e")["documents"][1]["sha256"],
+            "E artifact changed. Review the new bytes.",
         )
         output = extract(pack)
         require(output["review_flags"], "No restrictions found")
@@ -83,6 +88,10 @@ def archived(directory):
             and "marking" in pages[12],
             "Check revisions B, C and D",
         )
+        require(
+            sha256(raw).hexdigest() == example("pca-d")["documents"][1]["sha256"],
+            "D artifact changed. Review the new bytes.",
+        )
         hits = [i for i in range(1, 13) if "clockstretch" in pages[i]]
         print(
             "D first-page restriction",
@@ -108,6 +117,7 @@ def plain(directory):
     urls = [
         "https://www.elektronikjk.com/elementy_czynne/IC/PCA9517.pdf",
         "https://datasheet.octopart.com/PCA9517P-Texas-Instruments-datasheet-13281598.pdf",
+        "https://kazojc.com/elementy_czynne/IC/PCA9517.pdf",
     ]
     for i, url in enumerate(urls):
         try:
@@ -144,7 +154,10 @@ def plain(directory):
             return
         finally:
             path.unlink()
-    raise RuntimeError("No plain D mirror accessible")
+    # The separately cited, silent copy is supplemental. Retain a visible
+    # unavailable result; never infer what it said from a transport error.
+    print("::warning::Unmarked 20-page copy not fetched. Manual transcription only in this run.")
+    return False
 
 
 if __name__ == "__main__":

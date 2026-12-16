@@ -20,8 +20,10 @@
 <div class="intro"><div><h1 id="title"></h1><div id="scope" class="sub"></div></div><button id="edit">Inspect inputs</button></div>
 <div id="parts" class="tabs" aria-label="Select part"></div>
 <div class="headline" id="headline" aria-live="polite"></div>
+<div id="compare" hidden></div>
 <div class="lower">
 <section class="checks"><div class="section-head"><h2>Requirements <span id="total"></span></h2><select id="filter" aria-label="Filter requirements"><option value="">All states</option><option value="open">Open checks</option><option>failed</option><option>unknown</option><option>conflicting</option><option>supported</option></select></div>
+<input id="search" class="search" type="search" aria-label="Find a requirement" placeholder="Find a requirement, signal or source">
 <div class="row labels"><span>Requirement</span><span>Margin</span><span>Document</span></div>
 <div id="rows"></div></section>
 <section class="evidence" tabindex="-1" id="evidence" aria-label="Evidence"></section>
@@ -29,6 +31,13 @@
 <footer>Document support applies only to these inputs. No hardware qualification.</footer>
 </main>
 <dialog id="modal"><div class="section-head"><h2 id="modalTitle">Inputs</h2><button id="close">Close</button></div><p id="hint"></p>
+<div id="views" class="tabs" aria-label="Input views">
+<button data-view="raw" aria-pressed="true">Case JSON</button>
+<button data-view="conditions" aria-pressed="false">Conditions</button>
+<button data-view="firmware" aria-pressed="false">Firmware</button>
+<button data-view="connections" aria-pressed="false">Connections</button>
+</div>
+<div id="form" hidden></div>
 <textarea id="json" aria-label="Case JSON" spellcheck="false"></textarea>
 <p role="alert" id="error"></p><div class="actions"><button id="download">Save case</button><button class="primary" id="compute">Recompute</button></div></dialog>
 <noscript>Enable JavaScript to inspect the local report, or run spectrace check with --all.</noscript>

@@ -157,7 +157,8 @@ def reviewed(pack, part):
 def located(cite):
     return (
         isinstance(cite, dict)
-        and cite.keys() == CITE_KEYS
+        and CITE_KEYS <= cite.keys() <= CITE_KEYS | {"pdf_page"}
+        and ("pdf_page" not in cite or (type(cite["pdf_page"]) is int and cite["pdf_page"] > 0))
         and type(cite["page"]) is int
         and cite["page"] > 0
         and all(nonempty(cite[k]) for k in ("table", "row", "column", "header"))

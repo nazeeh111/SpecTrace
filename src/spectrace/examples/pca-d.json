@@ -748,6 +748,7 @@
           "value": false
         }
       ],
+      "sha256": "08e77727447ca146903d7d4e841513db1ad0b2475d83149876c7190cdca4e207",
       "source": "https://atta.szlcsc.com/upload/public/pdf/source/20140425/1457707046536.pdf",
       "status": "validated"
     }
@@ -761,7 +762,7 @@
       "by": "SpecTrace document pass",
       "complete": true,
       "reason": "Checked this copy's description, revision history and electrical rows. Do not transfer evidence between byte variants.",
-      "scope": "7c1c2bc24bd15a3a1030686aa527c010d2602aa57c7078703f3f2907565210e2"
+      "scope": "260c92531d81b27f4798628c82cdcabea6aa1c6e88971b92c8f788c281253b31"
     },
     "TI TCA9517DR": {
       "by": "SpecTrace document pass",

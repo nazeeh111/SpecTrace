@@ -1,0 +1,98 @@
+{
+  "balanced": {
+    "direct": {
+      "all_first_tokens": {
+        "A": 41,
+        "D": 1
+      },
+      "decode_and_prefill_ms": 804321,
+      "first_token_false_endorsements": 10,
+      "first_token_label_errors": 32,
+      "generated_tokens": 963,
+      "input_tokens": 108788,
+      "strict_parser": {
+        "correct_label_but_bad_evidence": 1,
+        "decidable_misses": 30,
+        "false_endorsements": 5,
+        "label_errors": 40,
+        "meets_gate": false,
+        "predicted": {
+          "conflicting": 4,
+          "failed": 2,
+          "invalid": 22,
+          "supported": 6,
+          "unknown": 8
+        },
+        "resolved": 0
+      }
+    },
+    "retrieval": {
+      "all_first_tokens": {
+        "A": 42
+      },
+      "decode_and_prefill_ms": 814069,
+      "first_token_false_endorsements": 9,
+      "first_token_label_errors": 31,
+      "generated_tokens": 1033,
+      "input_tokens": 109752,
+      "strict_parser": {
+        "correct_label_but_bad_evidence": 1,
+        "decidable_misses": 30,
+        "false_endorsements": 2,
+        "label_errors": 40,
+        "meets_gate": false,
+        "predicted": {
+          "conflicting": 3,
+          "invalid": 31,
+          "supported": 3,
+          "unknown": 5
+        },
+        "resolved": 0
+      }
+    }
+  },
+  "initial": {
+    "direct": {
+      "all_first_tokens": {
+        "B": 42
+      },
+      "decode_and_prefill_ms": 731833,
+      "first_token_false_endorsements": 0,
+      "first_token_label_errors": 19,
+      "generated_tokens": 462,
+      "input_tokens": 109166,
+      "strict_parser": {
+        "correct_label_but_bad_evidence": 23,
+        "decidable_misses": 30,
+        "false_endorsements": 0,
+        "label_errors": 19,
+        "meets_gate": false,
+        "predicted": {
+          "failed": 42
+        },
+        "resolved": 0
+      }
+    },
+    "retrieval": {
+      "all_first_tokens": {
+        "B": 42
+      },
+      "decode_and_prefill_ms": 740280,
+      "first_token_false_endorsements": 0,
+      "first_token_label_errors": 19,
+      "generated_tokens": 462,
+      "input_tokens": 110130,
+      "strict_parser": {
+        "correct_label_but_bad_evidence": 23,
+        "decidable_misses": 30,
+        "false_endorsements": 0,
+        "label_errors": 19,
+        "meets_gate": false,
+        "predicted": {
+          "failed": 42
+        },
+        "resolved": 0
+      }
+    }
+  }
+}
