@@ -1,0 +1,1107 @@
+{
+  "board": {
+    "connections": {
+      "1": {
+        "net": "ENV_SCL",
+        "peers": [
+          "U4.3",
+          "R28.1"
+        ],
+        "role": "SCL"
+      },
+      "2": {
+        "net": "RETURN",
+        "peers": [
+          "U4.7",
+          "C30.2"
+        ],
+        "role": "GND"
+      },
+      "3": {
+        "net": "ENV_SDA",
+        "peers": [
+          "U4.4",
+          "R29.1"
+        ],
+        "role": "SDA"
+      },
+      "4": {
+        "net": "ADDR_LOW",
+        "peers": [
+          "R27.1"
+        ],
+        "role": "ADDR"
+      },
+      "5": {
+        "net": "SENS_3V3",
+        "peers": [
+          "U6.2",
+          "C30.1",
+          "R28.2",
+          "R29.2"
+        ],
+        "role": "VDD"
+      }
+    },
+    "firmware": {
+      "address": "7-bit 0x39 with ADDR low",
+      "arbitration": false,
+      "bit_order": "MSB-first",
+      "commands": "Write 0x09, repeated START, read one byte, NACK, STOP. No other opcodes.",
+      "hold": "100 ns",
+      "protocol": "I2C",
+      "rate": "372..380 kHz",
+      "registers": "0x09 is opacity, unsigned, reset zero. Read leaves result unchanged.",
+      "setup": "140 ns",
+      "stretch": true,
+      "wait": "0.35 ms",
+      "word": "one octet per read"
+    },
+    "fixed": {
+      "boot": "ready-idle",
+      "budget": "2.0 mA",
+      "bus_leak": "16 uA",
+      "capacitance": "72..110 pF",
+      "clearance": "1.25 mm",
+      "drive": "open-drain",
+      "driver_high": "2.90 V",
+      "driver_low": "0.30 V",
+      "input_peak": "3.55 V",
+      "off_budget": "16 uA",
+      "off_peak": "3.35 V",
+      "off_state": "high-Z",
+      "open_drain": true,
+      "pullup": {
+        "nominal": "2.2 kohm",
+        "tolerance": "5%"
+      },
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.70"
+      },
+      "receiver_low": "400 mV",
+      "rise_window": "30-70",
+      "sink_reserve": "85 uA",
+      "source_reserve": "40 uA"
+    },
+    "footprint": "SC70-5/0.65",
+    "modes": [
+      {
+        "name": "Interior",
+        "temperature": "-5..45 C",
+        "vdd": {
+          "nominal": "3.3 V",
+          "tolerance": "5%"
+        }
+      },
+      {
+        "name": "Sunlit",
+        "temperature": "46..68 C",
+        "vdd": "3.17..3.41 V"
+      }
+    ],
+    "profile": "i2c",
+    "ref": "U22"
+  },
+  "candidate": "FENNLOW-OD58-L8-S5-C4-L2440",
+  "documents": [
+    {
+      "applies": [
+        "FENNLOW-OD50-P1-S5-C4-L2440"
+      ],
+      "date": "2025-03-11",
+      "id": "FENNLOW-OD50-P1-S5-C4-L2440-D",
+      "kind": "datasheet",
+      "revision": "A4",
+      "rows": [
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "01 footprint",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "footprint",
+          "value": "SC70-5/0.65"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "02 pins",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "SCL",
+            "2": "GND",
+            "3": "SDA",
+            "4": "ADDR",
+            "5": "VDD"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "03 height_max",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "height_max",
+          "value": "1.02 mm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "04 vdd_min",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "2.95 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "05 vdd_max",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "3.65 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "06 temp_min",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-30 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "07 temp_max",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "95 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "08 icc_max",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "icc_max",
+          "value": "1.4 mA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "09 vih",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.68"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "10 vil",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.26"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "11 input_max",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "input_max",
+          "value": "3.9 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "12 iih_max",
+            "table": "D1 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "iih_max",
+          "value": "8 uA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "13 iil_max",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "iil_max",
+          "value": "9 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "14 drive",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "open-drain"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "15 protocol",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "I2C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "16 rate_max",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "rate_max",
+          "value": "400 kHz"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "17 boot",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "boot",
+          "value": "ready-idle"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "18 startup_max",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "startup_max",
+          "value": "310 us"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "19 off_state",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "off_state",
+          "value": "high-Z"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "20 off_input_max",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "off_input_max",
+          "value": "3.8 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "21 ioff_max",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "ioff_max",
+          "value": "11 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "22 stretch",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "stretch",
+          "value": true
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "23 arbitration",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "arbitration",
+          "value": false
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "24 open_drain",
+            "table": "D2 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "open_drain",
+          "value": true
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "25 setup_min",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "setup_min",
+          "value": "105 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "26 hold_min",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "hold_min",
+          "value": "75 ns"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "ADDR strapped low. Address excludes the direction bit."
+            ],
+            "page": 3,
+            "row": "27 address",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "address",
+          "value": "7-bit 0x39 with ADDR low"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "28 commands",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "commands",
+          "value": "Write 0x09, repeated START, read one byte, NACK, STOP. No other opcodes."
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "29 registers",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "registers",
+          "value": "0x09 is opacity, unsigned, reset zero. Read leaves result unchanged."
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "30 word",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "word",
+          "value": "one octet per read"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "31 bit_order",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "bit_order",
+          "value": "MSB-first"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 3,
+            "row": "32 vol",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "vol",
+          "value": "340 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Single passive bus, 30 to 70 percent of VDD on both lines."
+            ],
+            "page": 3,
+            "row": "33 rise_max",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "rise_max",
+          "value": "265 ns"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 3,
+            "row": "34 iol_test",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "iol_test",
+          "value": "3 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "35 cl_max",
+            "table": "D3 · FENNLOW-OD50-P1-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "cl_max",
+          "value": "160 pF"
+        }
+      ],
+      "source": "fixture:closed/FENNLOW-OD50-P1-S5-C4-L2440-D",
+      "status": "validated"
+    },
+    {
+      "applies": [
+        "FENNLOW-OD58-L8-S5-C4-L2440"
+      ],
+      "date": "2025-03-11",
+      "id": "FENNLOW-OD58-L8-S5-C4-L2440-D",
+      "kind": "datasheet",
+      "revision": "A4",
+      "rows": [
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "01 footprint",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "footprint",
+          "value": "SC70-5/0.65"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "02 pins",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "SCL",
+            "2": "GND",
+            "3": "SDA",
+            "4": "ADDR",
+            "5": "VDD"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "03 height_max",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "height_max",
+          "value": "1.02 mm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "04 vdd_min",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "2.95 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "05 vdd_max",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "3.65 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "06 temp_min",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-30 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "07 temp_max",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "95 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "08 icc_max",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "icc_max",
+          "value": "1.4 mA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "09 vih",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.68"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "10 vil",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.26"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "11 input_max",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "input_max",
+          "value": "3.9 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "12 iih_max",
+            "table": "D1 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "iih_max",
+          "value": "8 uA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "13 iil_max",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "iil_max",
+          "value": "9 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "14 drive",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "open-drain"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "15 protocol",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "I2C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "16 rate_max",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "rate_max",
+          "value": "400 kHz"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "17 boot",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "boot",
+          "value": "ready-idle"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "18 startup_max",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "startup_max",
+          "value": "310 us"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "19 off_state",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "off_state",
+          "value": "high-Z"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "20 off_input_max",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "off_input_max",
+          "value": "3.8 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "21 ioff_max",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "ioff_max",
+          "value": "11 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "22 stretch",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "stretch",
+          "value": true
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "23 arbitration",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "arbitration",
+          "value": false
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "24 open_drain",
+            "table": "D2 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "open_drain",
+          "value": true
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "25 setup_min",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "setup_min",
+          "value": "105 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "26 hold_min",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "min",
+          "key": "hold_min",
+          "value": "75 ns"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "ADDR strapped low. Address excludes the direction bit."
+            ],
+            "page": 3,
+            "row": "27 address",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "address",
+          "value": "7-bit 0x38 with ADDR low"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "28 commands",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "commands",
+          "value": "Write 0x09, repeated START, read one byte, NACK, STOP. No other opcodes."
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "29 registers",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "registers",
+          "value": "0x09 is opacity, unsigned, reset zero. Read leaves result unchanged."
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "30 word",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "word",
+          "value": "one octet per read"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "31 bit_order",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "statement",
+          "key": "bit_order",
+          "value": "MSB-first"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 3,
+            "row": "32 vol",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "vol",
+          "value": "340 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Single passive bus, 30 to 70 percent of VDD on both lines."
+            ],
+            "page": 3,
+            "row": "33 rise_max",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "rise_max",
+          "value": "265 ns"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 3,
+            "row": "34 iol_test",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "iol_test",
+          "value": "3 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "35 cl_max",
+            "table": "D3 · FENNLOW-OD58-L8-S5-C4-L2440"
+          },
+          "grade": "max",
+          "key": "cl_max",
+          "value": "160 pF"
+        }
+      ],
+      "source": "fixture:closed/FENNLOW-OD58-L8-S5-C4-L2440-D",
+      "status": "validated"
+    }
+  ],
+  "format": "spectrace/1",
+  "id": "od-l8",
+  "incumbent": "FENNLOW-OD50-P1-S5-C4-L2440",
+  "privacy": "public",
+  "reviews": {},
+  "title": "Opacity sensor U22 / L8"
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "mv-b4",
+    "status": "supported",
+    "key": "ioh_test",
+    "ref": "MILLARC-MV07-B4-T8-B7-L2502-D#24",
+    "margin": "0.009",
+    "unit": "mA",
+    "reason": "At +12% the high load reaches 1.8 × 1.12 = 2.016 mA. The high-level guarantee covers loads through 2.025 mA."
+  },
+  {
+    "id": "mv-d8",
+    "status": "failed",
+    "key": "pins",
+    "ref": "MILLARC-MV07-D8-T8-B7-L2502-D#2",
+    "margin": null,
+    "unit": null,
+    "reason": "U31 needs I2 on pad 3 and OE on pad 5. D8 places OE on 3 and I2 on 5, interchanging LANE_2 and VALID."
+  },
+  {
+    "id": "mv-h9",
+    "status": "failed",
+    "key": "delay_max",
+    "ref": "MILLARC-MV07-H9-T8-B7-L2502-E#1",
+    "margin": "-0.2",
+    "unit": "ns",
+    "reason": "Erratum E1 replaces the 11 ns value in D#27. The 33 pF maximum load is covered, but 15 ns budget minus 15.2 ns delay is negative."
+  },
+  {
+    "id": "mv-m5",
+    "status": "unknown",
+    "key": "off_state",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "There is no M5 guarantee of high impedance when VDD is zero. The only additional off-state row covers X9. Off-state current and voltage ratings do not establish the M5 output state."
+  },
+  {
+    "id": "mv-t6",
+    "status": "failed",
+    "key": "temp_max",
+    "ref": "MILLARC-MV07-T6-T8-B7-L2502-D#7",
+    "margin": "-1",
+    "unit": "C",
+    "reason": "The Dock range reaches 85 C. T6 permits at most 84 C, one degree short."
+  },
+  {
+    "id": "mv-u7",
+    "status": "supported",
+    "key": "voh",
+    "ref": "MILLARC-MV07-U7-T8-B7-L2502-D#22",
+    "margin": "0.01",
+    "unit": "V",
+    "reason": "The same supply sets both levels. VOH minus the receiver minimum is 0.15 × VDD − 0.440 V, smallest at Battery's 3.00 V. The 2.016 mA load is within the 2.5 mA test range."
+  },
+  {
+    "id": "mv-v1",
+    "status": "supported",
+    "key": "delay_max",
+    "ref": "MILLARC-MV07-V1-T8-B7-L2502-D#27",
+    "margin": "0",
+    "unit": "ns",
+    "reason": "The maximum 33 pF load is covered by the 40 pF rating. The 15 ns delay exactly meets the inclusive 15 ns budget."
+  },
+  {
+    "id": "mv-y3",
+    "status": "failed",
+    "key": "voh",
+    "ref": "MILLARC-MV07-Y3-T8-B7-L2502-D#22",
+    "margin": "-0.005",
+    "unit": "V",
+    "reason": "At 3.00 V in Battery the loaded output guarantees 3.00 − 0.455 = 2.545 V. The receiver needs 0.85 × 3.00 = 2.550 V on that same rail."
+  },
+  {
+    "id": "od-b7",
+    "status": "supported",
+    "key": "vol",
+    "ref": "FENNLOW-OD58-B7-S5-C4-L2440-D#32",
+    "margin": "0.005",
+    "unit": "V",
+    "reason": "The 0.400 V low threshold exceeds the 0.395 V output limit by 0.005 V. Even 3.465 V across 2.09 kohm draws under 1.66 mA, within the 3 mA test range."
+  },
+  {
+    "id": "od-e4",
+    "status": "unknown",
+    "key": "rise_max",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "The passive bus has a 30–70% rise window. E4 supplies no maximum permitted rise time against which to check the RC rise."
+  },
+  {
+    "id": "od-f1",
+    "status": "failed",
+    "key": "hold_min",
+    "ref": "FENNLOW-OD58-F1-S5-C4-L2440-D#26",
+    "margin": "-3",
+    "unit": "ns",
+    "reason": "Firmware provides 100 ns of hold time. F1 requires at least 103 ns."
+  },
+  {
+    "id": "od-j6",
+    "status": "supported",
+    "key": "startup_max",
+    "ref": "FENNLOW-OD58-J6-S5-C4-L2440-D#19",
+    "margin": "100",
+    "unit": "ns",
+    "reason": "Both supply guards cover their named modes. The 350000 ns wait exceeds 317000 ns in Interior and 349900 ns in Sunlit. Sunlit leaves 100 ns."
+  },
+  {
+    "id": "od-l8",
+    "status": "failed",
+    "key": "address",
+    "ref": "FENNLOW-OD58-L8-S5-C4-L2440-D#27",
+    "margin": null,
+    "unit": null,
+    "reason": "ADDR is strapped low. Firmware sends the seven-bit address 0x39, while L8 responds at 0x38."
+  },
+  {
+    "id": "od-q3",
+    "status": "failed",
+    "key": "off_input_max",
+    "ref": "FENNLOW-OD58-Q3-S5-C4-L2440-D#20",
+    "margin": "-0.05",
+    "unit": "V",
+    "reason": "With VDD at zero the board allows 3.35 V at the signal pin. Q3 limits it to 3.30 V."
+  },
+  {
+    "id": "od-s3",
+    "status": "unknown",
+    "key": "input_max",
+    "ref": "FENNLOW-OD58-S3-S5-C4-L2440-D#11",
+    "margin": null,
+    "unit": null,
+    "reason": "The 5 V entry covers absolute stress only. A guaranteed operating input ceiling covering the 3.55 V peak is missing."
+  },
+  {
+    "id": "od-t9",
+    "status": "failed",
+    "key": "rate_max",
+    "ref": "FENNLOW-OD58-T9-S5-C4-L2440-D#16",
+    "margin": "-1",
+    "unit": "kHz",
+    "reason": "The board can reach 380 kHz. The 0.379 MHz ceiling is 379 kHz, 1 kHz short."
+  },
+  {
+    "id": "od-w7",
+    "status": "conflicting",
+    "key": "setup_min",
+    "ref": "FENNLOW-OD58-W7-S5-C4-L2440-N#1",
+    "margin": null,
+    "unit": null,
+    "reason": "At 140 ns setup, FENNLOW-OD58-W7-S5-C4-L2440-D#25 permits 35 ns spare against 105 ns. The 145 ns notice leaves a 5 ns deficit under the same conditions. Neither row supersedes the other."
+  },
+  {
+    "id": "od-z2",
+    "status": "failed",
+    "key": "stretch",
+    "ref": "FENNLOW-OD58-Z2-S5-C4-L2440-D#22",
+    "margin": null,
+    "unit": null,
+    "reason": "Firmware explicitly requires clock stretching. Z2 declares this capability false."
+  },
+  {
+    "id": "rs-a6",
+    "status": "failed",
+    "key": "sample_max",
+    "ref": "QUOINFIELD-RS15-A6-M10-E2-L2413-D#39",
+    "margin": "-0.2",
+    "unit": "ksps",
+    "reason": "The 79.8 ksps limit falls below the requested 80 ksps at the specified reference and source resistance."
+  },
+  {
+    "id": "rs-c2",
+    "status": "failed",
+    "key": "ioff_max",
+    "ref": "QUOINFIELD-RS15-C2-M10-E2-L2413-D#21",
+    "margin": "-0.001",
+    "unit": "mA",
+    "reason": "The unpowered leakage budget is 0.015 mA. C2 permits 0.016 mA total, exceeding the budget by 0.001 mA."
+  },
+  {
+    "id": "rs-g3",
+    "status": "conflicting",
+    "key": "convert_max",
+    "ref": "QUOINFIELD-RS15-G3-M10-E2-L2413-N#1",
+    "margin": null,
+    "unit": null,
+    "reason": "The 3800 ns allowance leaves 150 ns against 3650 ns in QUOINFIELD-RS15-G3-M10-E2-L2413-D#41. The 3950 ns notice instead leaves a 150 ns deficit. Both cover the same conditions without a replacement instruction."
+  },
+  {
+    "id": "rs-h8",
+    "status": "failed",
+    "key": "registers",
+    "ref": "QUOINFIELD-RS15-H8-M10-E2-L2413-D#35",
+    "margin": null,
+    "unit": null,
+    "reason": "Two consecutive reads must retain the same result. H8 clears the result after the first read, so a nonzero sample would be lost."
+  },
+  {
+    "id": "rs-k4",
+    "status": "supported",
+    "key": "convert_max",
+    "ref": "QUOINFIELD-RS15-K4-M10-E2-L2413-D#42",
+    "margin": "7",
+    "unit": "ns",
+    "reason": "The guards span both named supply ranges. Against 3800 ns, Readout needs at most 3620 ns and Warm at most 3793 ns. Warm leaves 7 ns."
+  },
+  {
+    "id": "rs-m6",
+    "status": "failed",
+    "key": "ain_max",
+    "ref": "QUOINFIELD-RS15-M6-M10-E2-L2413-D#38",
+    "margin": "-0.001",
+    "unit": "V",
+    "reason": "Readout peaks at 2.442 V, but Warm reaches 2.461 V. The 2460 mV ceiling falls short by 0.001 V."
+  },
+  {
+    "id": "rs-n5",
+    "status": "unknown",
+    "key": "rate_max",
+    "ref": "QUOINFIELD-RS15-N5-M10-E2-L2413-D#17",
+    "margin": null,
+    "unit": null,
+    "reason": "The Warm clock guarantee ends at 3.32 V. Warm extends to 3.36 V, and the overlapping Readout voltage range is qualified only for Readout. A Warm guarantee through 3.36 V is missing."
+  },
+  {
+    "id": "rs-p7",
+    "status": "unknown",
+    "key": "setup_min",
+    "ref": "QUOINFIELD-RS15-P7-M10-E2-L2413-D#28",
+    "margin": null,
+    "unit": null,
+    "reason": "The 20 ns value is typical at 3.30 V and 25 C. It supplies no guaranteed setup requirement for testing the 30 ns allowance in both modes."
+  },
+  {
+    "id": "rs-r9",
+    "status": "supported",
+    "key": "icc_max",
+    "ref": "QUOINFIELD-RS15-R9-M10-E2-L2413-E#1",
+    "margin": "0.045",
+    "unit": "mA",
+    "reason": "Erratum E1 explicitly replaces the 5.93 mA value in D#8. The board allows 5800 uA = 5.800 mA, leaving 0.045 mA above 5.755 mA."
+  },
+  {
+    "id": "rs-v2",
+    "status": "unknown",
+    "key": "acquire_min",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "The board provides 1800 ns acquisition time. V2 has no guaranteed acquisition minimum at the specified reference and source resistance."
+  }
+]

@@ -1,0 +1,839 @@
+{
+  "format": "spectrace/1",
+  "id": "bench-02",
+  "title": "Hypothetical battery keypad with sixteen sense lines",
+  "privacy": "public",
+  "incumbent": "Texas Instruments TCA9555PWR",
+  "candidate": "Texas Instruments PCA9555PWR",
+  "board": {
+    "ref": "U3",
+    "profile": "i2c",
+    "footprint": "TSSOP24 PW",
+    "connections": {
+      "1": {
+        "role": "INT",
+        "net": "KEY_IRQ",
+        "peers": [
+          "R3.2",
+          "U1.14"
+        ]
+      },
+      "2": {
+        "role": "A1",
+        "net": "GND",
+        "peers": [
+          "C1.2",
+          "U1.8"
+        ]
+      },
+      "3": {
+        "role": "A2",
+        "net": "GND",
+        "peers": [
+          "C1.2",
+          "U1.8"
+        ]
+      },
+      "4": {
+        "role": "P00",
+        "net": "KEY0",
+        "peers": [
+          "J2.1"
+        ]
+      },
+      "5": {
+        "role": "P01",
+        "net": "KEY1",
+        "peers": [
+          "J2.2"
+        ]
+      },
+      "6": {
+        "role": "P02",
+        "net": "KEY2",
+        "peers": [
+          "J2.3"
+        ]
+      },
+      "7": {
+        "role": "P03",
+        "net": "KEY3",
+        "peers": [
+          "J2.4"
+        ]
+      },
+      "8": {
+        "role": "P04",
+        "net": "KEY4",
+        "peers": [
+          "J2.5"
+        ]
+      },
+      "9": {
+        "role": "P05",
+        "net": "KEY5",
+        "peers": [
+          "J2.6"
+        ]
+      },
+      "10": {
+        "role": "P06",
+        "net": "KEY6",
+        "peers": [
+          "J2.7"
+        ]
+      },
+      "11": {
+        "role": "P07",
+        "net": "KEY7",
+        "peers": [
+          "J2.8"
+        ]
+      },
+      "12": {
+        "role": "GND",
+        "net": "GND",
+        "peers": [
+          "C1.2",
+          "U1.8"
+        ]
+      },
+      "13": {
+        "role": "P10",
+        "net": "KEY8",
+        "peers": [
+          "J2.9"
+        ]
+      },
+      "14": {
+        "role": "P11",
+        "net": "KEY9",
+        "peers": [
+          "J2.10"
+        ]
+      },
+      "15": {
+        "role": "P12",
+        "net": "KEY10",
+        "peers": [
+          "J2.11"
+        ]
+      },
+      "16": {
+        "role": "P13",
+        "net": "KEY11",
+        "peers": [
+          "J2.12"
+        ]
+      },
+      "17": {
+        "role": "P14",
+        "net": "KEY12",
+        "peers": [
+          "J2.13"
+        ]
+      },
+      "18": {
+        "role": "P15",
+        "net": "KEY13",
+        "peers": [
+          "J2.14"
+        ]
+      },
+      "19": {
+        "role": "P16",
+        "net": "KEY14",
+        "peers": [
+          "J2.15"
+        ]
+      },
+      "20": {
+        "role": "P17",
+        "net": "KEY15",
+        "peers": [
+          "J2.16"
+        ]
+      },
+      "21": {
+        "role": "A0",
+        "net": "GND",
+        "peers": [
+          "C1.2",
+          "U1.8"
+        ]
+      },
+      "22": {
+        "role": "SCL",
+        "net": "SCL",
+        "peers": [
+          "R1.2",
+          "U1.4"
+        ]
+      },
+      "23": {
+        "role": "SDA",
+        "net": "SDA",
+        "peers": [
+          "R2.2",
+          "U1.5"
+        ]
+      },
+      "24": {
+        "role": "VCC",
+        "net": "VIO",
+        "peers": [
+          "R1.1",
+          "R2.1",
+          "R3.1",
+          "C1.1",
+          "U5.2"
+        ]
+      }
+    },
+    "firmware": {
+      "protocol": "I2C",
+      "rate": "250 kHz",
+      "setup": "130 ns",
+      "hold": "350 ns",
+      "stretch": false,
+      "arbitration": false,
+      "word": 8,
+      "bit_order": "MSB-first",
+      "wait": "10000000 ns",
+      "address": "0x20",
+      "commands": "read banks 0 and 1",
+      "registers": "two input bytes"
+    },
+    "fixed": {
+      "boot": "ports-as-inputs",
+      "source_reserve": "0.2 mA",
+      "sink_reserve": "0.2 mA",
+      "off_state": "high-Z",
+      "off_peak": "0 V",
+      "off_budget": "0.02 mA",
+      "driver_high": {
+        "of": "vdd",
+        "scale": "0.95"
+      },
+      "driver_low": "0.25 V",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "drive": "open-drain",
+      "open_drain": true,
+      "clearance": "2.1 mm",
+      "budget": "3.5 mA",
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.7"
+      },
+      "receiver_low": {
+        "of": "vdd",
+        "scale": "0.3"
+      },
+      "rise_window": "30-70",
+      "pullup": {
+        "nominal": "2.2 kohm",
+        "tolerance": "5%"
+      },
+      "capacitance": "50..80 pF",
+      "bus_leak": "0.005 mA"
+    },
+    "modes": [
+      {
+        "name": "Fast-mode scan",
+        "vdd": {
+          "nominal": "2.40 V",
+          "tolerance": "5%"
+        },
+        "temperature": "-20..70 C"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "TCA9555",
+      "kind": "datasheet",
+      "source": "https://www.ti.com/lit/ds/symlink/tca9555.pdf",
+      "revision": "SCPS200E",
+      "date": "2019-04",
+      "applies": [
+        "Texas Instruments TCA9555PWR"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "TSSOP24 PW",
+          "cite": {
+            "page": 4,
+            "table": "Section 6",
+            "row": "PW",
+            "column": "Package",
+            "header": "PW, 24 pins, TCA9555PWR",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "INT",
+            "2": "A1",
+            "3": "A2",
+            "4": "P00",
+            "5": "P01",
+            "6": "P02",
+            "7": "P03",
+            "8": "P04",
+            "9": "P05",
+            "10": "P06",
+            "11": "P07",
+            "12": "GND",
+            "13": "P10",
+            "14": "P11",
+            "15": "P12",
+            "16": "P13",
+            "17": "P14",
+            "18": "P15",
+            "19": "P16",
+            "20": "P17",
+            "21": "A0",
+            "22": "SCL",
+            "23": "SDA",
+            "24": "VCC"
+          },
+          "cite": {
+            "page": 4,
+            "table": "Section 6",
+            "row": "PW top view",
+            "column": "Pin numbers",
+            "header": "PW, 24 pins, TCA9555PWR",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "1.65 V",
+          "cite": {
+            "page": 5,
+            "table": "Section 7.3",
+            "row": "VCC",
+            "column": "MIN",
+            "header": "TCA9555 operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 5,
+            "table": "Section 7.3",
+            "row": "VCC",
+            "column": "MAX",
+            "header": "TCA9555 operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 5,
+            "table": "Section 7.3",
+            "row": "TA",
+            "column": "MIN",
+            "header": "TCA9555 operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 5,
+            "table": "Section 7.3",
+            "row": "TA",
+            "column": "MAX",
+            "header": "TCA9555 operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.7"
+          },
+          "cite": {
+            "page": 5,
+            "table": "Section 7.3",
+            "row": "VIH for SCL and SDA",
+            "column": "MIN",
+            "header": "TCA9555 bus levels relative to VCC",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "1.65..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.3"
+          },
+          "cite": {
+            "page": 5,
+            "table": "Section 7.3",
+            "row": "VIL for SCL and SDA",
+            "column": "MAX",
+            "header": "TCA9555 bus levels relative to VCC",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "1.65..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "400 kHz",
+          "cite": {
+            "page": 7,
+            "table": "Section 7.6",
+            "row": "fSCL",
+            "column": "MAX",
+            "header": "TCA9555 Fast-mode, recommended ambient, Fig. 19",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "1.65..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "100 ns",
+          "cite": {
+            "page": 7,
+            "table": "Section 7.6",
+            "row": "tsds",
+            "column": "MIN",
+            "header": "TCA9555 Fast-mode, recommended ambient, Fig. 19",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "1.65..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "0 ns",
+          "cite": {
+            "page": 7,
+            "table": "Section 7.6",
+            "row": "tsdh",
+            "column": "MIN",
+            "header": "TCA9555 Fast-mode, recommended ambient, Fig. 19",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "1.65..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        },
+        {
+          "key": "rise_max",
+          "grade": "max",
+          "value": "300 ns",
+          "cite": {
+            "page": 7,
+            "table": "Section 7.6",
+            "row": "ticr",
+            "column": "MAX",
+            "header": "TCA9555 Fast-mode, recommended ambient, Fig. 19",
+            "notes": [
+              "The same row sets a 20 ns minimum."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "1.65..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "400 pF",
+          "cite": {
+            "page": 8,
+            "table": "Section 7.6",
+            "row": "Cb",
+            "column": "MAX",
+            "header": "TCA9555 Fast-mode, recommended ambient",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "1.65..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PCA9555",
+      "kind": "datasheet",
+      "source": "https://www.ti.com/lit/ds/symlink/pca9555.pdf",
+      "revision": "SCPS131J",
+      "date": "2021-03",
+      "applies": [
+        "Texas Instruments PCA9555PWR"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "TSSOP24 PW",
+          "cite": {
+            "page": 4,
+            "table": "Figure 5-1",
+            "row": "PW",
+            "column": "Package",
+            "header": "PW, 24 pins, PCA9555PWR",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "INT",
+            "2": "A1",
+            "3": "A2",
+            "4": "P00",
+            "5": "P01",
+            "6": "P02",
+            "7": "P03",
+            "8": "P04",
+            "9": "P05",
+            "10": "P06",
+            "11": "P07",
+            "12": "GND",
+            "13": "P10",
+            "14": "P11",
+            "15": "P12",
+            "16": "P13",
+            "17": "P14",
+            "18": "P15",
+            "19": "P16",
+            "20": "P17",
+            "21": "A0",
+            "22": "SCL",
+            "23": "SDA",
+            "24": "VCC"
+          },
+          "cite": {
+            "page": 4,
+            "table": "Figure 5-1",
+            "row": "PW top view",
+            "column": "Pin numbers",
+            "header": "PW, 24 pins, PCA9555PWR",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2.3 V",
+          "cite": {
+            "page": 5,
+            "table": "Section 6.3",
+            "row": "VCC",
+            "column": "MIN",
+            "header": "PCA9555 operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 5,
+            "table": "Section 6.3",
+            "row": "VCC",
+            "column": "MAX",
+            "header": "PCA9555 operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 5,
+            "table": "Section 6.3",
+            "row": "TA",
+            "column": "MIN",
+            "header": "PCA9555 operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 5,
+            "table": "Section 6.3",
+            "row": "TA",
+            "column": "MAX",
+            "header": "PCA9555 operating range",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.7"
+          },
+          "cite": {
+            "page": 5,
+            "table": "Section 6.3",
+            "row": "VIH for SCL and SDA",
+            "column": "MIN",
+            "header": "PCA9555 bus levels relative to VCC",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.3"
+          },
+          "cite": {
+            "page": 5,
+            "table": "Section 6.3",
+            "row": "VIL for SCL and SDA",
+            "column": "MAX",
+            "header": "PCA9555 bus levels relative to VCC",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "400 kHz",
+          "cite": {
+            "page": 8,
+            "table": "Section 6.6",
+            "row": "fSCL",
+            "column": "MAX",
+            "header": "PCA9555 Fast-mode, recommended ambient, Fig. 7-1",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "100 ns",
+          "cite": {
+            "page": 8,
+            "table": "Section 6.6",
+            "row": "tsds",
+            "column": "MIN",
+            "header": "PCA9555 Fast-mode, recommended ambient, Fig. 7-1",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "0 ns",
+          "cite": {
+            "page": 8,
+            "table": "Section 6.6",
+            "row": "tsdh",
+            "column": "MIN",
+            "header": "PCA9555 Fast-mode, recommended ambient, Fig. 7-1",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        },
+        {
+          "key": "rise_max",
+          "grade": "max",
+          "value": "300 ns",
+          "cite": {
+            "page": 8,
+            "table": "Section 6.6",
+            "row": "ticr",
+            "column": "MAX",
+            "header": "PCA9555 Fast-mode, recommended ambient, Fig. 7-1",
+            "notes": [
+              "The same row sets a 20 ns minimum."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "400 pF",
+          "cite": {
+            "page": 8,
+            "table": "Section 6.6",
+            "row": "Cb",
+            "column": "MAX",
+            "header": "PCA9555 Fast-mode, recommended ambient",
+            "notes": [
+              "Note 1 counts all capacitance on one bus line."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Fast-mode scan"
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

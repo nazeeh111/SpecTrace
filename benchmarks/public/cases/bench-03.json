@@ -1,0 +1,686 @@
+{
+  "format": "spectrace/1",
+  "id": "bench-03",
+  "title": "Hypothetical fan controller with an enclosed sensor head",
+  "privacy": "public",
+  "incumbent": "Analog Devices AD7476AYKSZ-500RL7",
+  "candidate": "Analog Devices AD7476ABKSZ-500RL7",
+  "board": {
+    "ref": "U6",
+    "profile": "spi-adc",
+    "footprint": "SC70 KS-6",
+    "connections": {
+      "1": {
+        "role": "VDD",
+        "net": "AVDD",
+        "peers": [
+          "U2.2",
+          "C7.1"
+        ]
+      },
+      "2": {
+        "role": "GND",
+        "net": "GND",
+        "peers": [
+          "C7.2",
+          "U2.1",
+          "U1.22"
+        ]
+      },
+      "3": {
+        "role": "VIN",
+        "net": "SENSE",
+        "peers": [
+          "R5.2"
+        ]
+      },
+      "4": {
+        "role": "SCLK",
+        "net": "ADC_CLK",
+        "peers": [
+          "U1.4"
+        ]
+      },
+      "5": {
+        "role": "SDATA",
+        "net": "ADC_DATA",
+        "peers": [
+          "U1.5"
+        ]
+      },
+      "6": {
+        "role": "CS",
+        "net": "SAMPLE_N",
+        "peers": [
+          "U1.6"
+        ]
+      }
+    },
+    "firmware": {
+      "protocol": "SPI",
+      "rate": "20000 kHz",
+      "wait": "2000000 ns",
+      "setup": "30 ns",
+      "hold": "30 ns",
+      "edge": "falling",
+      "word": 16,
+      "bit_order": "MSB-first",
+      "coding": "straight-binary",
+      "commands": "sample on CS",
+      "registers": "none",
+      "spi_mode": 2,
+      "cs": "active-low",
+      "bits": "12 bit",
+      "sample_rate": "1000 ksps"
+    },
+    "fixed": {
+      "boot": "normal",
+      "source_reserve": "0.2 mA",
+      "sink_reserve": "0.2 mA",
+      "off_state": "high-Z",
+      "off_peak": "0 V",
+      "off_budget": "0.02 mA",
+      "driver_high": {
+        "of": "vdd",
+        "scale": "0.95"
+      },
+      "driver_low": "0.15 V",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "drive": "three-state",
+      "clearance": "1.5 mm",
+      "budget": "4 mA",
+      "capacitance": "25 pF",
+      "delay_budget": "42 ns",
+      "receiver_high": "2 V",
+      "receiver_low": "0.8 V",
+      "load_high": "0.02 mA",
+      "load_low": "0.02 mA",
+      "analog": "0.10..2.85 V",
+      "conversion": "820 ns",
+      "acquisition": "300 ns",
+      "source_r": "15..25 ohm",
+      "reference": "VDD"
+    },
+    "modes": [
+      {
+        "name": "Continuous acquisition",
+        "vdd": "3 V",
+        "temperature": "-10..89 C"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "SAR6Y",
+      "kind": "datasheet",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD7476A_7477A_7478A.pdf",
+      "revision": "G",
+      "date": "2016-01",
+      "applies": [
+        "Analog Devices AD7476AYKSZ-500RL7"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "SC70 KS-6",
+          "cite": {
+            "page": 26,
+            "table": "Ordering guide",
+            "row": "AD7476AYKSZ-500RL7",
+            "column": "Package option",
+            "header": "AD7476A, grade Y, KS-6",
+            "notes": [
+              "Note 1 marks Z as RoHS compliant. Note 4 maps KS to SC70."
+            ]
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "VDD",
+            "2": "GND",
+            "3": "VIN",
+            "4": "SCLK",
+            "5": "SDATA",
+            "6": "CS"
+          },
+          "cite": {
+            "page": 11,
+            "table": "Figure 5",
+            "row": "SC70 top view",
+            "column": "Pins 1 to 6",
+            "header": "AD7476A, grade Y, KS-6",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 26,
+            "table": "Ordering guide",
+            "row": "AD7476AYKSZ-500RL7",
+            "column": "Temperature range, lower endpoint",
+            "header": "AD7476A, grade Y, KS-6",
+            "notes": [
+              "Note 1 marks Z as RoHS compliant. KS denotes SC70 in note 4."
+            ]
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "125 C",
+          "cite": {
+            "page": 26,
+            "table": "Ordering guide",
+            "row": "AD7476AYKSZ-500RL7",
+            "column": "Temperature range, upper endpoint",
+            "header": "AD7476A, grade Y, KS-6",
+            "notes": [
+              "Note 1 marks Z as RoHS compliant. KS denotes SC70 in note 4."
+            ]
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2.35 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 1",
+            "row": "VDD",
+            "column": "Y grade, MIN",
+            "header": "AD7476A, grade Y, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..125 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.25 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 1",
+            "row": "VDD",
+            "column": "Y grade, MAX",
+            "header": "AD7476A, grade Y, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..125 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          }
+        },
+        {
+          "key": "convert_max",
+          "grade": "max",
+          "value": "800 ns",
+          "cite": {
+            "page": 4,
+            "table": "Table 1",
+            "row": "Conversion time",
+            "column": "Y grade, MAX",
+            "header": "AD7476A, grade Y, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..125 C, 16 clocks",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.35..5.25 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..125 C",
+              "unit": "C"
+            },
+            "rate": {
+              "range": "20000 kHz",
+              "unit": "kHz"
+            },
+            "sample_rate": {
+              "range": "1000 ksps",
+              "unit": "ksps"
+            }
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": 16,
+          "cite": {
+            "page": 11,
+            "table": "Table 6",
+            "row": "SDATA",
+            "column": "Frame description",
+            "header": "AD7476A, grade Y, KS-6",
+            "notes": [
+              "Full transfer with four leading zeros, then twelve data bits."
+            ]
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 11,
+            "table": "Table 6",
+            "row": "SDATA",
+            "column": "Description",
+            "header": "AD7476A, grade Y, KS-6",
+            "notes": []
+          }
+        },
+        {
+          "key": "cs",
+          "grade": "statement",
+          "value": "active-low",
+          "cite": {
+            "page": 11,
+            "table": "Table 6",
+            "row": "CS",
+            "column": "Description",
+            "header": "AD7476A, grade Y, KS-6",
+            "notes": []
+          }
+        },
+        {
+          "key": "coding",
+          "grade": "statement",
+          "value": "straight-binary",
+          "cite": {
+            "page": 4,
+            "table": "Table 1",
+            "row": "Output coding",
+            "column": "Y grade",
+            "header": "AD7476A, grade Y, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..125 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.35..5.25 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..125 C",
+              "unit": "C"
+            },
+            "rate": {
+              "range": "20000 kHz",
+              "unit": "kHz"
+            },
+            "sample_rate": {
+              "range": "1000 ksps",
+              "unit": "ksps"
+            }
+          }
+        },
+        {
+          "key": "ain_min",
+          "grade": "min",
+          "value": "0 V",
+          "cite": {
+            "page": 3,
+            "table": "Table 1",
+            "row": "Input voltage range",
+            "column": "Y grade, lower endpoint",
+            "header": "AD7476A, grade Y, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..125 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.35..5.25 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..125 C",
+              "unit": "C"
+            },
+            "rate": {
+              "range": "20000 kHz",
+              "unit": "kHz"
+            },
+            "sample_rate": {
+              "range": "1000 ksps",
+              "unit": "ksps"
+            }
+          }
+        },
+        {
+          "key": "ain_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Table 1",
+            "row": "Input voltage range",
+            "column": "Y grade, upper endpoint",
+            "header": "AD7476A, grade Y, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..125 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.35..5.25 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..125 C",
+              "unit": "C"
+            },
+            "rate": {
+              "range": "20000 kHz",
+              "unit": "kHz"
+            },
+            "sample_rate": {
+              "range": "1000 ksps",
+              "unit": "ksps"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "SAR6B",
+      "kind": "datasheet",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/AD7476A_7477A_7478A.pdf",
+      "revision": "G",
+      "date": "2016-01",
+      "applies": [
+        "Analog Devices AD7476ABKSZ-500RL7"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "SC70 KS-6",
+          "cite": {
+            "page": 26,
+            "table": "Ordering guide",
+            "row": "AD7476ABKSZ-500RL7",
+            "column": "Package option",
+            "header": "AD7476A, grade B, KS-6",
+            "notes": [
+              "Note 1 marks Z as RoHS compliant. Note 4 maps KS to SC70."
+            ]
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "VDD",
+            "2": "GND",
+            "3": "VIN",
+            "4": "SCLK",
+            "5": "SDATA",
+            "6": "CS"
+          },
+          "cite": {
+            "page": 11,
+            "table": "Figure 5",
+            "row": "SC70 top view",
+            "column": "Pins 1 to 6",
+            "header": "AD7476A, grade B, KS-6",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 26,
+            "table": "Ordering guide",
+            "row": "AD7476ABKSZ-500RL7",
+            "column": "Temperature range, lower endpoint",
+            "header": "AD7476A, grade B, KS-6",
+            "notes": [
+              "Note 1 marks Z as RoHS compliant. KS denotes SC70 in note 4."
+            ]
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 26,
+            "table": "Ordering guide",
+            "row": "AD7476ABKSZ-500RL7",
+            "column": "Temperature range, upper endpoint",
+            "header": "AD7476A, grade B, KS-6",
+            "notes": [
+              "Note 1 marks Z as RoHS compliant. KS denotes SC70 in note 4."
+            ]
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2.35 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 1",
+            "row": "VDD",
+            "column": "B grade, MIN",
+            "header": "AD7476A, grade B, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..85 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.25 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 1",
+            "row": "VDD",
+            "column": "B grade, MAX",
+            "header": "AD7476A, grade B, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..85 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          }
+        },
+        {
+          "key": "convert_max",
+          "grade": "max",
+          "value": "800 ns",
+          "cite": {
+            "page": 4,
+            "table": "Table 1",
+            "row": "Conversion time",
+            "column": "B grade, MAX",
+            "header": "AD7476A, grade B, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..85 C, 16 clocks",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.35..5.25 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "rate": {
+              "range": "20000 kHz",
+              "unit": "kHz"
+            },
+            "sample_rate": {
+              "range": "1000 ksps",
+              "unit": "ksps"
+            }
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": 16,
+          "cite": {
+            "page": 11,
+            "table": "Table 6",
+            "row": "SDATA",
+            "column": "Frame description",
+            "header": "AD7476A, grade B, KS-6",
+            "notes": [
+              "Full transfer with four leading zeros, then twelve data bits."
+            ]
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 11,
+            "table": "Table 6",
+            "row": "SDATA",
+            "column": "Description",
+            "header": "AD7476A, grade B, KS-6",
+            "notes": []
+          }
+        },
+        {
+          "key": "cs",
+          "grade": "statement",
+          "value": "active-low",
+          "cite": {
+            "page": 11,
+            "table": "Table 6",
+            "row": "CS",
+            "column": "Description",
+            "header": "AD7476A, grade B, KS-6",
+            "notes": []
+          }
+        },
+        {
+          "key": "coding",
+          "grade": "statement",
+          "value": "straight-binary",
+          "cite": {
+            "page": 4,
+            "table": "Table 1",
+            "row": "Output coding",
+            "column": "B grade",
+            "header": "AD7476A, grade B, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..85 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.35..5.25 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "rate": {
+              "range": "20000 kHz",
+              "unit": "kHz"
+            },
+            "sample_rate": {
+              "range": "1000 ksps",
+              "unit": "ksps"
+            }
+          }
+        },
+        {
+          "key": "ain_min",
+          "grade": "min",
+          "value": "0 V",
+          "cite": {
+            "page": 3,
+            "table": "Table 1",
+            "row": "Input voltage range",
+            "column": "B grade, lower endpoint",
+            "header": "AD7476A, grade B, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..85 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.35..5.25 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "rate": {
+              "range": "20000 kHz",
+              "unit": "kHz"
+            },
+            "sample_rate": {
+              "range": "1000 ksps",
+              "unit": "ksps"
+            }
+          }
+        },
+        {
+          "key": "ain_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Table 1",
+            "row": "Input voltage range",
+            "column": "B grade, upper endpoint",
+            "header": "AD7476A, grade B, KS-6, 2.35 to 5.25 V, 20 MHz SCLK, 1 MSPS, -40..85 C",
+            "notes": [
+              "Note 1 specifies the temperature grade. Note 2 discusses operation down to 2.0 V with a special low input requirement. The test is above 2.35 V."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.35..5.25 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "rate": {
+              "range": "20000 kHz",
+              "unit": "kHz"
+            },
+            "sample_rate": {
+              "range": "1000 ksps",
+              "unit": "ksps"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

@@ -1,0 +1,1463 @@
+{
+  "board": {
+    "connections": {
+      "1": {
+        "net": "VANA",
+        "peers": [
+          "U2.3",
+          "C17.1"
+        ],
+        "role": "VDD"
+      },
+      "10": {
+        "net": "BR_CONVERT",
+        "peers": [
+          "U1.11"
+        ],
+        "role": "CNV"
+      },
+      "2": {
+        "net": "PREC_REF",
+        "peers": [
+          "U18.2",
+          "C19.1"
+        ],
+        "role": "VREF"
+      },
+      "3": {
+        "net": "BRIDGE",
+        "peers": [
+          "R17.2",
+          "C20.1"
+        ],
+        "role": "AIN"
+      },
+      "4": {
+        "net": "ARET",
+        "peers": [
+          "U18.3",
+          "C20.2",
+          "C19.2",
+          "R20.1"
+        ],
+        "role": "AGND"
+      },
+      "5": {
+        "net": "DGND",
+        "peers": [
+          "U1.3",
+          "R20.2",
+          "C17.2"
+        ],
+        "role": "DGND"
+      },
+      "6": {
+        "net": "BR_MISO",
+        "peers": [
+          "U1.7"
+        ],
+        "role": "DOUT"
+      },
+      "7": {
+        "net": "BR_CLK",
+        "peers": [
+          "U1.8"
+        ],
+        "role": "SCLK"
+      },
+      "8": {
+        "net": "BR_SEL",
+        "peers": [
+          "U1.9",
+          "R13.1"
+        ],
+        "role": "CS_N"
+      },
+      "9": {
+        "net": "BR_MOSI",
+        "peers": [
+          "U1.10"
+        ],
+        "role": "DIN"
+      }
+    },
+    "firmware": {
+      "acquisition": "1.8 us",
+      "bit_order": "MSB-first",
+      "bits": "12 bit",
+      "coding": "unsigned straight binary",
+      "commands": "CNV rising captures AIN. Only command is 0x0000 for one result read.",
+      "conversion": "3.8 us",
+      "cs": "active-low per word",
+      "edge": "sample rising, launch falling",
+      "hold": "20 ns",
+      "protocol": "SPI",
+      "rate": "5 MHz",
+      "registers": "Single result, reset zero. Two consecutive reads retain the same sample.",
+      "sample_rate": "80 ksps",
+      "setup": "30 ns",
+      "spi_mode": "mode-0",
+      "wait": "125 us",
+      "word": "16 clocks with 12 data bits left aligned and four zeros"
+    },
+    "fixed": {
+      "boot": "idle",
+      "budget": "5800 uA",
+      "capacitance": "14..24 pF",
+      "clearance": "1.30 mm",
+      "delay_budget": "12.5 ns",
+      "drive": "push-pull",
+      "driver_high": "2.75 V",
+      "driver_low": "0.42 V",
+      "input_peak": "3.55 V",
+      "load_high": "0.25..0.44 mA",
+      "load_low": "0.20..0.55 mA",
+      "off_budget": "15 uA",
+      "off_peak": "3.35 V",
+      "off_state": "high-Z",
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.75"
+      },
+      "receiver_low": {
+        "of": "vdd",
+        "scale": "0.25"
+      },
+      "reference": "External 2.500 V +/- 5 mV",
+      "sink_reserve": "80 uA",
+      "source_r": {
+        "nominal": "330 ohm",
+        "tolerance": "5%"
+      },
+      "source_reserve": "52 uA"
+    },
+    "footprint": "MSOP-10/0.50",
+    "modes": [
+      {
+        "analog": "0.080..2.442 V",
+        "name": "Readout",
+        "temperature": "-10..70 C",
+        "vdd": "3.18..3.42 V"
+      },
+      {
+        "analog": "0.090..2.461 V",
+        "name": "Warm",
+        "temperature": "71..86 C",
+        "vdd": "3.24..3.36 V"
+      }
+    ],
+    "profile": "spi-adc",
+    "ref": "U17"
+  },
+  "candidate": "QUOINFIELD-RS15-C2-M10-E2-L2413",
+  "documents": [
+    {
+      "applies": [
+        "QUOINFIELD-RS12-P1-M10-E2-L2413"
+      ],
+      "date": "2025-03-11",
+      "id": "QUOINFIELD-RS12-P1-M10-E2-L2413-D",
+      "kind": "datasheet",
+      "revision": "A4",
+      "rows": [
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "01 footprint",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "footprint",
+          "value": "MSOP-10/0.50"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "02 pins",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "VDD",
+            "10": "CNV",
+            "2": "VREF",
+            "3": "AIN",
+            "4": "AGND",
+            "5": "DGND",
+            "6": "DOUT",
+            "7": "SCLK",
+            "8": "CS_N",
+            "9": "DIN"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "03 height_max",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "height_max",
+          "value": "1.15 mm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "04 vdd_min",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "2.95 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "05 vdd_max",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "3.65 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "06 temp_min",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-30 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "07 temp_max",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "95 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "08 icc_max",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "icc_max",
+          "value": "4.7 mA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "09 vih",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.68"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "10 vil",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.26"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "11 input_max",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "input_max",
+          "value": "3.9 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "12 iih_max",
+            "table": "D1 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "iih_max",
+          "value": "8 uA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "13 iil_max",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "iil_max",
+          "value": "9 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "14 drive",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "push-pull"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "15 protocol",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "SPI"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "16 rate_max",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "rate_max",
+          "value": "6 MHz"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "17 boot",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "boot",
+          "value": "idle"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "18 startup_max",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "startup_max",
+          "value": "85 us"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "19 off_state",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "off_state",
+          "value": "high-Z"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "20 off_input_max",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "off_input_max",
+          "value": "3.8 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "21 ioff_max",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "ioff_max",
+          "value": "11 uA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "22 voh",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "voh",
+          "value": {
+            "of": "vdd",
+            "offset": "-300 mV",
+            "scale": "1"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "23 vol",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "vol",
+          "value": "350 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "24 ioh_test",
+            "table": "D2 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "ioh_test",
+          "value": "2.5 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 3,
+            "row": "25 iol_test",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "iol_test",
+          "value": "3 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "26 cl_max",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "cl_max",
+          "value": "40 pF"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "27 delay_max",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "delay_max",
+          "value": "11 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "28 setup_min",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "setup_min",
+          "value": "21 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "29 hold_min",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "hold_min",
+          "value": "14 ns"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "30 edge",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "edge",
+          "value": "sample rising, launch falling"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "31 word",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "word",
+          "value": "16 clocks with 12 data bits left aligned and four zeros"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "32 bit_order",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "bit_order",
+          "value": "MSB-first"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "33 coding",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "coding",
+          "value": "unsigned straight binary"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "34 commands",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "commands",
+          "value": "CNV rising captures AIN. Only command is 0x0000 for one result read."
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "35 registers",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "registers",
+          "value": "Single result, reset zero. Two consecutive reads retain the same sample."
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "36 reference",
+            "table": "D3 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "reference",
+          "value": "External 2.500 V +/- 5 mV"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "37 ain_min",
+            "table": "D4 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "ain_min",
+          "value": "25 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "38 ain_max",
+            "table": "D4 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "ain_max",
+          "value": "2.480 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "39 sample_max",
+            "table": "D4 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "sample_max",
+          "value": "100 ksps"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "40 acquire_min",
+            "table": "D4 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "acquire_min",
+          "value": "1500 ns"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "41 convert_max",
+            "table": "D4 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "convert_max",
+          "value": "3.65 us"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "42 source_r_max",
+            "table": "D4 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "source_r_max",
+          "value": "400 ohm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "43 resolution",
+            "table": "D4 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "resolution",
+          "value": "12 bit"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 4,
+            "row": "44 spi_mode",
+            "table": "D4 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "spi_mode",
+          "value": "mode-0"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 4,
+            "row": "45 cs",
+            "table": "D4 · QUOINFIELD-RS12-P1-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "cs",
+          "value": "active-low per word"
+        }
+      ],
+      "source": "fixture:closed/QUOINFIELD-RS12-P1-M10-E2-L2413-D",
+      "status": "validated"
+    },
+    {
+      "applies": [
+        "QUOINFIELD-RS15-C2-M10-E2-L2413"
+      ],
+      "date": "2025-03-11",
+      "id": "QUOINFIELD-RS15-C2-M10-E2-L2413-D",
+      "kind": "datasheet",
+      "revision": "A4",
+      "rows": [
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "01 footprint",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "footprint",
+          "value": "MSOP-10/0.50"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "02 pins",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "VDD",
+            "10": "CNV",
+            "2": "VREF",
+            "3": "AIN",
+            "4": "AGND",
+            "5": "DGND",
+            "6": "DOUT",
+            "7": "SCLK",
+            "8": "CS_N",
+            "9": "DIN"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "03 height_max",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "height_max",
+          "value": "1.15 mm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "04 vdd_min",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "2.95 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "05 vdd_max",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "3.65 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "06 temp_min",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-30 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "07 temp_max",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "95 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "08 icc_max",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "icc_max",
+          "value": "4.7 mA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "09 vih",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.68"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "10 vil",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.26"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "11 input_max",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "input_max",
+          "value": "3.9 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "12 iih_max",
+            "table": "D1 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "iih_max",
+          "value": "8 uA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "13 iil_max",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "iil_max",
+          "value": "9 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "14 drive",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "push-pull"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "15 protocol",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "SPI"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "16 rate_max",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "rate_max",
+          "value": "6 MHz"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "17 boot",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "boot",
+          "value": "idle"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "18 startup_max",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "startup_max",
+          "value": "85 us"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "19 off_state",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "off_state",
+          "value": "high-Z"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "20 off_input_max",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "off_input_max",
+          "value": "3.8 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "21 ioff_max",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "ioff_max",
+          "value": "16 uA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "22 voh",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "voh",
+          "value": {
+            "of": "vdd",
+            "offset": "-300 mV",
+            "scale": "1"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "23 vol",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "vol",
+          "value": "350 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "24 ioh_test",
+            "table": "D2 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "ioh_test",
+          "value": "2.5 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 3,
+            "row": "25 iol_test",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "iol_test",
+          "value": "3 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "26 cl_max",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "cl_max",
+          "value": "40 pF"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "27 delay_max",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "delay_max",
+          "value": "11 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "28 setup_min",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "setup_min",
+          "value": "21 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "29 hold_min",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "hold_min",
+          "value": "14 ns"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "30 edge",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "edge",
+          "value": "sample rising, launch falling"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "31 word",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "word",
+          "value": "16 clocks with 12 data bits left aligned and four zeros"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "32 bit_order",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "bit_order",
+          "value": "MSB-first"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "33 coding",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "coding",
+          "value": "unsigned straight binary"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "34 commands",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "commands",
+          "value": "CNV rising captures AIN. Only command is 0x0000 for one result read."
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "35 registers",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "registers",
+          "value": "Single result, reset zero. Two consecutive reads retain the same sample."
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "36 reference",
+            "table": "D3 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "reference",
+          "value": "External 2.500 V +/- 5 mV"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "37 ain_min",
+            "table": "D4 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "ain_min",
+          "value": "25 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "38 ain_max",
+            "table": "D4 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "ain_max",
+          "value": "2.480 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "39 sample_max",
+            "table": "D4 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "sample_max",
+          "value": "100 ksps"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "40 acquire_min",
+            "table": "D4 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "acquire_min",
+          "value": "1500 ns"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "41 convert_max",
+            "table": "D4 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "convert_max",
+          "value": "3.65 us"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "42 source_r_max",
+            "table": "D4 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "max",
+          "key": "source_r_max",
+          "value": "400 ohm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "External reference 2.500 V +/- 5 mV. Input drive through the specified source resistance ceiling."
+            ],
+            "page": 4,
+            "row": "43 resolution",
+            "table": "D4 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "min",
+          "key": "resolution",
+          "value": "12 bit"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 4,
+            "row": "44 spi_mode",
+            "table": "D4 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "spi_mode",
+          "value": "mode-0"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 4,
+            "row": "45 cs",
+            "table": "D4 · QUOINFIELD-RS15-C2-M10-E2-L2413"
+          },
+          "grade": "statement",
+          "key": "cs",
+          "value": "active-low per word"
+        }
+      ],
+      "source": "fixture:closed/QUOINFIELD-RS15-C2-M10-E2-L2413-D",
+      "status": "validated"
+    }
+  ],
+  "format": "spectrace/1",
+  "id": "rs-c2",
+  "incumbent": "QUOINFIELD-RS12-P1-M10-E2-L2413",
+  "privacy": "public",
+  "reviews": {},
+  "title": "Bridge converter U17 / C2"
+}

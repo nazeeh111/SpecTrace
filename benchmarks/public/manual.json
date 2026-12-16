@@ -1,0 +1,142 @@
+[
+  {
+    "id": "bench-01",
+    "family": "Nexperia 74HC86 and 74HCT86",
+    "status": "failed",
+    "key": "vih",
+    "ref": "NX86#9",
+    "margin": "-0.014",
+    "unit": "V",
+    "reason": "The high level can fall to 3.20 × 0.98 = 3.136 V. Subtract the 3.15 V HC minimum at 4.5 V."
+  },
+  {
+    "id": "bench-02",
+    "family": "Texas Instruments 9555",
+    "status": "failed",
+    "key": "vdd_min",
+    "ref": "PCA9555#3",
+    "margin": "-0.02",
+    "unit": "V",
+    "reason": "The 2.40 V rail reaches 2.28 V. Subtract the PCA9555 minimum 2.30 V. The TCA9555 minimum is 1.65 V."
+  },
+  {
+    "id": "bench-03",
+    "family": "Analog Devices AD7476A and AD7477A",
+    "status": "failed",
+    "key": "temp_max",
+    "ref": "SAR6B#4",
+    "margin": "-4",
+    "unit": "C",
+    "reason": "The B model has an 85 C operating maximum. Subtract the 89 C upper ambient. The Y model extends to 125 C."
+  },
+  {
+    "id": "bench-04",
+    "family": "Microchip 24xx256",
+    "status": "failed",
+    "key": "rate_max",
+    "ref": "MLC#9",
+    "margin": "-50",
+    "unit": "kHz",
+    "reason": "The top bus clock is 450 kHz. The LC row allows 400 kHz on this rail, leaving 400 − 450 kHz. FC allows 1000 kHz."
+  },
+  {
+    "id": "bench-05",
+    "family": "Nexperia 74HC86 and 74HCT86",
+    "status": "failed",
+    "key": "vil",
+    "ref": "NXT86#10",
+    "margin": "-0.03",
+    "unit": "V",
+    "reason": "The highest low is 0.78 + 0.05 = 0.83 V. The HCT maximum is 0.80 V, leaving 0.80 − 0.83 V."
+  },
+  {
+    "id": "bench-06",
+    "family": "Microchip 24xx256",
+    "status": "failed",
+    "key": "setup_min",
+    "ref": "MAAI#11",
+    "margin": "-70",
+    "unit": "ns",
+    "reason": "The complete rail lies below 2.5 V. Subtract the AA input setup minimum of 250 ns from 180 ns. The FC minimum in this band is 100 ns."
+  },
+  {
+    "id": "bench-07",
+    "family": "Analog Devices AD7476A and AD7477A",
+    "status": "failed",
+    "key": "convert_max",
+    "ref": "SAR6B#7",
+    "margin": "-50",
+    "unit": "ns",
+    "reason": "There are 750 ns before the independent conversion deadline. The 20 MHz AD7476A maximum is 800 ns and the AD7477A maximum is 700 ns. The host keeps the first ten data bits."
+  },
+  {
+    "id": "bench-08",
+    "family": "Nexperia 74HC86 and 74HCT86",
+    "status": "failed",
+    "key": "vdd_min",
+    "ref": "NXT86#4",
+    "margin": "-0.041",
+    "unit": "V",
+    "reason": "Handover permits 4.55 × 0.98 = 4.459 V. HCT requires at least 4.5 V. The regulated mode clears that minimum."
+  },
+  {
+    "id": "bench-09",
+    "family": "Microchip 24xx256",
+    "status": "failed",
+    "key": "icc_max",
+    "ref": "MAAE#13",
+    "margin": "-0.0015",
+    "unit": "mA",
+    "reason": "Only the idle allocation applies to D10. Subtract the E-grade 0.005 mA maximum from 0.0035 mA. The I-grade maximum at 5.5 V is 0.0015 mA."
+  },
+  {
+    "id": "bench-10",
+    "family": "Texas Instruments 9555",
+    "status": "unknown",
+    "key": "setup_min",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "PCA9555#10 supplies setup only for Standard-mode. Applying that row to a Fast-mode scan at 400 kHz would be invalid."
+  },
+  {
+    "id": "bench-11",
+    "family": "Nexperia 74HC86 and 74HCT86",
+    "status": "unknown",
+    "key": "delay_max",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "NX86#11 requires 4.5 V and 50 pF. At 5 V and 15 pF the source lists only a typical delay. No eligible maximum is supplied."
+  },
+  {
+    "id": "bench-12",
+    "family": "Analog Devices AD7476A and AD7477A",
+    "status": "unknown",
+    "key": "source_r_max",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "No guaranteed source resistance ceiling was supplied. The THD curves in Figure 13 cannot establish an allowed maximum at the board conditions."
+  },
+  {
+    "id": "bench-13",
+    "family": "Microchip 24xx256",
+    "status": "unknown",
+    "key": "rate_max",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "MAAI#9 supplies a clock ceiling only from 2.5 V upward. The allowed rail also includes 2.45 V. No eligible clock row covers the whole mode."
+  },
+  {
+    "id": "bench-14",
+    "family": "Nexperia 74HC86 and 74HCT86",
+    "status": "failed",
+    "key": "vdd_max",
+    "ref": "NXT86#5",
+    "margin": "-0.035",
+    "unit": "V",
+    "reason": "The highest rail is 5.40 × 1.025 = 5.535 V. The HCT operating ceiling is 5.5 V."
+  }
+]

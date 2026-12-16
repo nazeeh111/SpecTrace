@@ -1,0 +1,128 @@
+[
+  {
+    "id": "bench-01",
+    "status": "failed",
+    "key": "vih",
+    "ref": "NX86#9",
+    "margin": "-0.014",
+    "unit": "V",
+    "reason": "At 4.5 V the HC input requires at least 3.15 V high. The worst driver high is 3.20 × 0.98 = 3.136 V. Margin = 3.136 − 3.15 V."
+  },
+  {
+    "id": "bench-02",
+    "status": "failed",
+    "key": "vdd_min",
+    "ref": "PCA9555#3",
+    "margin": "-0.02",
+    "unit": "V",
+    "reason": "The PCA supply must reach at least 2.3 V throughout the scan. The keypad rail can fall to 2.40 × 0.95 = 2.28 V. Margin = 2.28 − 2.3 V."
+  },
+  {
+    "id": "bench-03",
+    "status": "failed",
+    "key": "temp_max",
+    "ref": "SAR6B#4",
+    "margin": "-4",
+    "unit": "C",
+    "reason": "The B-grade SC70 is specified through 85 °C. The enclosed head can reach 89 °C. Margin = 85 − 89 °C."
+  },
+  {
+    "id": "bench-04",
+    "status": "failed",
+    "key": "rate_max",
+    "ref": "MLC#9",
+    "margin": "-50",
+    "unit": "kHz",
+    "reason": "At 3.15–3.45 V the LC clock ceiling is 400 kHz. Font fetch can demand 450 kHz. Margin = 400 − 450 kHz."
+  },
+  {
+    "id": "bench-05",
+    "status": "failed",
+    "key": "vil",
+    "ref": "NXT86#10",
+    "margin": "-0.03",
+    "unit": "V",
+    "reason": "At 4.5 V the HCT input low must be at most 0.8 V. The driver can deliver 0.78 + 0.05 = 0.83 V. Margin = 0.8 − 0.83 V."
+  },
+  {
+    "id": "bench-06",
+    "status": "failed",
+    "key": "setup_min",
+    "ref": "MAAI#11",
+    "margin": "-70",
+    "unit": "ns",
+    "reason": "At 1.80–1.95 V the AA input needs at least 250 ns of data setup. The controller provides 180 ns. Margin = 180 − 250 ns."
+  },
+  {
+    "id": "bench-07",
+    "status": "failed",
+    "key": "convert_max",
+    "ref": "SAR6B#7",
+    "margin": "-50",
+    "unit": "ns",
+    "reason": "At 3 V, 20 MHz and 1000 ksps the AD7476A conversion takes up to 16 clocks × 50 ns = 800 ns. The deadline must cover that maximum. Margin = 750 − 800 ns."
+  },
+  {
+    "id": "bench-08",
+    "status": "failed",
+    "key": "vdd_min",
+    "ref": "NXT86#4",
+    "margin": "-0.041",
+    "unit": "V",
+    "reason": "The HCT supply must stay at or above 4.5 V in both modes. Handover permits 4.55 × 0.98 = 4.459 V. Margin = 4.459 − 4.5 V."
+  },
+  {
+    "id": "bench-09",
+    "status": "failed",
+    "key": "icc_max",
+    "ref": "MAAE#13",
+    "margin": "-0.0015",
+    "unit": "mA",
+    "reason": "With SDA and SCL at 5.5 V and the address and WP pins grounded, the E-grade standby budget must cover 0.005 mA. Margin = 0.0035 − 0.005 mA."
+  },
+  {
+    "id": "bench-10",
+    "status": "unknown",
+    "key": "setup_min",
+    "ref": "PCA9555#10",
+    "margin": null,
+    "unit": null,
+    "reason": "The supplied 250 ns setup minimum covers only Standard mode through 100 kHz. At 400 kHz the 130 ns setup must meet a Fast-mode minimum, which is absent from this case."
+  },
+  {
+    "id": "bench-11",
+    "status": "unknown",
+    "key": "delay_max",
+    "ref": "NX86#11",
+    "margin": null,
+    "unit": null,
+    "reason": "The 20 ns budget must cover a guaranteed propagation maximum at 5 V and 15 pF. The supplied 30 ns maximum applies at 4.5 V and 50 pF. The matching datasheet point is typical only."
+  },
+  {
+    "id": "bench-12",
+    "status": "unknown",
+    "key": "source_r_max",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "The sensor can present 25 ohms. The Y-grade packet supplies no guaranteed source resistance ceiling for 3 V, 1000 ksps and the 300 ns acquisition window. The conversion limit alone cannot establish this."
+  },
+  {
+    "id": "bench-13",
+    "status": "unknown",
+    "key": "rate_max",
+    "ref": "MAAI#9",
+    "margin": null,
+    "unit": null,
+    "reason": "The 90 kHz clock must stay within the AA limit over 2.45–2.55 V. The supplied 400 kHz ceiling starts at 2.5 V. Its guard misses the lower part of the same mode."
+  },
+  {
+    "id": "bench-14",
+    "status": "failed",
+    "key": "vdd_max",
+    "ref": "NXT86#5",
+    "margin": "-0.035",
+    "unit": "V",
+    "reason": "The HCT supply must stay at or below 5.5 V. The trimmed rail can reach 5.40 × 1.025 = 5.535 V. Margin = 5.5 − 5.535 V."
+  }
+]

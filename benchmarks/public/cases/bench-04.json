@@ -1,0 +1,590 @@
+{
+  "format": "spectrace/1",
+  "id": "bench-04",
+  "title": "Hypothetical display with a dedicated font EEPROM",
+  "privacy": "public",
+  "incumbent": "Microchip 24FC256-I/SN",
+  "candidate": "Microchip 24LC256-I/SN",
+  "board": {
+    "ref": "U5",
+    "profile": "i2c",
+    "footprint": "SOIC8 SN 3.90 mm",
+    "connections": {
+      "1": {
+        "role": "A0",
+        "net": "GND",
+        "peers": [
+          "U1.8",
+          "C5.2"
+        ]
+      },
+      "2": {
+        "role": "A1",
+        "net": "GND",
+        "peers": [
+          "U1.8",
+          "C5.2"
+        ]
+      },
+      "3": {
+        "role": "A2",
+        "net": "GND",
+        "peers": [
+          "U1.8",
+          "C5.2"
+        ]
+      },
+      "4": {
+        "role": "VSS",
+        "net": "GND",
+        "peers": [
+          "U1.8",
+          "C5.2"
+        ]
+      },
+      "5": {
+        "role": "SDA",
+        "net": "SDA",
+        "peers": [
+          "U1.5",
+          "R2.2"
+        ]
+      },
+      "6": {
+        "role": "SCL",
+        "net": "SCL",
+        "peers": [
+          "U1.4",
+          "R1.2"
+        ]
+      },
+      "7": {
+        "role": "WP",
+        "net": "GND",
+        "peers": [
+          "U1.8",
+          "C5.2"
+        ]
+      },
+      "8": {
+        "role": "VCC",
+        "net": "VIO",
+        "peers": [
+          "U2.3",
+          "C5.1",
+          "R1.1",
+          "R2.1"
+        ]
+      }
+    },
+    "firmware": {
+      "protocol": "I2C",
+      "rate": "420..450 kHz",
+      "setup": "200 ns",
+      "hold": "350 ns",
+      "stretch": false,
+      "arbitration": false,
+      "word": 8,
+      "bit_order": "MSB-first",
+      "wait": "10000000 ns",
+      "address": "0x50",
+      "commands": "random read",
+      "registers": "two-byte location"
+    },
+    "fixed": {
+      "boot": "idle",
+      "source_reserve": "0.2 mA",
+      "sink_reserve": "0.2 mA",
+      "off_state": "high-Z",
+      "off_peak": "0 V",
+      "off_budget": "0.02 mA",
+      "driver_high": {
+        "of": "vdd",
+        "scale": "0.95"
+      },
+      "driver_low": "0.25 V",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "drive": "open-drain",
+      "open_drain": true,
+      "clearance": "2.1 mm",
+      "budget": "3.5 mA",
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.7"
+      },
+      "receiver_low": {
+        "of": "vdd",
+        "scale": "0.3"
+      },
+      "rise_window": "30-70",
+      "pullup": {
+        "nominal": "2.2 kohm",
+        "tolerance": "5%"
+      },
+      "capacitance": "30..45 pF",
+      "bus_leak": "0.005 mA"
+    },
+    "modes": [
+      {
+        "name": "Font fetch",
+        "vdd": "3.15..3.45 V",
+        "temperature": "-20..70 C"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "MFC",
+      "kind": "datasheet",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA256-24LC256-24FC256-256-Kbit-I2C-Serial-EEPROM-20001203X.pdf",
+      "revision": "DS20001203X",
+      "date": "2021-10",
+      "applies": [
+        "Microchip 24FC256-I/SN"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "SOIC8 SN 3.90 mm",
+          "cite": {
+            "page": 42,
+            "table": "Product identification, non-automotive",
+            "row": "24FC256-I/SN",
+            "column": "SN",
+            "header": "24FC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "A0",
+            "2": "A1",
+            "3": "A2",
+            "4": "VSS",
+            "5": "SDA",
+            "6": "SCL",
+            "7": "WP",
+            "8": "VCC"
+          },
+          "cite": {
+            "page": 7,
+            "table": "Table 2-1",
+            "row": "A0 through VCC",
+            "column": "SOIC",
+            "header": "24FC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "1.7 V",
+          "cite": {
+            "page": 1,
+            "table": "Device selection",
+            "row": "24FC256",
+            "column": "VCC range, lower endpoint",
+            "header": "24FC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 1,
+            "table": "Device selection",
+            "row": "24FC256",
+            "column": "VCC range, upper endpoint",
+            "header": "24FC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 42,
+            "table": "Product identification, non-automotive",
+            "row": "I",
+            "column": "Temperature, lower endpoint",
+            "header": "24FC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 42,
+            "table": "Product identification, non-automotive",
+            "row": "I",
+            "column": "Temperature, upper endpoint",
+            "header": "24FC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "open_drain",
+          "grade": "statement",
+          "value": true,
+          "cite": {
+            "page": 7,
+            "table": "Section 2.2",
+            "row": "SDA",
+            "column": "Terminal type",
+            "header": "24FC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.7"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Table 1-1",
+            "row": "D1 VIH",
+            "column": "MIN",
+            "header": "24FC256-I/SN, -40..85 C, VCC 1.7..5.5 V",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "1.7..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "1000 kHz",
+          "cite": {
+            "page": 4,
+            "table": "Table 1-2",
+            "row": "1 FCLK",
+            "column": "MAX",
+            "header": "24FC256-I/SN, -40..85 C, 2.5 V <= VCC <= 5.5 V",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.3"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Table 1-1",
+            "row": "D2 VIL",
+            "column": "MAX",
+            "header": "24FC256-I/SN, -40..85 C, 2.5 V <= VCC <= 5.5 V",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "0 ns",
+          "cite": {
+            "page": 4,
+            "table": "Table 1-2",
+            "row": "8 THD:DAT",
+            "column": "MIN",
+            "header": "24FC256-I/SN, -40..85 C, VCC 1.7..5.5 V",
+            "notes": [
+              "Note 2 separately calls for at least 300 ns of internal transmitter delay across the SCL falling transition."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "1.7..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "MLC",
+      "kind": "datasheet",
+      "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA256-24LC256-24FC256-256-Kbit-I2C-Serial-EEPROM-20001203X.pdf",
+      "revision": "DS20001203X",
+      "date": "2021-10",
+      "applies": [
+        "Microchip 24LC256-I/SN"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "SOIC8 SN 3.90 mm",
+          "cite": {
+            "page": 42,
+            "table": "Product identification, non-automotive",
+            "row": "24LC256-I/SN",
+            "column": "SN",
+            "header": "24LC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "A0",
+            "2": "A1",
+            "3": "A2",
+            "4": "VSS",
+            "5": "SDA",
+            "6": "SCL",
+            "7": "WP",
+            "8": "VCC"
+          },
+          "cite": {
+            "page": 7,
+            "table": "Table 2-1",
+            "row": "A0 through VCC",
+            "column": "SOIC",
+            "header": "24LC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2.5 V",
+          "cite": {
+            "page": 1,
+            "table": "Device selection",
+            "row": "24LC256",
+            "column": "VCC range, lower endpoint",
+            "header": "24LC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 1,
+            "table": "Device selection",
+            "row": "24LC256",
+            "column": "VCC range, upper endpoint",
+            "header": "24LC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 42,
+            "table": "Product identification, non-automotive",
+            "row": "I",
+            "column": "Temperature, lower endpoint",
+            "header": "24LC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 42,
+            "table": "Product identification, non-automotive",
+            "row": "I",
+            "column": "Temperature, upper endpoint",
+            "header": "24LC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "open_drain",
+          "grade": "statement",
+          "value": true,
+          "cite": {
+            "page": 7,
+            "table": "Section 2.2",
+            "row": "SDA",
+            "column": "Terminal type",
+            "header": "24LC256-I/SN, -40..85 C",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.7"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Table 1-1",
+            "row": "D1 VIH",
+            "column": "MIN",
+            "header": "24LC256-I/SN, -40..85 C, VCC 2.5..5.5 V",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "400 kHz",
+          "cite": {
+            "page": 4,
+            "table": "Table 1-2",
+            "row": "1 FCLK",
+            "column": "MAX",
+            "header": "24LC256-I/SN, -40..85 C, 2.5 V <= VCC <= 5.5 V",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.3"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Table 1-1",
+            "row": "D2 VIL",
+            "column": "MAX",
+            "header": "24LC256-I/SN, -40..85 C, 2.5 V <= VCC <= 5.5 V",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "100 ns",
+          "cite": {
+            "page": 4,
+            "table": "Table 1-2",
+            "row": "9 TSU:DAT",
+            "column": "MIN",
+            "header": "24LC256-I/SN, -40..85 C, 2.5 V <= VCC <= 5.5 V",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "0 ns",
+          "cite": {
+            "page": 4,
+            "table": "Table 1-2",
+            "row": "8 THD:DAT",
+            "column": "MIN",
+            "header": "24LC256-I/SN, -40..85 C, VCC 2.5..5.5 V",
+            "notes": [
+              "Note 2 separately calls for at least 300 ns of internal transmitter delay across the SCL falling transition."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

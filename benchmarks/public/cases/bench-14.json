@@ -1,0 +1,551 @@
+{
+  "format": "spectrace/1",
+  "id": "bench-14",
+  "title": "Hypothetical panel encoder on a trimmed sensor rail",
+  "privacy": "public",
+  "incumbent": "Nexperia 74HC86D,653",
+  "candidate": "Nexperia 74HCT86D,653",
+  "board": {
+    "ref": "U2",
+    "profile": "logic",
+    "footprint": "SO14 SOT108-1",
+    "connections": {
+      "1": {
+        "role": "1A",
+        "net": "PHASE0",
+        "peers": [
+          "U1.10"
+        ]
+      },
+      "2": {
+        "role": "1B",
+        "net": "FLIP0",
+        "peers": [
+          "U1.11"
+        ]
+      },
+      "3": {
+        "role": "1Y",
+        "net": "LINE0",
+        "peers": [
+          "U3.1"
+        ]
+      },
+      "4": {
+        "role": "2A",
+        "net": "PHASE1",
+        "peers": [
+          "U1.12"
+        ]
+      },
+      "5": {
+        "role": "2B",
+        "net": "FLIP1",
+        "peers": [
+          "U1.13"
+        ]
+      },
+      "6": {
+        "role": "2Y",
+        "net": "LINE1",
+        "peers": [
+          "U3.2"
+        ]
+      },
+      "7": {
+        "role": "GND",
+        "net": "GND",
+        "peers": [
+          "U1.22",
+          "U3.7",
+          "C2.2"
+        ]
+      },
+      "8": {
+        "role": "3Y",
+        "net": "LINE2",
+        "peers": [
+          "U3.3"
+        ]
+      },
+      "9": {
+        "role": "3A",
+        "net": "PHASE2",
+        "peers": [
+          "U1.14"
+        ]
+      },
+      "10": {
+        "role": "3B",
+        "net": "FLIP2",
+        "peers": [
+          "U1.15"
+        ]
+      },
+      "11": {
+        "role": "4Y",
+        "net": "LINE3",
+        "peers": [
+          "U3.4"
+        ]
+      },
+      "12": {
+        "role": "4A",
+        "net": "PHASE3",
+        "peers": [
+          "U1.16"
+        ]
+      },
+      "13": {
+        "role": "4B",
+        "net": "FLIP3",
+        "peers": [
+          "U1.17"
+        ]
+      },
+      "14": {
+        "role": "VCC",
+        "net": "VLOGIC",
+        "peers": [
+          "U4.3",
+          "C2.1"
+        ]
+      }
+    },
+    "firmware": {
+      "protocol": "gate",
+      "rate": "500 kHz",
+      "wait": "1000000 ns",
+      "function": "XOR",
+      "enable": "always",
+      "polarity": "positive"
+    },
+    "fixed": {
+      "boot": "inputs-defined",
+      "source_reserve": "0.2 mA",
+      "sink_reserve": "0.2 mA",
+      "off_state": "high-Z",
+      "off_peak": "0 V",
+      "off_budget": "0.02 mA",
+      "driver_high": {
+        "of": "vdd",
+        "scale": "0.9"
+      },
+      "driver_low": "0.25 V",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "clearance": "2.1 mm",
+      "budget": "15 mA",
+      "capacitance": "18..24 pF",
+      "delay_budget": "90 ns",
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.7"
+      },
+      "receiver_low": {
+        "of": "vdd",
+        "scale": "0.3"
+      },
+      "load_high": "0.02 mA",
+      "load_low": "0.02 mA",
+      "drive": "push-pull"
+    },
+    "modes": [
+      {
+        "name": "Run",
+        "vdd": {
+          "nominal": "5.40 V",
+          "tolerance": "2.5%"
+        },
+        "temperature": "-20..70 C"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "NX86",
+      "kind": "datasheet",
+      "source": "https://assets.nexperia.com/documents/data-sheet/74HC_HCT86.pdf",
+      "revision": "74HC_HCT86 rev 7",
+      "date": "2024-04-02",
+      "applies": [
+        "Nexperia 74HC86D,653"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "SO14 SOT108-1",
+          "cite": {
+            "page": 1,
+            "table": "Table 1",
+            "row": "74HC86D",
+            "column": "Version",
+            "header": "74HC86D, SO14",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "1A",
+            "2": "1B",
+            "3": "1Y",
+            "4": "2A",
+            "5": "2B",
+            "6": "2Y",
+            "7": "GND",
+            "8": "3Y",
+            "9": "3A",
+            "10": "3B",
+            "11": "4Y",
+            "12": "4A",
+            "13": "4B",
+            "14": "VCC"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Table 2",
+            "row": "1A through 4Y, GND and VCC",
+            "column": "Pin",
+            "header": "74HC86D, SO14",
+            "notes": []
+          }
+        },
+        {
+          "key": "function",
+          "grade": "statement",
+          "value": "XOR",
+          "cite": {
+            "page": 3,
+            "table": "Table 3",
+            "row": "nA, nB and nY",
+            "column": "nY",
+            "header": "74HC86D, SO14",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "2.0 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "VCC",
+            "column": "74HC86 MIN",
+            "header": "74HC86D, SO14 at recommended conditions",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "6.0 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "VCC",
+            "column": "74HC86 MAX",
+            "header": "74HC86D, SO14 at recommended conditions",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "Tamb",
+            "column": "74HC86 MIN",
+            "header": "74HC86D, SO14 at recommended conditions",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "125 C",
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "Tamb",
+            "column": "74HC86 MAX",
+            "header": "74HC86D, SO14 at recommended conditions",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1"
+          },
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "VI",
+            "column": "74HC86 MAX",
+            "header": "74HC86D, SO14 referenced to GND",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "2..6 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..125 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "3.15 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 6",
+            "row": "VIH",
+            "column": "-40 to 85 C MIN",
+            "header": "74HC86D, SO14, VCC 4.5 V, recommended conditions",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "1.35 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 6",
+            "row": "VIL",
+            "column": "-40 to 85 C MAX",
+            "header": "74HC86D, SO14, VCC 4.5 V, recommended conditions",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "NXT86",
+      "kind": "datasheet",
+      "source": "https://assets.nexperia.com/documents/data-sheet/74HC_HCT86.pdf",
+      "revision": "74HC_HCT86 rev 7",
+      "date": "2024-04-02",
+      "applies": [
+        "Nexperia 74HCT86D,653"
+      ],
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "SO14 SOT108-1",
+          "cite": {
+            "page": 1,
+            "table": "Table 1",
+            "row": "74HCT86D",
+            "column": "Version",
+            "header": "74HCT86D, SO14",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "1A",
+            "2": "1B",
+            "3": "1Y",
+            "4": "2A",
+            "5": "2B",
+            "6": "2Y",
+            "7": "GND",
+            "8": "3Y",
+            "9": "3A",
+            "10": "3B",
+            "11": "4Y",
+            "12": "4A",
+            "13": "4B",
+            "14": "VCC"
+          },
+          "cite": {
+            "page": 3,
+            "table": "Table 2",
+            "row": "1A through 4Y, GND and VCC",
+            "column": "Pin",
+            "header": "74HCT86D, SO14",
+            "notes": []
+          }
+        },
+        {
+          "key": "function",
+          "grade": "statement",
+          "value": "XOR",
+          "cite": {
+            "page": 3,
+            "table": "Table 3",
+            "row": "nA, nB and nY",
+            "column": "nY",
+            "header": "74HCT86D, SO14",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "4.5 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "VCC",
+            "column": "74HCT86 MIN",
+            "header": "74HCT86D, SO14 at recommended conditions",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "VCC",
+            "column": "74HCT86 MAX",
+            "header": "74HCT86D, SO14 at recommended conditions",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "Tamb",
+            "column": "74HCT86 MIN",
+            "header": "74HCT86D, SO14 at recommended conditions",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "125 C",
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "Tamb",
+            "column": "74HCT86 MAX",
+            "header": "74HCT86D, SO14 at recommended conditions",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1"
+          },
+          "cite": {
+            "page": 4,
+            "table": "Table 5",
+            "row": "VI",
+            "column": "74HCT86 MAX",
+            "header": "74HCT86D, SO14 referenced to GND",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..125 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "2.0 V",
+          "cite": {
+            "page": 5,
+            "table": "Table 6",
+            "row": "VIH",
+            "column": "-40 to 85 C MIN",
+            "header": "74HCT86D, SO14, VCC 4.5..5.5 V, recommended conditions",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "0.8 V",
+          "cite": {
+            "page": 5,
+            "table": "Table 6",
+            "row": "VIL",
+            "column": "-40 to 85 C MAX",
+            "header": "74HCT86D, SO14, VCC 4.5..5.5 V, recommended conditions",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

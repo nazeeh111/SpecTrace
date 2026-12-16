@@ -1,0 +1,1013 @@
+{
+  "board": {
+    "connections": {
+      "1": {
+        "net": "LANE_0",
+        "peers": [
+          "U5.4"
+        ],
+        "role": "I0"
+      },
+      "2": {
+        "net": "LANE_1",
+        "peers": [
+          "U6.4"
+        ],
+        "role": "I1"
+      },
+      "3": {
+        "net": "LANE_2",
+        "peers": [
+          "U7.4"
+        ],
+        "role": "I2"
+      },
+      "4": {
+        "net": "COM",
+        "peers": [
+          "U8.8",
+          "C54.2"
+        ],
+        "role": "GND"
+      },
+      "5": {
+        "net": "VALID",
+        "peers": [
+          "U8.7",
+          "R54.1"
+        ],
+        "role": "OE"
+      },
+      "6": {
+        "net": "VOTED",
+        "peers": [
+          "U8.6",
+          "R51.1",
+          "R52.1"
+        ],
+        "role": "Y"
+      },
+      "7": {
+        "net": "NC",
+        "peers": [],
+        "role": "NC"
+      },
+      "8": {
+        "net": "DIGITAL",
+        "peers": [
+          "U8.1",
+          "C54.1"
+        ],
+        "role": "VDD"
+      }
+    },
+    "firmware": {
+      "enable": "active-high",
+      "function": "majority of I0 I1 I2, high-Z when disabled",
+      "polarity": "positive",
+      "protocol": "gate",
+      "rate": "6.25 MHz",
+      "wait": "0.12 ms"
+    },
+    "fixed": {
+      "boot": "disabled",
+      "budget": "6.50 mA",
+      "capacitance": "18..33 pF",
+      "clearance": "1.40 mm",
+      "delay_budget": "15 ns",
+      "drive": "push-pull",
+      "driver_high": "2.78 V",
+      "driver_low": "0.25 V",
+      "input_peak": "3.70 V",
+      "load_high": {
+        "nominal": "1.8 mA",
+        "tolerance": "12%"
+      },
+      "load_low": {
+        "nominal": "2.0 mA",
+        "tolerance": "150 uA"
+      },
+      "off_budget": "20 uA",
+      "off_peak": "3.50 V",
+      "off_state": "high-Z",
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.85"
+      },
+      "receiver_low": {
+        "of": "vdd",
+        "scale": "0.20"
+      },
+      "sink_reserve": "75 uA",
+      "source_reserve": "70 uA"
+    },
+    "footprint": "TSSOP-8/0.65",
+    "modes": [
+      {
+        "name": "Battery",
+        "temperature": "-18..55 C",
+        "vdd": "3.00..3.30 V"
+      },
+      {
+        "name": "Dock",
+        "temperature": "10..85 C",
+        "vdd": "3.32..3.58 V"
+      }
+    ],
+    "profile": "logic",
+    "ref": "U31"
+  },
+  "candidate": "MILLARC-MV07-B4-T8-B7-L2502",
+  "documents": [
+    {
+      "applies": [
+        "MILLARC-MV03-P1-T8-B7-L2502"
+      ],
+      "date": "2025-03-11",
+      "id": "MILLARC-MV03-P1-T8-B7-L2502-D",
+      "kind": "datasheet",
+      "revision": "A4",
+      "rows": [
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "01 footprint",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "footprint",
+          "value": "TSSOP-8/0.65"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Leave NC floating."
+            ],
+            "page": 1,
+            "row": "02 pins",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "I0",
+            "2": "I1",
+            "3": "I2",
+            "4": "GND",
+            "5": "OE",
+            "6": "Y",
+            "7": "NC",
+            "8": "VDD"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "03 height_max",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "height_max",
+          "value": "1.21 mm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "04 vdd_min",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "2.95 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "05 vdd_max",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "3.65 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "06 temp_min",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-30 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "07 temp_max",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "95 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "08 icc_max",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "icc_max",
+          "value": "5.45 mA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "09 vih",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.68"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "10 vil",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.26"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "11 input_max",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "input_max",
+          "value": "3.9 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "12 iih_max",
+            "table": "D1 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "iih_max",
+          "value": "8 uA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "13 iil_max",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "iil_max",
+          "value": "9 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "14 drive",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "push-pull"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "15 protocol",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "gate"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "16 rate_max",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "rate_max",
+          "value": "9 MHz"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "17 boot",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "boot",
+          "value": "disabled"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "18 startup_max",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "startup_max",
+          "value": "85 us"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "19 off_state",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "off_state",
+          "value": "high-Z"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "20 off_input_max",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "off_input_max",
+          "value": "3.8 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "21 ioff_max",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "ioff_max",
+          "value": "11 uA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "22 voh",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "min",
+          "key": "voh",
+          "value": {
+            "of": "vdd",
+            "offset": "-300 mV",
+            "scale": "1"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "23 vol",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "vol",
+          "value": "350 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "24 ioh_test",
+            "table": "D2 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "ioh_test",
+          "value": "2.5 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 3,
+            "row": "25 iol_test",
+            "table": "D3 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "iol_test",
+          "value": "3 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "26 cl_max",
+            "table": "D3 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "cl_max",
+          "value": "40 pF"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "27 delay_max",
+            "table": "D3 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "delay_max",
+          "value": "11 ns"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "28 function",
+            "table": "D3 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "function",
+          "value": "majority of I0 I1 I2, high-Z when disabled"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "29 enable",
+            "table": "D3 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "enable",
+          "value": "active-high"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "30 polarity",
+            "table": "D3 · MILLARC-MV03-P1-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "polarity",
+          "value": "positive"
+        }
+      ],
+      "source": "fixture:closed/MILLARC-MV03-P1-T8-B7-L2502-D",
+      "status": "validated"
+    },
+    {
+      "applies": [
+        "MILLARC-MV07-B4-T8-B7-L2502"
+      ],
+      "date": "2025-03-11",
+      "id": "MILLARC-MV07-B4-T8-B7-L2502-D",
+      "kind": "datasheet",
+      "revision": "A4",
+      "rows": [
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "01 footprint",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "footprint",
+          "value": "TSSOP-8/0.65"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Leave NC floating."
+            ],
+            "page": 1,
+            "row": "02 pins",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "I0",
+            "2": "I1",
+            "3": "I2",
+            "4": "GND",
+            "5": "OE",
+            "6": "Y",
+            "7": "NC",
+            "8": "VDD"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "03 height_max",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "height_max",
+          "value": "1.21 mm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "04 vdd_min",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "2.95 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "05 vdd_max",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "3.65 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "06 temp_min",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-30 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "07 temp_max",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "95 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "08 icc_max",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "icc_max",
+          "value": "5.45 mA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "09 vih",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.68"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "10 vil",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.26"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "11 input_max",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "input_max",
+          "value": "3.9 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 1,
+            "row": "12 iih_max",
+            "table": "D1 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "iih_max",
+          "value": "8 uA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "13 iil_max",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "iil_max",
+          "value": "9 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "14 drive",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "push-pull"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "15 protocol",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "gate"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "16 rate_max",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "rate_max",
+          "value": "9 MHz"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "17 boot",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "boot",
+          "value": "disabled"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 2,
+            "row": "18 startup_max",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "startup_max",
+          "value": "85 us"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "19 off_state",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "off_state",
+          "value": "high-Z"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "20 off_input_max",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "off_input_max",
+          "value": "3.8 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD at 0 V and ambient -30 to 95 C",
+            "notes": [
+              "All signals between ground and the specified unpowered input ceiling. Leakage is the total magnitude."
+            ],
+            "page": 2,
+            "row": "21 ioff_max",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "ioff_max",
+          "value": "11 uA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "22 voh",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "min",
+          "key": "voh",
+          "value": {
+            "of": "vdd",
+            "offset": "-300 mV",
+            "scale": "1"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "23 vol",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "vol",
+          "value": "350 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 2,
+            "row": "24 ioh_test",
+            "table": "D2 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "ioh_test",
+          "value": "2025 uA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Output levels apply from zero through the applicable test current magnitude."
+            ],
+            "page": 3,
+            "row": "25 iol_test",
+            "table": "D3 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "iol_test",
+          "value": "3 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "26 cl_max",
+            "table": "D3 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "cl_max",
+          "value": "40 pF"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [
+              "Total load includes pad, trace and receiving pins through the rated capacitance."
+            ],
+            "page": 3,
+            "row": "27 delay_max",
+            "table": "D3 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "max",
+          "key": "delay_max",
+          "value": "11 ns"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "28 function",
+            "table": "D3 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "function",
+          "value": "majority of I0 I1 I2, high-Z when disabled"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "29 enable",
+            "table": "D3 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "enable",
+          "value": "active-high"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "VDD 2.95 to 3.65 V and ambient -30 to 95 C unless qualified below",
+            "notes": [],
+            "page": 3,
+            "row": "30 polarity",
+            "table": "D3 · MILLARC-MV07-B4-T8-B7-L2502"
+          },
+          "grade": "statement",
+          "key": "polarity",
+          "value": "positive"
+        }
+      ],
+      "source": "fixture:closed/MILLARC-MV07-B4-T8-B7-L2502-D",
+      "status": "validated"
+    }
+  ],
+  "format": "spectrace/1",
+  "id": "mv-b4",
+  "incumbent": "MILLARC-MV03-P1-T8-B7-L2502",
+  "privacy": "public",
+  "reviews": {},
+  "title": "Three-input majority voter U31 / B4"
+}
