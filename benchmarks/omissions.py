@@ -88,10 +88,11 @@ def main(check):
     }
     result = {**summary, "cases": results}
     print(canonical(summary))
-    path = HERE / "results" / "omissions.json"
+    path = HERE / "results" / "omissions-repaired.json"
     if check:
         require(canonical(read(path)) == canonical(result), "Omission results differ")
     else:
+        require(not path.exists(), "Use --check for an existing omission run")
         save(path, result)
     require(len(results) == 7 and not summary["false_endorsements"], "Omission gate failed")
 

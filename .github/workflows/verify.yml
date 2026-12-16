@@ -39,6 +39,8 @@ jobs:
           python benchmarks/confirm.py --check
           spectrace evaluate benchmarks/confirmation/results.json -o local/confirmation-experiment.json
           python benchmarks/omissions.py --check
+          python benchmarks/stress.py --check
+          python tools/trace.py --check
           python benchmarks/compare.py --check
           spectrace evaluate benchmarks/comparisons/balanced/results.json -o local/experiment.json
           python -c 'import json; assert json.load(open("local/experiment.json")) == json.load(open("benchmarks/comparisons/balanced/langfuse.json"))'

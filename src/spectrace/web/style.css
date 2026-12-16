@@ -798,15 +798,15 @@ textarea {
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-#reviewDialog p {
+:is(#reviewDialog, #newDialog) p {
   margin: 16px 0;
 }
-#reviewDialog label {
+:is(#reviewDialog, #newDialog) label {
   display: block;
   margin: 12px 0;
   font-weight: 600;
 }
-#reviewDialog input:not([type="checkbox"]) {
+:is(#reviewDialog, #newDialog) input:not([type="checkbox"]) {
   display: block;
   margin-top: 4px;
   width: 100%;
@@ -849,7 +849,7 @@ textarea {
   }
 }
 
-#reviewDialog select {
+:is(#reviewDialog, #newDialog) select {
   display: block;
   width: 100%;
   margin-top: 4px;
@@ -869,7 +869,30 @@ textarea {
 #newDoc #sourceHelp {
   margin: 0 0 14px;
 }
-#reviewDialog input,
-#reviewDialog select {
+:is(#reviewDialog, #newDialog) input,
+:is(#reviewDialog, #newDialog) select {
   max-width: 100%;
+}
+
+#newCase {
+  margin: 0 0 10px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--focus);
+}
+#newCase::before {
+  content: "+";
+  margin-right: 8px;
+}
+#newDialog {
+  max-width: 550px;
+}
+@media (max-width: 920px) {
+  #newCase {
+    order: 2;
+    margin: 0;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 6px 8px;
+  }
 }

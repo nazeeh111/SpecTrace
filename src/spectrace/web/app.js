@@ -1,5 +1,5 @@
 "use strict";
-const { cases, token } = JSON.parse(
+const { cases, token, profiles } = JSON.parse(
   document.getElementById("data").textContent,
 );
 const el = (id) => document.getElementById(id);
@@ -514,13 +514,22 @@ function viewInputs(next) {
         const line = text("label", "", "entry");
         line.append(text("span", k.replaceAll("_", " ")));
         const input = text("input");
-        input.value = typeof v === "string" ? v : JSON.stringify(v);
+        const unit = profiles[draft.board.profile]?.[k];
+        input.placeholder = unit ? "Required · " + unit : "Required";
+        input.value =
+          v === null ? "" : typeof v === "string" ? v : JSON.stringify(v);
         input.readOnly = !token || !!parsed.payload;
         input.setAttribute("aria-label", title + " · " + k);
         input.commitInput = () => {
           if (input.readOnly) return;
-          fields[k] =
-            typeof v === "string" ? input.value : JSON.parse(input.value);
+          const raw = input.value.trim();
+          if (!raw) fields[k] = null;
+          else if (v === null)
+            fields[k] =
+              /^(true|false|-?(0|[1-9]\d*))$/.test(raw) || raw.startsWith("{")
+                ? JSON.parse(raw)
+                : raw;
+          else fields[k] = typeof v === "string" ? raw : JSON.parse(raw);
         };
         line.append(input);
         form.append(line);
@@ -630,6 +639,60 @@ if (token) {
 }
 render();
 
+el("newCase").hidden = !token;
+const names = {
+  logic: "Digital logic",
+  pixel: "Addressable pixel",
+  "spi-adc": "SPI data converter",
+  "spi-target": "SPI target",
+  i2c: "I²C peripheral",
+  repeater: "I²C repeater",
+};
+for (const [key, title] of Object.entries(names))
+  if (profiles[key]) el("newProfile").add(new Option(title, key));
+el("newCase").onclick = () => {
+  for (const k of ["newId", "newRef", "newIncumbent", "newCandidate"])
+    el(k).value = "";
+  el("newProfile").value = "logic";
+  el("newError").textContent = "";
+  el("newDialog").showModal();
+  el("newId").focus();
+};
+el("cancelNew").onclick = () => el("newDialog").close();
+el("createNew").onclick = async () => {
+  const button = el("createNew");
+  button.disabled = true;
+  try {
+    const data = {
+      id: el("newId").value.trim(),
+      ref: el("newRef").value.trim(),
+      profile: el("newProfile").value,
+      incumbent: el("newIncumbent").value.trim(),
+      candidate: el("newCandidate").value.trim(),
+    };
+    if (!Object.values(data).every(Boolean))
+      throw new Error("Complete all fields to identify this position");
+    if (cases.some(({ payload }) => payload.case.id === data.id))
+      throw new Error(
+        "Choose a new position name to keep its history separate",
+      );
+    const response = await fetch("/new", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-SpecTrace": token },
+      body: JSON.stringify(data),
+    });
+    const result = await response.json();
+    if (!response.ok)
+      throw new Error(result.error || "Could not create this position");
+    cases.unshift(result);
+    selectCase(0);
+    el("newDialog").close();
+  } catch (e) {
+    el("newError").textContent = e.message;
+  } finally {
+    button.disabled = false;
+  }
+};
 const fileTypes = {
   evidence: [
     ".json",

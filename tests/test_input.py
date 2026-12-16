@@ -259,3 +259,67 @@ def test_in_memory_file_ingest():
     with pytest.raises(Invalid):
         submit("pio", "test", rate="800 kHz")
     assert verify(original)["endorsed"]
+
+
+@pytest.mark.parametrize("profile", ["logic", "pixel", "spi-target", "spi-adc", "i2c", "repeater"])
+def test_from_blank_position(profile, tmp_path):
+    from spectrace.codec import read
+    from spectrace.profiles import FW_FIELDS, PROFILES
+
+    target = tmp_path / "new.json"
+    assert (
+        main(
+            [
+                "new",
+                "Test position",
+                "--ref",
+                "U16",
+                "--profile",
+                profile,
+                "--incumbent",
+                "Installed Q1",
+                "--candidate",
+                "Candidate R3",
+                "-o",
+                str(target),
+            ]
+        )
+        == 0
+    )
+    case = read(target)
+    assert not case["documents"] and not case["reviews"] and case["privacy"] == "private"
+    board = case["board"]
+    assert board["connections"] == {} and board["footprint"] is None
+    assert not any(v is not None for v in (*board["fixed"].values(), *board["firmware"].values()))
+    for duty in PROFILES[profile]:
+        if duty.field in FW_FIELDS:
+            assert duty.field in board["firmware"]
+        elif duty.field not in ("footprint", "pins"):
+            assert duty.field in board["fixed"] or duty.field in board["modes"][0]
+    if profile == "repeater":
+        assert {"b_capacitance", "b_receiver_high", "b_bus_leak", "b_pullup", "rise_window"} <= board[
+            "fixed"
+        ].keys()
+    session = Session([example("sync")])
+    host = "127.0.0.1:1234"
+    raw = canonical(
+        {**{k: case[k] for k in ("id", "incumbent", "candidate")}, "profile": profile, "ref": "U16"}
+    )
+    bundle = loads(session.compute("http://" + host, host, session.token, raw.encode(), "/new"))
+    assert bundle["payload"]["case"] == case
+    result = verify(bundle)
+    assert not result["endorsed"]
+    for role in ("candidate", "incumbent"):
+        assert result[role]["status"] == "unknown"
+        assert result[role]["counts"]["supported"] == 0
+    disposition = {
+        "snapshot": bundle,
+        "role": "candidate",
+        "checked": True,
+        "reviewer": "Reviewer",
+        "reason": "Test",
+    }
+    with pytest.raises(Invalid, match="datasheet"):
+        session.compute(
+            "http://" + host, host, session.token, canonical(disposition).encode(), "/attest"
+        )

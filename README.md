@@ -6,13 +6,9 @@
 
 ## One bulletin changes the decision
 
-| Trigger buffer U4 | Worst propagation delay | Board budget | Margin | Document support |
-|---|---:|---:|---:|---|
-| Initial review | 9.5 ns | 10 ns | +0.5 ns | Supported |
-| New bulletin pending | — | 10 ns | — | Unknown |
-| E1 validated | 11.5 ns | 10 ns | −1.5 ns | Failed |
+![Fictional trigger buffer U4 loses 1.5 ns after its 9.5 ns maximum changes to 11.5 ns against the same 10 ns budget](docs/trigger.svg)
 
-The budget would have to grow by **1.5 ns**. That is a change to the contract, so the unchanged swap fails. [U9](src/spectrace/examples/control.json) keeps its original decision. These fictional devices exercise a complete positive-to-negative change. A separate [Microchip erratum](docs/sources.md#a-manufacturer-correction-with-a-numeric-reversal) takes a real SPI high-time check from +150 ns to −112.5 ns. Other requirements remain open.
+For U4 the original maximum leaves **+0.5 ns**. A new bulletin puts the decision on hold. Validating [E1](src/spectrace/examples/E1.json) raises the maximum to 11.5 ns and flips the result to **failed at −1.5 ns**. The budget would have to grow by **1.5 ns**. That is a change to the contract, so the unchanged swap fails. [U9](src/spectrace/examples/control.json) keeps its original decision. These fictional devices exercise a complete positive-to-negative change. A separate [Microchip erratum](docs/sources.md#a-manufacturer-correction-with-a-numeric-reversal) takes a real SPI high-time check from +150 ns to −112.5 ns. Other requirements remain open.
 
 **Document support only.** An endorsement needs a reviewed source inventory and every required candidate check supported in every mode. A failed guarantee does not predict the behavior of an individual chip. Unknown or conflicting evidence blocks endorsement. SpecTrace has not qualified hardware.
 
@@ -26,6 +22,8 @@ python3 SpecTrace-0.2.0.pyz replay local/drill/after.replay.json
 python3 SpecTrace-0.2.0.pyz app
 ```
 
+The [offline viewer](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/SpecTrace-0.2.0.html) opens in a browser without Python. The [replay collection](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/SpecTrace-0.2.0-replay.zip) includes a recoverable journal. Check the [SHA-256 manifest](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/SHA256SUMS) before opening downloads.
+
 For an installed command and the source, run the following.
 
 ```sh
@@ -37,7 +35,7 @@ python -m pip install .
 spectrace app
 ```
 
-Select a position, switch between the two parts and click a requirement to see the conditions, notes and exact source revision. Search for a signal such as `vih`, compare reviews, or edit the operating envelope and firmware. Import a case or verified replay as JSON. **Add evidence** loads a board, conditions, firmware, a PIO program or a dated source into a copy. A staged source blocks support until reviewed. **Review scope** records who checked the changed sources and why. Export the result before closing the in-memory session. The app binds to loopback. In a restricted environment it can save a read-only viewer. Use `spectrace report -o local/review.html` to make a portable report directly.
+Start a private case with **New position**, or select an example. Switch between the two parts and click a requirement to see the conditions, notes and exact source revision. Search for a signal such as `vih`, compare reviews, or edit the operating envelope and firmware. Import a case or verified replay as JSON. **Add evidence** loads a board, conditions, firmware, a PIO program or a dated source into a copy. A staged source blocks support until reviewed. **Review scope** records who checked the changed sources and why. Export the result before closing the in-memory session. The app binds to loopback. In a restricted environment it can save a read-only viewer. Use `spectrace report -o local/review.html` to make a portable report directly.
 
 ## Try the evidence
 
@@ -71,7 +69,9 @@ Install optional tools with `python -m pip install '.[pdf,review,eval]'`. [LangC
 
 The frozen engine made **zero false endorsements** on 42 positions across seven previously unseen families. It resolved **29 of 30** decidable cases with both the evidence and signed margin checked. The public-device subset scored 9/10 on decidable cases. All seven positive cases were synthetic. No independent human benchmark was performed. The repaired rerun reached 30/30 on the disclosed cases.
 
-Read the [two independent AI review passes, errors, costs, model comparison and 168 incremental checks](benchmarks/README.md). Neither small-model baseline resolved a decidable case with proof. No model can issue a verdict.
+The next 18 fresh cases yielded **14/14** decidable resolutions with zero false endorsements. A separate expanded omission test found one unsafe fallback to a prior datasheet. [The regression and repair](benchmarks/README.md#omission-stress-test) remain public. The repaired evaluator blocked **1,365/1,365** omissions.
+
+Read the [independent AI review passes, errors, costs, model comparison and 168 incremental checks](benchmarks/README.md). Neither small-model baseline resolved a decidable case with proof. No model can issue a verdict.
 
 ## Reproduce
 
@@ -82,6 +82,8 @@ python tools/clean_check.py spectrace
 python benchmarks/score.py --check
 python benchmarks/compare.py --check
 python benchmarks/omissions.py --check
+python benchmarks/confirm.py --check
+python benchmarks/stress.py --check
 ```
 
 The [clean verification job](.github/workflows/verify.yml) adds an isolated browser, live loopback, the real PCB and PIO imports, the optional SDKs and public PDF checks. The offline suite needs no vendor files. See [provenance](NOTICE.md) for third-party material.

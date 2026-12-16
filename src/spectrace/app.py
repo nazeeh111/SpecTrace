@@ -13,7 +13,8 @@ from urllib.parse import urlsplit
 
 from .codec import Invalid, canonical, loads, require
 from .evidence import applicable, document_problem, review, scope_id
-from .imports import attach, parse_board, parse_pio, stage_bytes
+from .imports import attach, field_units, new_position, parse_board, parse_pio, stage_bytes
+from .profiles import PROFILES
 from .replay import replay, seal, verify
 
 
@@ -26,7 +27,13 @@ def render(pack):
 
 def page(cases, token=""):
     require(bool(cases), "At least one case required")
-    data = canonical({"cases": [render(c) for c in cases], "token": token})
+    data = canonical(
+        {
+            "cases": [render(c) for c in cases],
+            "token": token,
+            "profiles": {k: field_units(k) for k in PROFILES},
+        }
+    )
     root = files("spectrace").joinpath("web")
 
     def asset(name):
@@ -119,6 +126,18 @@ class Session:
         require(compare_digest(self.token, token), "Session expired")
         require(0 < len(raw) <= 8_000_000, "Input must be under 8 MB")
         request = loads(raw)
+        if action == "/new":
+            return canonical(
+                render(
+                    new_position(
+                        request["id"],
+                        request["ref"],
+                        request["profile"],
+                        request["incumbent"],
+                        request["candidate"],
+                    )
+                )
+            ).encode()
         if action == "/compute":
             if isinstance(request, dict) and "payload" not in request:
                 request["privacy"] = "private"
@@ -148,6 +167,10 @@ class Session:
             require(
                 all(not document_problem(doc) for doc in applicable(pack, part)),
                 "Resolve the pending document in the review workflow first",
+            )
+            require(
+                any(d.get("kind") == "datasheet" and part in d["applies"] for d in pack["documents"]),
+                "Add the exact part datasheet before reviewing coverage",
             )
             review(pack, part, request["reviewer"], request["reason"], scope_id(pack, part))
         return canonical(render(pack)).encode()
@@ -180,7 +203,7 @@ def handler(session):
 
         def do_POST(self):
             if (
-                self.path not in ("/compute", "/attach", "/attest", "/import")
+                self.path not in ("/compute", "/attach", "/attest", "/import", "/new")
                 or self.headers.get("Host") != self.authority
                 or self.headers.get_content_type() != "application/json"
             ):

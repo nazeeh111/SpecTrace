@@ -138,6 +138,39 @@ def test_public_ui(tmp_path):
                 page.locator("#reviewError").get_by_text(
                     "Resolve the pending document", exact=False
                 ).wait_for(timeout=5000)
+                page.locator("#cancelReview").click()
+                page.locator("#newCase").click()
+                page.get_by_role("button", name="Create position").click()
+                page.locator("#newError").get_by_text("Complete all fields", exact=False).wait_for(
+                    timeout=5000
+                )
+                page.get_by_label("Position name").fill("Sample converter")
+                page.get_by_label("PCB reference").fill("U19")
+                page.get_by_label("Profile", exact=True).select_option("spi-adc")
+                page.get_by_label("Installed part").fill("M12-A")
+                page.get_by_label("Replacement part").fill("M13-C")
+                page.get_by_role("button", name="Create position").click()
+                page.locator("#newDialog").wait_for(state="hidden", timeout=5000)
+                assert "U19" in page.locator("#title").inner_text()
+                assert "Review needed" in page.locator("#headline").inner_text()
+                page.get_by_role("button", name="Edit inputs").click()
+                page.get_by_role("button", name="Conditions", exact=True).click()
+                rail = page.get_by_label("Operating · vdd", exact=True)
+                assert rail.input_value() == "" and "V" in rail.get_attribute("placeholder")
+                rail.fill("3.0..3.6 V")
+                page.get_by_role("button", name="Firmware", exact=True).click()
+                page.get_by_label("Firmware · rate", exact=True).fill("5 MHz")
+                page.get_by_role("button", name="Recompute").click()
+                page.locator("#modal").wait_for(state="hidden", timeout=5000)
+                with page.expect_download() as snapshot:
+                    page.get_by_role("button", name="Export replay").click()
+                snapshot.value.save_as(tmp_path / "blank.json")
+                record = read(tmp_path / "blank.json")
+                assert not verify(record)["endorsed"]
+                saved = record["payload"]["case"]
+                assert not saved["documents"] and not saved["reviews"] and saved["privacy"] == "private"
+                assert saved["board"]["modes"][0]["vdd"] == "3.0..3.6 V"
+                assert saved["board"]["firmware"]["rate"] == "5 MHz"
                 assert not errors, errors
                 browser.close()
         finally:

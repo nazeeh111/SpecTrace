@@ -23,9 +23,32 @@ The initial 96.7% exceeds the requested 80% threshold on this finite set. The pu
 
 [Initial output](first/results.json) covers all 42 decisions. Three label errors were overly cautious. On [bench-07](public/cases/bench-07.json) the 750 ns deadline was an electrical condition. Restricting it to the firmware file obscured an 800 ns maximum and a −50 ns shortfall. Two contradictory notices in [od-w7](closed/cases/od-w7.json) and [rs-g3](closed/cases/rs-g3.json) produced unknown instead of conflicting. [The repair](https://github.com/nazeeh111/SpecTrace/commit/a3508347b3ac066133a55caec9b880b801dda715) recognizes independent deadlines and admits competing notices without letting a notice establish a guarantee alone. [The disclosed rerun](results/results.json) has 42/42 labels, 30/30 decidable witnesses and zero false endorsements. This rerun has seen the cases.
 
+## Fresh confirmation after the first repair
+
+We [froze the revised evaluator](https://github.com/nazeeh111/SpecTrace/commit/1c7a6b1199772478fbe533a87cdbe3349b8ad390), then commissioned [a new reference set](confirmation/notes.md) and [an independent blind reading](confirmation/blind.md). Both are AI evaluations. The first reading took 21 min 43 s of active work and the second about ten minutes. The second reader checked PDF text and table extracts. The references [preceded the run](https://github.com/nazeeh111/SpecTrace/commit/518ce7350d34ae1137e4cb44e6a2c3379e9d7b71). [All 18 labels agreed](confirmation/results.json), with zero false endorsements on the 13 nonpositive cases and 14/14 resolutions with both witnesses.
+
+| Family | Cases | Decidable | Resolved | False endorsements |
+|---|---:|---:|---:|---:|
+| TI 1G79 flip-flops | 4 | 3 | 3 | 0 |
+| Maxim DS1307 and DS1338 clocks | 5 | 4 | 4 | 0 |
+| Fictional TallyPort counter | 5 | 4 | 4 | 0 |
+| Fictional CheckBay CRC unit | 4 | 3 | 3 | 0 |
+
+The nine public-device inputs provide seven decisive failures and two abstentions. All five supported examples are fictional. The current release still reproduces the complete [recorded results](confirmation/results.json), including cited evidence and margins. The model comparison below uses only the original 42 cases.
+
 ## Omission stress test
 
-A separate [stress test](omissions.py) starts from the seven positive fictional cases. Each trial removes one mandatory input or replaces one uniquely supporting fact with an ineligible example at the same address. The evaluator receives a **fresh** coverage receipt, so stale hashes cannot explain abstention. All [480 probes](results/omissions.json) block endorsement, including 250 lost guarantees and 230 missing board or firmware fields. These are mutations of existing cases. They add no independent families or evidence about restrictions absent from all documents.
+These are post-disclosure mutations. They test omission handling with a **fresh** coverage receipt per trial, preventing a stale hash from deciding the outcome. Each trial removes one required item. For a missing guarantee the original row is replaced at the same address with an ineligible example. The seven original supported fictional cases and the five new ones are the controls.
+
+| Probe | Trials | False endorsements before bulletin repair | After |
+|---|---:|---:|---:|
+| [Original seven](omissions.py), 250 lost guarantees and 230 board or firmware fields | 480 | 0 | 0 |
+| [New five and coverage checks across all twelve](stress.py) | 885 | 1 | 0 |
+| **Total** | **1,365** | **1** | **0** |
+
+The expanded probes contain 186 lost guarantees, 177 input gaps, 380 package and connection omissions, 22 missing passive-bus inputs, 48 source metadata omissions and 72 missing citation fields. [The initial run](results/stress.json) caught a false endorsement in [cf-09](confirmation/cases/cf-09.json). Losing the 26.1 ns replacement **and its replacement link** let the old 25 ns limit become authoritative again. [The repair](https://github.com/nazeeh111/SpecTrace/commit/2d35da3c064d36330d0df2d50caa10a436dd5f5c) requires an eligible guarantee in each applicable bulletin that addresses a requested limit. The old value cannot settle an incomplete correction. A real guarantee and typical column may coexist.
+
+The [expanded rerun](results/stress-repaired.json) changed only that result to unknown. In the [original run](results/omissions.json) a different lost converter correction in rs-r9 had been counted as failed. The [original-suite rerun](results/omissions-repaired.json) now marks it unknown. Neither result endorses the converter. The repaired total is 1,279 unknown and 86 failed. The [pre-repair checkout](https://github.com/nazeeh111/SpecTrace/commit/8e450a88ff60e1c32f68301335c49cd19ed66642) retains the failing check. These mutations add no independent families and cannot detect a notice completely absent from all input and history.
 
 ## Model review on the same evidence
 
@@ -58,6 +81,9 @@ From a checkout with SpecTrace installed, run the following without network or m
 
 ```sh
 python benchmarks/score.py --check
+python benchmarks/confirm.py --check
+python benchmarks/omissions.py --check
+python benchmarks/stress.py --check
 python benchmarks/compare.py --check
 python benchmarks/score.py --timed --output local/timing
 ```

@@ -13,7 +13,7 @@
 <button id="import">Import case</button><input hidden type="file" id="file" accept=".json">
 <button id="export" class="primary">Export replay</button>
 </div></header>
-<aside><div class="navtitle">Board positions</div><nav id="cases" aria-label="Board positions"></nav>
+<aside><div class="navtitle">Board positions</div><button id="newCase" hidden>New position</button><nav id="cases" aria-label="Board positions"></nav>
 <label class="mobile" for="picker">Position</label><select id="picker" class="mobile"></select>
 <div class="foot"><b id="local">Offline report</b><span>Document support only</span><span>Hardware untested</span></div></aside>
 <main id="main">
@@ -40,6 +40,19 @@
 <div id="form" hidden></div>
 <textarea id="json" aria-label="Case JSON" spellcheck="false"></textarea>
 <p role="alert" id="error"></p><div class="actions"><button id="download">Save case</button><button class="primary" id="compute">Recompute</button></div></dialog>
+<dialog id="newDialog">
+<div class="section-head"><h2>New position</h2><button id="cancelNew">Close</button></div>
+<p>Start with an empty private case. Add connections, conditions, firmware and evidence for both parts.</p>
+<div class="fields">
+<label>Position name<input id="newId" autocomplete="off" placeholder="Acquisition board"></label>
+<label>PCB reference<input id="newRef" autocomplete="off" placeholder="U4"></label>
+</div>
+<label>Profile<select id="newProfile"></select></label>
+<label>Installed part<input id="newIncumbent" placeholder="Manufacturer and exact ordering code" autocomplete="off"></label>
+<label>Replacement part<input id="newCandidate" placeholder="Include package and relevant silicon revision" autocomplete="off"></label>
+<p class="failed" role="alert" id="newError"></p>
+<div class="actions"><button class="primary" id="createNew">Create position</button></div>
+</dialog>
 <dialog id="reviewDialog">
 <div class="section-head"><h2 id="reviewTitle">Review coverage</h2><button id="cancelReview">Close</button></div>
 <p id="reviewTarget"></p><div id="docs"></div>

@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 
 from .codec import Invalid, nonempty, read, require
 from .evidence import POLICY, date_ok, document_problem, validate
+from .profiles import BUS_SIDES, FW_FIELDS, PROFILES
 
 
 def _sexpr(text):
@@ -138,6 +139,56 @@ def parse_board(data, kind, ref, roles=None):
         "bom": bom,
         "netlist_sha256": sha256(data).hexdigest(),
     }
+
+
+def field_units(profile):
+    require(profile in PROFILES, "Unknown position profile")
+    fields = {d.field: d.unit for d in PROFILES[profile] if d.field not in ("pins", "footprint")}
+    for side in BUS_SIDES.get(profile, ()):
+        fields.update(
+            {
+                side + "capacitance": "pF",
+                side + "pullup": "ohm",
+                side + "bus_leak": "mA",
+                side + "receiver_high": "V",
+                "rise_window": "",
+            }
+        )
+    return fields
+
+
+def new_position(identifier, ref, profile, incumbent, candidate):
+    """A private blank contract with every expected field and no guessed values."""
+    require(nonempty(ref), "Enter the reference designator")
+    fixed, firmware, mode = {}, {}, {"name": "Operating"}
+    for field in field_units(profile):
+        if field in FW_FIELDS:
+            firmware[field] = None
+        elif field in ("vdd", "vccb", "temperature"):
+            mode[field] = None
+        else:
+            fixed[field] = None
+    return validate(
+        {
+            "format": POLICY,
+            "id": identifier,
+            "title": identifier,
+            "privacy": "private",
+            "incumbent": incumbent,
+            "candidate": candidate,
+            "board": {
+                "ref": ref,
+                "profile": profile,
+                "footprint": None,
+                "connections": {},
+                "fixed": fixed,
+                "firmware": firmware,
+                "modes": [mode],
+            },
+            "documents": [],
+            "reviews": {},
+        }
+    )
 
 
 def assemble(identity, connections, conditions, firmware, documents):

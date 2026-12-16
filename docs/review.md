@@ -4,7 +4,14 @@ The core uses only Python. For the optional workflow install `python -m pip inst
 
 ## Import from the application
 
-In `spectrace app`, select a position, then **Add evidence** and choose an input type. Only the current local process receives the file. The browser form accepts individual files up to 5 MB. Larger files or very large reviews can use the command line. No part of this form calls a model.
+In `spectrace app`, choose **New position** for a private case. Enter a unique name, board reference, profile and both ordering codes. All checks start open. **Edit inputs** lets you fill in conditions and firmware with units. Use the raw JSON view to add joint operating modes or typed categorical values. The command-line equivalent is
+
+```sh
+spectrace new acquisition --ref U4 --profile spi-adc --incumbent "Installed order code" --candidate "Proposed order code" -o local/acquisition.json
+spectrace app local/acquisition.json
+```
+
+For an open position, select **Add evidence** and choose an input type. Only the current local process receives the file. The browser form accepts individual files up to 5 MB. Larger files or very large reviews can use the command line. No part of this form calls a model.
 
 | Input | What changes in the copy |
 |---|---|

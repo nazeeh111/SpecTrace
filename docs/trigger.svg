@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="252" viewBox="0 0 1024 252" role="img" aria-labelledby="heading description">
+<title id="heading">Propagation delay at U4 before and after bulletin E1</title>
+<desc id="description">The limit changes from 9.5 to 11.5 nanoseconds. Against the same 10 nanosecond budget, the margin drops from plus 0.5 to minus 1.5 nanoseconds.</desc>
+<rect width="1024" height="252" rx="14" fill="#f2f6f7"/>
+<g fill="#192329" font-family="system-ui, sans-serif">
+ <g stroke="#dce5e7" stroke-width="1"><path d="M220 64V194"/><path d="M255 64V194"/><path d="M290 64V194"/><path d="M325 64V194"/><path d="M360 64V194"/><path d="M395 64V194"/><path d="M430 64V194"/><path d="M465 64V194"/><path d="M535 64V194"/><path d="M570 64V194"/><path d="M605 64V194"/><path d="M640 64V194"/><path d="M675 64V194"/><path d="M710 64V194"/><path d="M745 64V194"/><path d="M780 64V194"/></g>
+ <path d="M220 102H780 M220 172H780" stroke="#c1ced2" stroke-dasharray="2 4"/>
+ <g font-size="15" font-weight="600" fill="#52636a" letter-spacing="1.1">
+  <text x="28" y="39">U4 / DELAY</text><text x="990" y="39" text-anchor="end">MARGIN</text>
+ </g>
+ <g font-size="19" font-weight="600"><text x="28" y="108">Original</text><text x="28" y="178">E1 corrected</text></g>
+ <g text-anchor="middle" font-family="monospace" font-size="15" fill="#516068"><text x="220" y="225">8</text><text x="360" y="225">9</text><text x="500" y="225">10</text><text x="640" y="225">11</text><text x="780" y="225">12</text></g>
+ <text x="812" y="225" font-family="monospace" font-size="15" fill="#516068">ns</text>
+ <path d="M500 51V201" stroke="#192329" stroke-width="2"/>
+ <path d="M494 51h12l-6 7z" fill="#192329"/>
+ <text x="500" y="37" text-anchor="middle" font-size="19" font-weight="600">10 ns budget</text>
+ <rect x="430.0" width="70.0" y="92" height="20" fill="#bbdfd3"/>
+ <rect x="500" width="210.0" y="162" height="20" fill="#f4cbc6"/>
+ <g fill="none" stroke-width="3" stroke-linejoin="round">
+  <path d="M220 113H430.0V91H780" stroke="#156746"/>
+  <path d="M220 183H710.0V161H780" stroke="#b72931"/>
+ </g>
+ <g font-family="monospace" font-size="18" font-weight="600" text-anchor="end">
+  <text x="418.0" y="102" fill="#156746">9.5 ns</text>
+  <text x="698.0" y="153" fill="#b72931">11.5 ns</text>
+  <text x="990" y="111" fill="#156746" font-size="26">+0.5 ns</text>
+  <text x="990" y="181" fill="#b72931" font-size="26">−1.5 ns</text>
+ </g>
+</g>
+</svg>

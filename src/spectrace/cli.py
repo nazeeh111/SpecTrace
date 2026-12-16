@@ -13,7 +13,8 @@ from .codec import Invalid, canonical, read, require, save
 from .demo import NAMES, citation, drill, example
 from .engine import evaluate
 from .evidence import review, scope_id, validate
-from .imports import assemble, attach, import_board, import_document, pio_pulses
+from .imports import assemble, attach, import_board, import_document, new_position, pio_pulses
+from .profiles import PROFILES
 from .replay import against, backup, history, record, replay, restore, seal, verify
 
 
@@ -77,6 +78,10 @@ def parser():
     p.add_argument("--out", type=Path)
     p.add_argument("--json", action="store_true")
     emit(command("example", "copy an installed example")).add_argument("name", choices=(*NAMES, "E1"))
+    p = emit(command("new", "start a private position without assumed limits", "id"))
+    p.add_argument("--profile", required=True, choices=sorted(PROFILES))
+    for arg in ("ref", "incumbent", "candidate"):
+        p.add_argument("--" + arg, required=True)
     p = command("check", "evaluate both parts independently", "case")
     p.add_argument("--json", action="store_true")
     p.add_argument("--all", action="store_true")
@@ -174,6 +179,8 @@ def run(a):
                 margin(spi["after"]),
             )
             print("Timing reversal only · other MCU requirements remain unknown")
+    elif cmd == "new":
+        save(a.output, new_position(a.id, a.ref, a.profile, a.incumbent, a.candidate))
     elif cmd == "example":
         save(a.output, example(a.name))
     elif cmd in ("check", "replay"):
