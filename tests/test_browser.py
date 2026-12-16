@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from spectrace.app import Session, handler
+from spectrace.app import page as portable
 from spectrace.codec import read
 from spectrace.demo import example
 from spectrace.replay import verify
@@ -35,6 +36,8 @@ def test_public_ui(tmp_path):
                 browser = playwright.chromium.launch()
                 page = browser.new_page(viewport={"width": 1440, "height": 900}, accept_downloads=True)
                 errors = []
+                requested = []
+                page.on("request", lambda req: requested.append((req.method, req.url)))
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 url = f"http://127.0.0.1:{server.server_port}"
                 page.goto(url + "/")
@@ -171,8 +174,46 @@ def test_public_ui(tmp_path):
                 assert not saved["documents"] and not saved["reviews"] and saved["privacy"] == "private"
                 assert saved["board"]["modes"][0]["vdd"] == "3.0..3.6 V"
                 assert saved["board"]["firmware"]["rate"] == "5 MHz"
+                assert all(
+                    address.startswith((url + "/", "blob:", "data:")) for _, address in requested
+                )
                 assert not errors, errors
                 browser.close()
         finally:
             server.shutdown()
             thread.join()
+
+
+@pytest.mark.skipif(
+    os.environ.get("SPECTRACE_TEST_BROWSER") != "1", reason="Opt-in disposable test browser"
+)
+def test_portable_report_keeps_inputs_local(tmp_path):
+    from playwright.sync_api import sync_playwright
+
+    inputs = [example(k) for k in ("corrected", "sync", "pixel", "clock-erratum")]
+    report = portable(inputs)
+    errors = []
+    outgoing = []
+    with sync_playwright() as api:
+        browser = api.chromium.launch()
+        tab = browser.new_page(viewport={"width": 390, "height": 860}, accept_downloads=True)
+        tab.on("pageerror", lambda error: errors.append(str(error)))
+        tab.on("request", lambda r: outgoing.append(r.url))
+        # No live app server. Exercise only the static bytes in an offline page.
+        tab.context.set_offline(True)
+        tab.set_content(report)
+        assert tab.locator("#newCase").is_hidden() and tab.locator("#import").is_hidden()
+        assert tab.locator("#addDoc").is_hidden() and tab.locator("#compute").is_hidden()
+        assert "−1.5 ns" in tab.locator("#headline").inner_text()
+        tab.locator("#picker").select_option("1")
+        assert "+0.5 ns" in tab.locator("#headline").inner_text()
+        tab.get_by_role("button", name="Inspect inputs").click()
+        assert tab.locator("#json").get_attribute("readonly") is not None
+        tab.locator("#close").click()
+        with tab.expect_download(timeout=7000) as event:
+            tab.get_by_role("button", name="Export replay").click()
+        event.value.save_as(tmp_path / "saved.json")
+        assert verify(read(tmp_path / "saved.json"))["endorsed"]
+        assert not errors, errors
+        assert all(link.startswith(("blob:", "data:")) for link in outgoing)
+        browser.close()

@@ -63,3 +63,33 @@ jobs:
             ${{ runner.temp }}/tested.txt
           retention-days: 1
           if-no-files-found: ignore
+  core-platforms:
+    name: Core on ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python: '3.11'
+          - os: macos-15
+            python: '3.14'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install offline from the wheel and use only the standard library
+        run: |
+          python -m pip wheel --no-deps . --wheel-dir dist
+          python -m venv "$RUNNER_TEMP/core"
+          source "$RUNNER_TEMP/core/bin/activate"
+          python -m pip install --no-deps --no-index dist/*.whl
+          python -I tools/clean_check.py spectrace
+          python -I tools/package.py
+          python -I tools/clean_check.py python -I "$PWD/dist/SpecTrace-0.2.0.pyz"
+          spectrace report -o dist/SpecTrace-0.2.0.html
+          python -I tools/audit_release.py
