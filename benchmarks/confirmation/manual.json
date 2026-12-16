@@ -1,0 +1,200 @@
+[
+  {
+    "id": "cf-01",
+    "family": "TallyPort TP16 counter",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "vih",
+    "ref": "TC16B#9",
+    "margin": "0.005",
+    "unit": "V",
+    "reason": "With one shared rail the high reserve is 0.04 × VDD − 0.115 V. Bench at 3.0 V gives +0.005 V. Cabinet starts at 3.4 V. Both modes meet the full TP16B contract."
+  },
+  {
+    "id": "cf-02",
+    "family": "TI 1G79 D flip-flop",
+    "source_class": "public",
+    "status": "failed",
+    "key": "delay_max",
+    "ref": "SCES592I#24",
+    "margin": "-0.002",
+    "unit": "ns",
+    "reason": "The exact 15 pF fixture and 3.168–3.432 V supply select §6.10 over the full ambient range. The minimum deadline is 5.1 × 0.98 = 4.998 ns. Against 5 ns the reserve is −0.002 ns."
+  },
+  {
+    "id": "cf-03",
+    "family": "Maxim DS1307 and DS1338 RTC",
+    "source_class": "public",
+    "status": "failed",
+    "key": "vdd_min",
+    "ref": "DS1307-0315#5",
+    "margin": "-0.035",
+    "unit": "V",
+    "reason": "The board permits 4.75 × 0.94 = 4.465 V. The DS1307ZN+ needs 4.5 V for normal operation, leaving −0.035 V. Its powered AC data cannot extend that rail range."
+  },
+  {
+    "id": "cf-04",
+    "family": "CheckBay C16 CRC",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "setup_min",
+    "ref": "CB16K#22",
+    "margin": "0",
+    "unit": "ns",
+    "reason": "At the short endpoint 120 × 0.90 = 108 ns. C2 accepts equality. Even Archive at 140 pF and 2222 ohm has a 30–70% rise below 270 ns with the given leakage. Both modes meet all duties."
+  },
+  {
+    "id": "cf-05",
+    "family": "Maxim DS1307 and DS1338 RTC",
+    "source_class": "public",
+    "status": "failed",
+    "key": "startup_max",
+    "ref": "DS1338-0415#23",
+    "margin": "-11500",
+    "unit": "ns",
+    "reason": "The oscillator is running on backup. The guaranteed wait from the rising VPF crossing is 2.05 × 0.97 = 1.9885 ms. Subtract 2 ms tREC for −0.0115 ms, or −11500 ns."
+  },
+  {
+    "id": "cf-06",
+    "family": "TallyPort TP16 counter",
+    "source_class": "synthetic",
+    "status": "failed",
+    "key": "config_words",
+    "ref": "TC16C#34",
+    "margin": null,
+    "unit": null,
+    "reason": "The unchanged image sends 0x7001. TP16C selects falling edges with that word and needs 0x7002 for the required rising edges."
+  },
+  {
+    "id": "cf-07",
+    "family": "TI 1G79 D flip-flop",
+    "source_class": "public",
+    "status": "failed",
+    "key": "vih",
+    "ref": "SCES220V#8",
+    "margin": "-0.055",
+    "unit": "V",
+    "reason": "The 2.35–2.65 V rail lies in the 2.3–2.7 V bin. At its low end the guaranteed high is 0.70 × 2.35 = 1.645 V. LVC requires 1.70 V, leaving −0.055 V. AUP uses a different minimum."
+  },
+  {
+    "id": "cf-08",
+    "family": "CheckBay C16 CRC",
+    "source_class": "synthetic",
+    "status": "conflicting",
+    "key": "address",
+    "ref": "CB16L-M1#1",
+    "margin": null,
+    "unit": null,
+    "reason": "CB16L#30 gives 0x42 and CB16L-M1#1 gives 0x43 for the identical lot. Neither supersedes the other. The unchanged controller uses 0x42."
+  },
+  {
+    "id": "cf-09",
+    "family": "TallyPort TP16 counter",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "delay_max",
+    "ref": "TC16E-N2#1",
+    "margin": "0.09",
+    "unit": "ns",
+    "reason": "N2 supersedes 25 ns. The earliest deadline is 27 × 0.97 = 26.19 ns, leaving 0.09 ns over 26.1 ns. Both modes stay within the corrected load envelope."
+  },
+  {
+    "id": "cf-10",
+    "family": "Maxim DS1307 and DS1338 RTC",
+    "source_class": "public",
+    "status": "unknown",
+    "key": "ioff_max",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "The DS1338 extract permits these pullup voltages but supplies no off-state pin leakage maximum. Powered input leakage and battery supply current cannot prove the per-pin allocation at VCC = 0 V."
+  },
+  {
+    "id": "cf-11",
+    "family": "TI 1G79 D flip-flop",
+    "source_class": "public",
+    "status": "failed",
+    "key": "voh",
+    "ref": "SCES592I#18",
+    "margin": "-0.025",
+    "unit": "V",
+    "reason": "At 3 V and 4 mA sourced the full-temperature VOH floor is 2.55 V. The receiver can require 2.5 × 1.03 = 2.575 V. The resulting −0.025 V cannot be improved by taking the separate room-temperature row."
+  },
+  {
+    "id": "cf-12",
+    "family": "TallyPort TP16 counter",
+    "source_class": "synthetic",
+    "status": "unknown",
+    "key": "startup_max",
+    "ref": "TC16D#37",
+    "margin": null,
+    "unit": null,
+    "reason": "The Cabinet rail extends to 3.32 V. T4 stops at 3.30 V, so its 210 µs maximum cannot bound the whole mode. No second row covers that gap."
+  },
+  {
+    "id": "cf-13",
+    "family": "Maxim DS1307 and DS1338 RTC",
+    "source_class": "public",
+    "status": "failed",
+    "key": "rate_max",
+    "ref": "DS1307-0315#16",
+    "margin": "-1.505",
+    "unit": "kHz",
+    "reason": "The controller can run at 101 × 1.005 = 101.505 kHz. DS1307 allows 100 kHz, so the margin is −1.505 kHz. Only the DS1338 supplies the Fast-mode row."
+  },
+  {
+    "id": "cf-14",
+    "family": "CheckBay C16 CRC",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "ioff_max",
+    "ref": "CB16K#35",
+    "margin": "0.000048",
+    "unit": "mA",
+    "reason": "The least off-state allowance per pin is 6.3 × 0.96 = 6.048 µA. Subtract 6 µA and convert the 0.048 µA reserve to 0.000048 mA. The exposed bus stays below 3.6 V and both powered modes are covered."
+  },
+  {
+    "id": "cf-15",
+    "family": "TI 1G79 D flip-flop",
+    "source_class": "public",
+    "status": "unknown",
+    "key": "delay_max",
+    "ref": "SCES592I#24",
+    "margin": null,
+    "unit": null,
+    "reason": "The extract bounds delay at exactly 15 pF. It cannot establish the deadline at 16 pF. There is no matching row or guaranteed interpolation in the supplied evidence."
+  },
+  {
+    "id": "cf-16",
+    "family": "TallyPort TP16 counter",
+    "source_class": "synthetic",
+    "status": "supported",
+    "key": "sck_low_min",
+    "ref": "TC16B#24",
+    "margin": "0",
+    "unit": "ns",
+    "reason": "Each 125 ns cycle splits into 65 ns high and 60 ns low. The inclusive 60 ns floor leaves zero low-time reserve. Both supply and load modes satisfy the remaining rows."
+  },
+  {
+    "id": "cf-17",
+    "family": "Maxim DS1307 and DS1338 RTC",
+    "source_class": "public",
+    "status": "failed",
+    "key": "icc_max",
+    "ref": "DS1307-0315#12",
+    "margin": "-0.0104",
+    "unit": "mA",
+    "reason": "At 100 kHz and 4.75–5.25 V the DS1307 active maximum is 1.5 mA. The lower allocation is 1.52 × 0.98 = 1.4896 mA. Supply reserve is −0.0104 mA."
+  },
+  {
+    "id": "cf-18",
+    "family": "CheckBay C16 CRC",
+    "source_class": "synthetic",
+    "status": "failed",
+    "key": "hold_min",
+    "ref": "CB16M-E7#1",
+    "margin": "-0.84",
+    "unit": "ns",
+    "reason": "The amended hold minimum is 45 ns. The controller can deliver 48 × 0.92 = 44.16 ns, a −0.84 ns margin. The earlier 40 ns row was replaced."
+  }
+]

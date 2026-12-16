@@ -1,0 +1,1116 @@
+{
+  "format": "spectrace/1",
+  "id": "cf-14",
+  "title": "Block checksum on the standby rail",
+  "incumbent": "CheckBay-C16J-L4-S2-L825",
+  "candidate": "CheckBay-C16K-L4-S2-L825",
+  "privacy": "public",
+  "board": {
+    "profile": "i2c",
+    "ref": "U8",
+    "footprint": "LGA-4/1.00-CC",
+    "connections": {
+      "1": {
+        "role": "SDA",
+        "net": "CHECK_DATA",
+        "peers": [
+          "U1.34",
+          "R6.1"
+        ]
+      },
+      "2": {
+        "role": "GND",
+        "net": "0V",
+        "peers": [
+          "C8.2",
+          "U1.10"
+        ]
+      },
+      "3": {
+        "role": "SCL",
+        "net": "CHECK_CLOCK",
+        "peers": [
+          "U1.35",
+          "R7.1"
+        ]
+      },
+      "4": {
+        "role": "VDD",
+        "net": "VCHK",
+        "peers": [
+          "C8.1",
+          "R6.2",
+          "R7.2",
+          "U2.1"
+        ]
+      }
+    },
+    "firmware": {
+      "protocol": "I2C",
+      "word": 8,
+      "bit_order": "MSB-first",
+      "address": "0x42",
+      "commands": "Write 0xA5 then 16 bytes, STOP, read two bytes after 10 us, NACK last byte",
+      "registers": "No pointer, CRC-16 CCITT-FALSE, init FFFF, poly 1021, no reflection or final xor, high byte first, read preserves result",
+      "stretch": false,
+      "arbitration": false,
+      "setup": "128 ns",
+      "hold": "55 ns",
+      "rate": "320 kHz",
+      "wait": {
+        "nominal": "180 us",
+        "tolerance": "5%"
+      }
+    },
+    "fixed": {
+      "boot": "FFFF, SDA released",
+      "drive": "open-drain",
+      "open_drain": true,
+      "clearance": "1.15 mm",
+      "budget": "8 mA",
+      "driver_high": {
+        "of": "vdd",
+        "scale": "0.89"
+      },
+      "driver_low": "350 mV",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1",
+        "offset": "40 mV"
+      },
+      "source_reserve": "12 uA",
+      "sink_reserve": "150 uA",
+      "off_state": "high-Z",
+      "off_peak": "3.3..3.5 V",
+      "off_budget": {
+        "nominal": "6.3 uA",
+        "tolerance": "4%"
+      },
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.70"
+      },
+      "receiver_low": "450 mV",
+      "pullup": {
+        "nominal": "2.2 kohm",
+        "tolerance": "1%"
+      },
+      "bus_leak": "6 uA",
+      "rise_window": "30-70"
+    },
+    "modes": [
+      {
+        "name": "Log",
+        "vdd": {
+          "nominal": "3.3 V",
+          "tolerance": "4%"
+        },
+        "temperature": "-20..45 C",
+        "capacitance": "112..128 pF"
+      },
+      {
+        "name": "Archive",
+        "vdd": "3.10..3.20 V",
+        "temperature": "50..78 C",
+        "capacitance": "133..140 pF"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "CB16J",
+      "applies": [
+        "CheckBay-C16J-L4-S2-L825"
+      ],
+      "revision": "3.1",
+      "date": "2026-03-04",
+      "source": "fixture:checkbay/CB16J/3.1",
+      "kind": "datasheet",
+      "status": "validated",
+      "rows": [
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "SDA",
+            "2": "GND",
+            "3": "SCL",
+            "4": "VDD"
+          },
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Top view, pads 1–4",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "LGA-4/1.00-CC",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "L4 land set",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "height_max",
+          "grade": "max",
+          "value": "0.98 mm",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Seated height including tolerance",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "3 V",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Operating rail",
+            "column": "MIN",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Operating rail",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-25 C",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Ambient",
+            "column": "MIN",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Ambient",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "icc_max",
+          "grade": "max",
+          "value": "7 mA",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Peak current including start, computation, bus traffic and transitions",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "boot",
+          "grade": "statement",
+          "value": "FFFF, SDA released",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Power-up result and bus state",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Pullups follow VDD while powered. The host waits with SDA and SCL released."
+            ]
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "150 us",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Valid supply to accessible port",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Applies to every allowed ramp."
+            ]
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "open-drain",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA output, SCL input only",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "open_drain",
+          "grade": "statement",
+          "value": true,
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Passive pullups required",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.70"
+          },
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "High on each signal",
+            "column": "MIN",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.30"
+          },
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Low on each signal",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "150 mV"
+          },
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Peak on either input",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Signals at or above ground."
+            ]
+          }
+        },
+        {
+          "key": "iih_max",
+          "grade": "max",
+          "value": "2 uA",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "High leakage per released pin, magnitude",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "iil_max",
+          "grade": "max",
+          "value": "2 uA",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Low leakage per input, magnitude",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vol",
+          "grade": "max",
+          "value": "400 mV",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA low",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Guaranteed over all sink loads from zero through 3 mA."
+            ]
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "3 mA",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA sink load covered by VOL",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "200 pF",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Each line with all attached pads and traces",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "rise_max",
+          "grade": "max",
+          "value": "300 ns",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Each line rising between 30 and 70 percent of VDD",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Single passive segment, no accelerator."
+            ]
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "85 ns",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA valid before SCL rises",
+            "column": "MIN",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "25 ns",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA stable after SCL falls",
+            "column": "MIN",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "I2C",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Byte framing with ninth acknowledge clock",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "400 kHz",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "SCL frequency",
+            "column": "MAX",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "stretch",
+          "grade": "statement",
+          "value": false,
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Clock extension absent",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "arbitration",
+          "grade": "statement",
+          "value": false,
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Single controller only",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": 8,
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Data bits before ACK",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Bit order",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "address",
+          "grade": "statement",
+          "value": "0x42",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Fixed seven-bit target address",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "commands",
+          "grade": "statement",
+          "value": "Write 0xA5 then 16 bytes, STOP, read two bytes after 10 us, NACK last byte",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Only permitted exchange",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Result valid by 10 µs after STOP. The next complete write starts a fresh calculation."
+            ]
+          }
+        },
+        {
+          "key": "registers",
+          "grade": "statement",
+          "value": "No pointer, CRC-16 CCITT-FALSE, init FFFF, poly 1021, no reflection or final xor, high byte first, read preserves result",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Result and side effects",
+            "column": "STATEMENT",
+            "header": "C16J L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "No status flags, sideband signals, other registers or implicit state changes."
+            ]
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 4,
+            "table": "C4 · Off state",
+            "row": "Both bus pins",
+            "column": "STATEMENT",
+            "header": "VDD at 0 V, each signal from ground through 3.6 V, together or separately, −25 to 85 °C.",
+            "notes": []
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 4,
+            "table": "C4 · Off state",
+            "row": "Bus pin peak",
+            "column": "MAX",
+            "header": "VDD at 0 V, each signal from ground through 3.6 V, together or separately, −25 to 85 °C.",
+            "notes": []
+          }
+        },
+        {
+          "key": "ioff_max",
+          "grade": "max",
+          "value": "4 uA",
+          "cite": {
+            "page": 4,
+            "table": "C4 · Off state",
+            "row": "Leakage magnitude per pin",
+            "column": "MAX",
+            "header": "VDD at 0 V, each signal from ground through 3.6 V, together or separately, −25 to 85 °C.",
+            "notes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "CB16K",
+      "applies": [
+        "CheckBay-C16K-L4-S2-L825"
+      ],
+      "revision": "3.1",
+      "date": "2026-03-04",
+      "source": "fixture:checkbay/CB16K/3.1",
+      "kind": "datasheet",
+      "status": "validated",
+      "rows": [
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "SDA",
+            "2": "GND",
+            "3": "SCL",
+            "4": "VDD"
+          },
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Top view, pads 1–4",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "LGA-4/1.00-CC",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "L4 land set",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "height_max",
+          "grade": "max",
+          "value": "0.98 mm",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Seated height including tolerance",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "3 V",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Operating rail",
+            "column": "MIN",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Operating rail",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-25 C",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Ambient",
+            "column": "MIN",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Ambient",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "icc_max",
+          "grade": "max",
+          "value": "7 mA",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Peak current including start, computation, bus traffic and transitions",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "boot",
+          "grade": "statement",
+          "value": "FFFF, SDA released",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Power-up result and bus state",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Pullups follow VDD while powered. The host waits with SDA and SCL released."
+            ]
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "150 us",
+          "cite": {
+            "page": 1,
+            "table": "C1 · Assembly and power",
+            "row": "Valid supply to accessible port",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Applies to every allowed ramp."
+            ]
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "open-drain",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA output, SCL input only",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "open_drain",
+          "grade": "statement",
+          "value": true,
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Passive pullups required",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.70"
+          },
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "High on each signal",
+            "column": "MIN",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.30"
+          },
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Low on each signal",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "150 mV"
+          },
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Peak on either input",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Signals at or above ground."
+            ]
+          }
+        },
+        {
+          "key": "iih_max",
+          "grade": "max",
+          "value": "2 uA",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "High leakage per released pin, magnitude",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "iil_max",
+          "grade": "max",
+          "value": "2 uA",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Low leakage per input, magnitude",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vol",
+          "grade": "max",
+          "value": "400 mV",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA low",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Guaranteed over all sink loads from zero through 3 mA."
+            ]
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "3 mA",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA sink load covered by VOL",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "200 pF",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Each line with all attached pads and traces",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "rise_max",
+          "grade": "max",
+          "value": "300 ns",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "Each line rising between 30 and 70 percent of VDD",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Single passive segment, no accelerator."
+            ]
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "108 ns",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA valid before SCL rises",
+            "column": "MIN",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "40 ns",
+          "cite": {
+            "page": 2,
+            "table": "C2 · Passive bus requirements",
+            "row": "SDA stable after SCL falls",
+            "column": "MIN",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "I2C",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Byte framing with ninth acknowledge clock",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "400 kHz",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "SCL frequency",
+            "column": "MAX",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "stretch",
+          "grade": "statement",
+          "value": false,
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Clock extension absent",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "arbitration",
+          "grade": "statement",
+          "value": false,
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Single controller only",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": 8,
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Data bits before ACK",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Bit order",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "address",
+          "grade": "statement",
+          "value": "0x42",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Fixed seven-bit target address",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": []
+          }
+        },
+        {
+          "key": "commands",
+          "grade": "statement",
+          "value": "Write 0xA5 then 16 bytes, STOP, read two bytes after 10 us, NACK last byte",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Only permitted exchange",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "Result valid by 10 µs after STOP. The next complete write starts a fresh calculation."
+            ]
+          }
+        },
+        {
+          "key": "registers",
+          "grade": "statement",
+          "value": "No pointer, CRC-16 CCITT-FALSE, init FFFF, poly 1021, no reflection or final xor, high byte first, read preserves result",
+          "cite": {
+            "page": 3,
+            "table": "C3 · Single-controller operation",
+            "row": "Result and side effects",
+            "column": "STATEMENT",
+            "header": "C16K L4 stepping 2, lot L825. Every combination of VDD from 3.0 through 3.6 V and ambient from −25 through 85 °C unless specified.",
+            "notes": [
+              "No status flags, sideband signals, other registers or implicit state changes."
+            ]
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 4,
+            "table": "C4 · Off state",
+            "row": "Both bus pins",
+            "column": "STATEMENT",
+            "header": "VDD at 0 V, each signal from ground through 3.6 V, together or separately, −25 to 85 °C.",
+            "notes": []
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 4,
+            "table": "C4 · Off state",
+            "row": "Bus pin peak",
+            "column": "MAX",
+            "header": "VDD at 0 V, each signal from ground through 3.6 V, together or separately, −25 to 85 °C.",
+            "notes": []
+          }
+        },
+        {
+          "key": "ioff_max",
+          "grade": "max",
+          "value": "6 uA",
+          "cite": {
+            "page": 4,
+            "table": "C4 · Off state",
+            "row": "Leakage magnitude per pin",
+            "column": "MAX",
+            "header": "VDD at 0 V, each signal from ground through 3.6 V, together or separately, −25 to 85 °C.",
+            "notes": []
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

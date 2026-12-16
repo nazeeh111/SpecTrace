@@ -1,0 +1,1321 @@
+{
+  "format": "spectrace/1",
+  "id": "cf-05",
+  "title": "Clock on the warm-resume board",
+  "incumbent": "Maxim Integrated DS1307ZN+",
+  "candidate": "Maxim Integrated DS1338Z-33+",
+  "privacy": "public",
+  "board": {
+    "profile": "i2c",
+    "ref": "U12",
+    "footprint": "SO-8/150-mil",
+    "connections": {
+      "1": {
+        "role": "X1",
+        "net": "XT_A",
+        "peers": [
+          "Y1.1"
+        ]
+      },
+      "2": {
+        "role": "X2",
+        "net": "XT_B",
+        "peers": [
+          "Y1.2"
+        ]
+      },
+      "3": {
+        "role": "VBAT",
+        "net": "BACKUP_3V",
+        "peers": [
+          "BT1.1"
+        ]
+      },
+      "4": {
+        "role": "GND",
+        "net": "0V",
+        "peers": [
+          "BT1.2",
+          "U2.9",
+          "C12.2"
+        ]
+      },
+      "5": {
+        "role": "SDA",
+        "net": "TIME_DATA",
+        "peers": [
+          "U2.5",
+          "R13.1"
+        ]
+      },
+      "6": {
+        "role": "SCL",
+        "net": "TIME_CLOCK",
+        "peers": [
+          "U2.6",
+          "R14.1"
+        ]
+      },
+      "7": {
+        "role": "SQW/OUT",
+        "net": "RTC_MON",
+        "peers": [
+          "R15.1",
+          "TP1.1"
+        ]
+      },
+      "8": {
+        "role": "VCC",
+        "net": "RTC_VCC",
+        "peers": [
+          "U7.4",
+          "C12.1"
+        ]
+      }
+    },
+    "firmware": {
+      "protocol": "I2C",
+      "address": "0x68",
+      "word": 8,
+      "bit_order": "MSB-first",
+      "commands": "Set pointer 00h, repeated START, read seven bytes, NACK last byte, STOP",
+      "registers": "00h to 06h BCD calendar, 24-hour mode, CH clear, sequential read only",
+      "setup": "400 ns",
+      "hold": "400 ns",
+      "stretch": false,
+      "arbitration": false,
+      "rate": "100 kHz",
+      "wait": {
+        "nominal": "2.05 ms",
+        "tolerance": "3%"
+      }
+    },
+    "fixed": {
+      "boot": "battery-backed resume with clock running",
+      "drive": "open-drain",
+      "open_drain": true,
+      "clearance": "2.1 mm",
+      "budget": "3 mA",
+      "driver_high": {
+        "of": "vdd",
+        "scale": "0.92"
+      },
+      "driver_low": "0.32 V",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "source_reserve": "8 uA",
+      "sink_reserve": "180 uA",
+      "off_state": "SDA released on backup",
+      "off_peak": "2.6 V",
+      "off_budget": "12 uA",
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.70"
+      },
+      "receiver_low": "0.65 V",
+      "pullup": {
+        "nominal": "2.7 kohm",
+        "tolerance": "1%"
+      },
+      "capacitance": "75..88 pF",
+      "bus_leak": "5 uA",
+      "rise_window": "30-70"
+    },
+    "modes": [
+      {
+        "name": "Battery resume, oscillator running, VCC step through VPF, Standard mode",
+        "vdd": {
+          "nominal": "5.0 V",
+          "tolerance": "5%"
+        },
+        "temperature": "25 C"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "DS1307-0315",
+      "applies": [
+        "Maxim Integrated DS1307ZN+"
+      ],
+      "revision": "Rev 3/15",
+      "date": "2015-03",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS1307.pdf",
+      "kind": "datasheet",
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "SO-8/150-mil",
+          "cite": {
+            "page": 1,
+            "table": "Ordering information",
+            "row": "DS1307ZN+",
+            "column": "Pin-package",
+            "header": "Eight-pin 150 mil SO, industrial grade. The + suffix designates the lead-free order code.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 1,
+            "table": "Ordering information",
+            "row": "DS1307ZN+",
+            "column": "Temperature range, min",
+            "header": "Eight-pin 150 mil SO, industrial grade. The + suffix designates the lead-free order code.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design."
+            ]
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 1,
+            "table": "Ordering information",
+            "row": "DS1307ZN+",
+            "column": "Temperature range, max",
+            "header": "Eight-pin 150 mil SO, industrial grade. The + suffix designates the lead-free order code.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design."
+            ]
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "X1",
+            "2": "X2",
+            "3": "VBAT",
+            "4": "GND",
+            "5": "SDA",
+            "6": "SCL",
+            "7": "SQW/OUT",
+            "8": "VCC"
+          },
+          "cite": {
+            "page": 6,
+            "table": "Pin description",
+            "row": "X1 through VCC",
+            "column": "Eight-pin numbers and names",
+            "header": "Eight-pin 150 mil SO, industrial grade. The + suffix designates the lead-free order code.",
+            "notes": [
+              "X1 and X2 use an external 32.768 kHz crystal with 12.5 pF load. VBAT supplies backup. SQW/OUT has its own pullup.",
+              "For oscillator placement the pin note refers to application note 58. The board contract assumes the specified crystal and layout."
+            ]
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "4.5 V",
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VCC",
+            "column": "MIN",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design.",
+              "Page 3 note 1. Voltages use GND."
+            ]
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VCC",
+            "column": "MAX",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design.",
+              "Page 3 note 1. Voltages use GND."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "2.2 V",
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design.",
+              "Page 3 note 1. Voltages use GND."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "0.8 V",
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design.",
+              "Page 3 note 1. Voltages use GND."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "300 mV"
+          },
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VIH",
+            "column": "MAX",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design.",
+              "Page 3 note 1. Voltages use GND."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "iih_max",
+          "grade": "max",
+          "value": "1 uA",
+          "cite": {
+            "page": 2,
+            "table": "DC electrical characteristics",
+            "row": "SCL input and SDA I/O leakage magnitude",
+            "column": "MAX",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design.",
+              "Page 3 note 1. Voltages use GND."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "iil_max",
+          "grade": "max",
+          "value": "1 uA",
+          "cite": {
+            "page": 2,
+            "table": "DC electrical characteristics",
+            "row": "SCL input and SDA I/O leakage magnitude",
+            "column": "MAX",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design.",
+              "Page 3 note 1. Voltages use GND."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "icc_max",
+          "grade": "max",
+          "value": "1.5 mA",
+          "cite": {
+            "page": 2,
+            "table": "DC electrical characteristics",
+            "row": "ICCA at fSCL = 100 kHz",
+            "column": "MAX",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": [
+              "Page 3 note 2. The −40 °C limits are by design.",
+              "Page 3 note 1. Voltages use GND."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "rate": {
+              "range": "100 kHz",
+              "unit": "kHz"
+            }
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "open-drain",
+          "cite": {
+            "page": 6,
+            "table": "Pin description",
+            "row": "SDA and SCL",
+            "column": "Function",
+            "header": "SDA is the bus output, SCL is an input.",
+            "notes": [
+              "External pullup on SDA."
+            ]
+          }
+        },
+        {
+          "key": "open_drain",
+          "grade": "statement",
+          "value": true,
+          "cite": {
+            "page": 6,
+            "table": "Pin description",
+            "row": "SDA and SCL",
+            "column": "Function",
+            "header": "SDA is the bus output, SCL is an input.",
+            "notes": [
+              "External pullup on SDA."
+            ]
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 6,
+            "table": "Pin description",
+            "row": "SDA and SCL",
+            "column": "Pullup voltage ceiling",
+            "header": "Both signal pullups permitted up to this level independent of VCC.",
+            "notes": [
+              "This defines only the pullup voltage envelope."
+            ]
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "100 kHz",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "fSCL",
+            "column": "MAX",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "250 ns",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "tSU:DAT",
+            "column": "MIN",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": [
+              "Notes 5 and 6. Allow 300 ns internally at the falling clock. Maximum hold applies only without clock stretching."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "0 ns",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "tHD:DAT",
+            "column": "MIN",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "rise_max",
+          "grade": "max",
+          "value": "1000 ns",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "tR, SDA and SCL",
+            "column": "MAX",
+            "header": "DS1307ZN+ industrial, −40 to 85 °C. VCC 4.5..5.5 V.",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "4.5..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "400 pF",
+          "cite": {
+            "page": 3,
+            "table": "Capacitance",
+            "row": "CB",
+            "column": "MAX",
+            "header": "TA = 25 °C only.",
+            "notes": [
+              "Note 7 counts the full line capacitance."
+            ]
+          },
+          "when": {
+            "temperature": {
+              "range": "25 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "I2C",
+          "cite": {
+            "page": 12,
+            "table": "I2C modes 1 and 2, Figures 4–5",
+            "row": "Serial transfers",
+            "column": "Description",
+            "header": "Single host, target receiver then transmitter.",
+            "notes": [
+              "The pointer increments on each data byte. The host ends the read with NACK."
+            ]
+          }
+        },
+        {
+          "key": "address",
+          "grade": "statement",
+          "value": "0x68",
+          "cite": {
+            "page": 12,
+            "table": "I2C modes 1 and 2, Figures 4–5",
+            "row": "Slave address 1101000 excluding R/W",
+            "column": "Description",
+            "header": "Single host, target receiver then transmitter.",
+            "notes": [
+              "The pointer increments on each data byte. The host ends the read with NACK."
+            ]
+          }
+        },
+        {
+          "key": "commands",
+          "grade": "statement",
+          "value": "Set pointer 00h, repeated START, read seven bytes, NACK last byte, STOP",
+          "cite": {
+            "page": 12,
+            "table": "I2C modes 1 and 2, Figures 4–5",
+            "row": "Pointer write followed by sequential read",
+            "column": "Description",
+            "header": "Single host, target receiver then transmitter.",
+            "notes": [
+              "The pointer increments on each data byte. The host ends the read with NACK."
+            ]
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": 8,
+          "cite": {
+            "page": 11,
+            "table": "I2C data transfer",
+            "row": "Both serial directions",
+            "column": "Data byte",
+            "header": "Each byte precedes an acknowledge bit.",
+            "notes": []
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 11,
+            "table": "I2C data transfer",
+            "row": "Both serial directions",
+            "column": "Data byte",
+            "header": "Each byte precedes an acknowledge bit.",
+            "notes": []
+          }
+        },
+        {
+          "key": "registers",
+          "grade": "statement",
+          "value": "00h to 06h BCD calendar, 24-hour mode, CH clear, sequential read only",
+          "cite": {
+            "page": 8,
+            "table": "Table 2",
+            "row": "00h through 06h",
+            "column": "BCD fields",
+            "header": "Previously initialized, running calendar. Only the seven date and time bytes are read.",
+            "notes": [
+              "A START captures a coherent time snapshot. There are no data writes or reads from address 07h.",
+              "Page 8. First power sets CH high. Address 07h bit 5 reads zero."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "DS1338-0415",
+      "applies": [
+        "Maxim Integrated DS1338Z-33+"
+      ],
+      "revision": "19-6019 Rev 4/15",
+      "date": "2015-04",
+      "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds1338-ds1338z.pdf",
+      "kind": "datasheet",
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "SO-8/150-mil",
+          "cite": {
+            "page": 1,
+            "table": "Ordering information",
+            "row": "DS1338Z-33+",
+            "column": "Pin-package",
+            "header": "Eight-pin 150 mil SO, industrial grade. The + suffix designates the lead-free order code.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 1,
+            "table": "Ordering information",
+            "row": "DS1338Z-33+",
+            "column": "Temperature range, min",
+            "header": "Eight-pin 150 mil SO, industrial grade. The + suffix designates the lead-free order code.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design."
+            ]
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 1,
+            "table": "Ordering information",
+            "row": "DS1338Z-33+",
+            "column": "Temperature range, max",
+            "header": "Eight-pin 150 mil SO, industrial grade. The + suffix designates the lead-free order code.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design."
+            ]
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "X1",
+            "2": "X2",
+            "3": "VBAT",
+            "4": "GND",
+            "5": "SDA",
+            "6": "SCL",
+            "7": "SQW/OUT",
+            "8": "VCC"
+          },
+          "cite": {
+            "page": 7,
+            "table": "Pin description",
+            "row": "X1 through VCC",
+            "column": "Eight-pin numbers and names",
+            "header": "Eight-pin 150 mil SO, industrial grade. The + suffix designates the lead-free order code.",
+            "notes": [
+              "X1 and X2 use an external 32.768 kHz crystal with 12.5 pF load. VBAT supplies backup. SQW/OUT has its own pullup.",
+              "For oscillator placement the pin note refers to application note 58. The board contract assumes the specified crystal and layout."
+            ]
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "3.0 V",
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VCC, DS1338-33",
+            "column": "MIN",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 2. Voltages use GND."
+            ]
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VCC, DS1338-33",
+            "column": "MAX",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 2. Voltages use GND."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.7"
+          },
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 2. Voltages use GND."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.3"
+          },
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 2. Voltages use GND."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "300 mV"
+          },
+          "cite": {
+            "page": 2,
+            "table": "Recommended DC operation",
+            "row": "VIH",
+            "column": "MAX",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 2. Voltages use GND."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "3 mA",
+          "cite": {
+            "page": 2,
+            "table": "DC electrical characteristics",
+            "row": "IOLSDA above 2 V at VOL = 0.4 V",
+            "column": "MAX",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "This current is the printed maximum for the stated VOL condition."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "open-drain",
+          "cite": {
+            "page": 7,
+            "table": "Pin description",
+            "row": "SDA and SCL",
+            "column": "Function",
+            "header": "SDA is the bus output, SCL is an input.",
+            "notes": [
+              "External pullup on SDA."
+            ]
+          }
+        },
+        {
+          "key": "open_drain",
+          "grade": "statement",
+          "value": true,
+          "cite": {
+            "page": 7,
+            "table": "Pin description",
+            "row": "SDA and SCL",
+            "column": "Function",
+            "header": "SDA is the bus output, SCL is an input.",
+            "notes": [
+              "External pullup on SDA."
+            ]
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 7,
+            "table": "Pin description",
+            "row": "SDA and SCL",
+            "column": "Pullup voltage ceiling",
+            "header": "Both signal pullups permitted up to this level independent of VCC.",
+            "notes": [
+              "This defines only the pullup voltage envelope."
+            ]
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "100 kHz",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "fSCL, Standard",
+            "column": "MAX",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V. Standard mode.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Lower endpoint 0 kHz."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Standard mode"
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "250 ns",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "tSU:DAT, Standard",
+            "column": "MIN",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V. Standard mode.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 11. Standard mode requires 250 ns even on a Fast-capable target. With stretching, data must precede clock release by 1250 ns."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Standard mode"
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "0 ns",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "tHD:DAT, Standard",
+            "column": "MIN",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V. Standard mode.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 notes 9–10. Allow 300 ns internally at a falling clock. The 0.9 µs Fast maximum applies without clock stretching."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Standard mode"
+          }
+        },
+        {
+          "key": "rise_max",
+          "grade": "max",
+          "value": "1000 ns",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "tR, Standard",
+            "column": "MAX",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V. Standard mode.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 12. CB is total pF on one line. Minimum rise is 20 + 0.1 CB ns."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Standard mode"
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "400 kHz",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "fSCL, Fast",
+            "column": "MAX",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V. Fast mode.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Lower endpoint 100 kHz."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Fast mode"
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "100 ns",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "tSU:DAT, Fast",
+            "column": "MIN",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V. Fast mode.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 11. Standard mode requires 250 ns even on a Fast-capable target. With stretching, data must precede clock release by 1250 ns."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Fast mode"
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "0 ns",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "tHD:DAT, Fast",
+            "column": "MIN",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V. Fast mode.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 notes 9–10. Allow 300 ns internally at a falling clock. The 0.9 µs Fast maximum applies without clock stretching."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Fast mode"
+          }
+        },
+        {
+          "key": "rise_max",
+          "grade": "max",
+          "value": "300 ns",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "tR, Fast",
+            "column": "MAX",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V. Fast mode.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 12. CB is total pF on one line. Minimum rise is 20 + 0.1 CB ns."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Fast mode"
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "400 pF",
+          "cite": {
+            "page": 3,
+            "table": "AC electrical characteristics",
+            "row": "CB",
+            "column": "MAX",
+            "header": "DS1338Z-33+ industrial, −40 to 85 °C. VCC 3..5.5 V.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 12 counts all capacitance per line."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            }
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "2 ms",
+          "cite": {
+            "page": 4,
+            "table": "Power-up and power-down, Figure 1",
+            "row": "tREC",
+            "column": "MAX",
+            "header": "−40 to 85 °C, recovery from a rising VCC threshold with the oscillator running.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 15. Delay applies only with the oscillator enabled and running. A stopped oscillator has no such recovery delay.",
+              "The power-control section on page 8 places the access interval after VCC passes VPF. The falling crossing must take at least 300 µs."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Standard mode"
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "2 ms",
+          "cite": {
+            "page": 4,
+            "table": "Power-up and power-down, Figure 1",
+            "row": "tREC",
+            "column": "MAX",
+            "header": "−40 to 85 °C, recovery from a rising VCC threshold with the oscillator running.",
+            "notes": [
+              "Page 4 note 1. The −40 °C limits are by design.",
+              "Page 4 note 15. Delay applies only with the oscillator enabled and running. A stopped oscillator has no such recovery delay.",
+              "The power-control section on page 8 places the access interval after VCC passes VPF. The falling crossing must take at least 300 µs."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3..5.5 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "name": "Battery resume, oscillator running, VCC step through VPF, Fast mode"
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "I2C",
+          "cite": {
+            "page": 13,
+            "table": "I2C modes 1 and 2, Figures 6–8 on page 14",
+            "row": "Serial transfers",
+            "column": "Description",
+            "header": "Single host, target receiver then transmitter.",
+            "notes": [
+              "The pointer increments on each data byte. The host ends the read with NACK."
+            ]
+          }
+        },
+        {
+          "key": "address",
+          "grade": "statement",
+          "value": "0x68",
+          "cite": {
+            "page": 13,
+            "table": "I2C modes 1 and 2, Figures 6–8 on page 14",
+            "row": "Slave address 1101000 excluding R/W",
+            "column": "Description",
+            "header": "Single host, target receiver then transmitter.",
+            "notes": [
+              "The pointer increments on each data byte. The host ends the read with NACK."
+            ]
+          }
+        },
+        {
+          "key": "commands",
+          "grade": "statement",
+          "value": "Set pointer 00h, repeated START, read seven bytes, NACK last byte, STOP",
+          "cite": {
+            "page": 13,
+            "table": "I2C modes 1 and 2, Figures 6–8 on page 14",
+            "row": "Pointer write followed by sequential read",
+            "column": "Description",
+            "header": "Single host, target receiver then transmitter.",
+            "notes": [
+              "The pointer increments on each data byte. The host ends the read with NACK."
+            ]
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": 8,
+          "cite": {
+            "page": 13,
+            "table": "I2C data transfer",
+            "row": "Both serial directions",
+            "column": "Data byte",
+            "header": "Each byte precedes an acknowledge bit.",
+            "notes": []
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 13,
+            "table": "I2C data transfer",
+            "row": "Both serial directions",
+            "column": "Data byte",
+            "header": "Each byte precedes an acknowledge bit.",
+            "notes": []
+          }
+        },
+        {
+          "key": "registers",
+          "grade": "statement",
+          "value": "00h to 06h BCD calendar, 24-hour mode, CH clear, sequential read only",
+          "cite": {
+            "page": 10,
+            "table": "Table 3",
+            "row": "00h through 06h",
+            "column": "BCD fields",
+            "header": "Previously initialized, running calendar. Only the seven date and time bytes are read.",
+            "notes": [
+              "A START captures a coherent time snapshot. There are no data writes or reads from address 07h.",
+              "Pages 8–11. First power sets CH low. Address 07h bit 5 carries the oscillator stop flag."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

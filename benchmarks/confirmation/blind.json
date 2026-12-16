@@ -1,0 +1,164 @@
+[
+  {
+    "id": "cf-01",
+    "status": "supported",
+    "key": "vih",
+    "ref": "TC16B#9",
+    "margin": "0.005",
+    "unit": "V",
+    "reason": "T2 p. 2, driven inputs MIN. The shared rail leaves (0.74 − 0.70) × VDD − 0.115 V. The least headroom occurs at 3.0 V in Bench. Cabinet starts at 3.4 V."
+  },
+  {
+    "id": "cf-02",
+    "status": "failed",
+    "key": "delay_max",
+    "ref": "SCES592I#24",
+    "margin": "-0.002",
+    "unit": "ns",
+    "reason": "§6.10 p. 10, CLK to Q MAX 5 ns over −40 to 85 °C and 3.0–3.6 V at 15 pF. Figure 3 conditions match. The minimum budget is 5.1 × 0.98 = 4.998 ns."
+  },
+  {
+    "id": "cf-03",
+    "status": "failed",
+    "key": "vdd_min",
+    "ref": "DS1307-0315#5",
+    "margin": "-0.035",
+    "unit": "V",
+    "reason": "Recommended VCC MIN on p. 2 is 4.5 V for DS1307ZN+. The rail reaches 4.75 × 0.94 = 4.465 V at 25 °C."
+  },
+  {
+    "id": "cf-04",
+    "status": "supported",
+    "key": "setup_min",
+    "ref": "CB16K#22",
+    "margin": "0",
+    "unit": "ns",
+    "reason": "C2 p. 2, SDA before rising SCL MIN. Worst setup is 120 × 0.90 = 108 ns in both modes. The inclusive 108 ns limit is met exactly."
+  },
+  {
+    "id": "cf-05",
+    "status": "failed",
+    "key": "startup_max",
+    "ref": "DS1338-0415#23",
+    "margin": "-11500",
+    "unit": "ns",
+    "reason": "Page 4 tREC MAX, note 15 and p. 8. The oscillator runs on backup and the Standard-mode wait starts at the rising VPF crossing. The earliest access is 2.05 × 0.97 = 1.9885 ms against 2 ms."
+  },
+  {
+    "id": "cf-06",
+    "status": "failed",
+    "key": "config_words",
+    "ref": "TC16C#34",
+    "margin": null,
+    "unit": null,
+    "reason": "T3 p. 3 requires 0x7002 for rising events. The unchanged 0x7001 selects falling events even though the frame format matches."
+  },
+  {
+    "id": "cf-07",
+    "status": "failed",
+    "key": "vih",
+    "ref": "SCES220V#8",
+    "margin": "-0.055",
+    "unit": "V",
+    "reason": "§5.3 p. 5, VIH MIN 1.7 V across the 2.3–2.7 V supply band. At the 2.35 V low corner, the adapter guarantees 0.70 × 2.35 = 1.645 V."
+  },
+  {
+    "id": "cf-08",
+    "status": "conflicting",
+    "key": "address",
+    "ref": "CB16L-M1#1",
+    "margin": null,
+    "unit": null,
+    "reason": "CB16L#30 (C3 p. 3) gives 0x42. M1 p. 1 gives 0x43 on every startup for the same C16L stepping and lot. Both apply and neither supersedes the other. Firmware uses 0x42."
+  },
+  {
+    "id": "cf-09",
+    "status": "supported",
+    "key": "delay_max",
+    "ref": "TC16E-N2#1",
+    "margin": "0.09",
+    "unit": "ns",
+    "reason": "N2 p. 1 replaces TC16E#20, including release through 32 pF and 3 mA. Both modes fit. The minimum budget is 27 × 0.97 = 26.19 ns against the revised 26.1 ns MAX."
+  },
+  {
+    "id": "cf-10",
+    "status": "unknown",
+    "key": "icc_max",
+    "ref": null,
+    "margin": null,
+    "unit": null,
+    "reason": "The DS1338 extract has no active-current maximum for 4.75–5.25 V at 100 kHz. The original p. 2 ICCA points use 400 kHz per p. 4 note 5. A 3 mA budget and a valid 4 ms wait leave this duty open."
+  },
+  {
+    "id": "cf-11",
+    "status": "failed",
+    "key": "voh",
+    "ref": "SCES592I#18",
+    "margin": "-0.025",
+    "unit": "V",
+    "reason": "§6.6 p. 7, VOH MIN at exactly 3 V and IOH = −4 mA is 2.55 V across −40 to 85 °C. The receiver can require 2.5 × 1.03 = 2.575 V."
+  },
+  {
+    "id": "cf-12",
+    "status": "unknown",
+    "key": "startup_max",
+    "ref": "TC16D#37",
+    "margin": null,
+    "unit": null,
+    "reason": "T4 p. 4 limits the 210 µs MAX to 3.0–3.3 V inclusive. Cabinet spans 3.29–3.32 V. The 260 µs wait has no guaranteed ready time above 3.30 V."
+  },
+  {
+    "id": "cf-13",
+    "status": "failed",
+    "key": "rate_max",
+    "ref": "DS1307-0315#16",
+    "margin": "-1.505",
+    "unit": "kHz",
+    "reason": "AC table p. 3, fSCL MAX 100 kHz at 4.5–5.5 V. The retained Fast-mode clock reaches 101 × 1.005 = 101.505 kHz. Even its low end exceeds 100 kHz."
+  },
+  {
+    "id": "cf-14",
+    "status": "supported",
+    "key": "ioff_max",
+    "ref": "CB16K#35",
+    "margin": "0.000048",
+    "unit": "mA",
+    "reason": "C4 p. 4 covers both exposed pins at VDD = 0 up to 3.6 V. Peak exposure is 3.5 V. The per-pin allowance is 6.3 × 0.96 = 6.048 µA against 6 µA MAX."
+  },
+  {
+    "id": "cf-15",
+    "status": "unknown",
+    "key": "delay_max",
+    "ref": "SCES592I#24",
+    "margin": null,
+    "unit": null,
+    "reason": "§6.10 p. 10 and Figure 3 specify 15 pF including fixture and probe. The connector raises the load to 16 pF. No applicable CLK to Q maximum at that load can establish the 7 ns budget."
+  },
+  {
+    "id": "cf-16",
+    "status": "supported",
+    "key": "sck_low_min",
+    "ref": "TC16B#24",
+    "margin": "0",
+    "unit": "ns",
+    "reason": "T3 p. 3, SCK low MIN. The 60 ns low meets 60 ns exactly. The 65 ns high exceeds 54 ns and the 125 ns period agrees with 8 MHz."
+  },
+  {
+    "id": "cf-17",
+    "status": "failed",
+    "key": "icc_max",
+    "ref": "DS1307-0315#12",
+    "margin": "-0.0104",
+    "unit": "mA",
+    "reason": "DC table p. 2, ICCA MAX 1.5 mA at 100 kHz over 4.5–5.5 V. The available 1.52 × 0.98 = 1.4896 mA falls short at the budget minimum."
+  },
+  {
+    "id": "cf-18",
+    "status": "failed",
+    "key": "hold_min",
+    "ref": "CB16M-E7#1",
+    "margin": "-0.84",
+    "unit": "ns",
+    "reason": "E7 p. 1 replaces CB16M#23 for every C3 transfer. The shortest hold after SCL falls is 48 × 0.92 = 44.16 ns against the corrected 45 ns MIN."
+  }
+]

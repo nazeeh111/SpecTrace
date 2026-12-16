@@ -1,0 +1,845 @@
+{
+  "format": "spectrace/1",
+  "id": "cf-02",
+  "title": "Status capture with a synchronizer clock",
+  "incumbent": "Texas Instruments SN74LVC1G79DBVR",
+  "candidate": "Texas Instruments SN74AUP1G79DBVR",
+  "privacy": "public",
+  "board": {
+    "profile": "logic",
+    "ref": "U17",
+    "footprint": "TI-DBV-5/SOT-23",
+    "connections": {
+      "1": {
+        "role": "D",
+        "net": "FLAG",
+        "peers": [
+          "U4.12"
+        ]
+      },
+      "2": {
+        "role": "CLK",
+        "net": "STROBE",
+        "peers": [
+          "U4.13"
+        ]
+      },
+      "3": {
+        "role": "GND",
+        "net": "0V",
+        "peers": [
+          "U4.3",
+          "C17.2"
+        ]
+      },
+      "4": {
+        "role": "Q",
+        "net": "FLAG_SYNC",
+        "peers": [
+          "U6.7"
+        ]
+      },
+      "5": {
+        "role": "VCC",
+        "net": "VLOG",
+        "peers": [
+          "C17.1",
+          "U2.3"
+        ]
+      }
+    },
+    "firmware": {
+      "protocol": "positive-edge clock",
+      "function": "D flip-flop",
+      "enable": "no enable pin",
+      "polarity": "noninverting",
+      "rate": "2 MHz",
+      "wait": "100 us"
+    },
+    "fixed": {
+      "drive": "push-pull",
+      "boot": "Q ignored until a valid rising edge",
+      "clearance": "1.6 mm",
+      "budget": "40 mA",
+      "source_reserve": "250 uA",
+      "sink_reserve": "250 uA",
+      "driver_high": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "driver_low": "0 V",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1"
+      },
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.7"
+      },
+      "receiver_low": "0.6 V",
+      "load_high": "3.5 uA",
+      "load_low": "0 uA",
+      "capacitance": "15 pF",
+      "delay_budget": {
+        "nominal": "5.1 ns",
+        "tolerance": "2%"
+      },
+      "off_state": "high-Z",
+      "off_peak": "3.5 V",
+      "off_budget": "15 uA"
+    },
+    "modes": [
+      {
+        "name": "Clocked capture, 50 ohm source, 3 ns edges, VDD swing, half-rail crossings, 1 Mohm load",
+        "vdd": {
+          "nominal": "3.3 V",
+          "tolerance": "4%"
+        },
+        "temperature": "-20..80 C"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "SCES220V",
+      "applies": [
+        "Texas Instruments SN74LVC1G79DBVR"
+      ],
+      "revision": "SCES220V",
+      "date": "2026-08",
+      "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g79.pdf",
+      "kind": "datasheet",
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "TI-DBV-5/SOT-23",
+          "cite": {
+            "page": 1,
+            "table": "Package option addendum",
+            "row": "SN74LVC1G79DBVR",
+            "column": "Package and pins",
+            "header": "15 Jul 2026, addendum page 1, PDF page 17. Production tape and reel.",
+            "notes": [
+              "DBV, five leads. The addendum date is independent of the electrical revision."
+            ]
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "D",
+            "2": "CLK",
+            "3": "GND",
+            "4": "Q",
+            "5": "VCC"
+          },
+          "cite": {
+            "page": 3,
+            "table": "§4, pin functions",
+            "row": "D, CLK, GND, Q, VCC",
+            "column": "DBV",
+            "header": "Top view of the DBV package.",
+            "notes": [
+              "D and CLK are inputs. Q is the noninverted output."
+            ]
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "1.65 V",
+          "cite": {
+            "page": 5,
+            "table": "§5.3 · Recommended operation",
+            "row": "VCC, operating",
+            "column": "MIN",
+            "header": "Free-air operation, −40 to 125 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 5,
+            "table": "§5.3 · Recommended operation",
+            "row": "VCC, operating",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 125 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 5,
+            "table": "§5.3 · Recommended operation",
+            "row": "TA",
+            "column": "MIN",
+            "header": "Free-air operation, −40 to 125 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "125 C",
+          "cite": {
+            "page": 5,
+            "table": "§5.3 · Recommended operation",
+            "row": "TA",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 125 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": "5.5 V",
+          "cite": {
+            "page": 5,
+            "table": "§5.3 · Recommended operation",
+            "row": "VI",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 125 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "1.7 V",
+          "cite": {
+            "page": 5,
+            "table": "§5.3 · Recommended operation",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "Free-air operation, −40 to 125 °C. VCC 2.3..2.7 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..2.7 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "0.7 V",
+          "cite": {
+            "page": 5,
+            "table": "§5.3 · Recommended operation",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 125 °C. VCC 2.3..2.7 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..2.7 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "2.0 V",
+          "cite": {
+            "page": 5,
+            "table": "§5.3 · Recommended operation",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "Free-air operation, −40 to 125 °C. VCC 3.0..3.6 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3.0..3.6 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "0.8 V",
+          "cite": {
+            "page": 5,
+            "table": "§5.3 · Recommended operation",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 125 °C. VCC 3.0..3.6 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3.0..3.6 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "push-pull",
+          "cite": {
+            "page": 11,
+            "table": "§7.3.1",
+            "row": "CMOS output",
+            "column": "Description",
+            "header": "Powered operation of Q.",
+            "notes": []
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 12,
+            "table": "§7.3.4",
+            "row": "Ioff isolation",
+            "column": "Description",
+            "header": "VCC at 0 V, input and output pins.",
+            "notes": []
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "positive-edge clock",
+          "cite": {
+            "page": 12,
+            "table": "§7.4, Table 7-1",
+            "row": "Rising CLK with D high or low",
+            "column": "CLK, D and Y",
+            "header": "A valid clock edge follows data setup and precedes the required hold interval.",
+            "notes": [
+              "The output column uses Y. The pin table on page 3 and §7.1 identify the output as Q."
+            ]
+          }
+        },
+        {
+          "key": "function",
+          "grade": "statement",
+          "value": "D flip-flop",
+          "cite": {
+            "page": 12,
+            "table": "§7.4, Table 7-1",
+            "row": "Rising CLK with D high or low",
+            "column": "CLK, D and Y",
+            "header": "A valid clock edge follows data setup and precedes the required hold interval.",
+            "notes": [
+              "The output column uses Y. The pin table on page 3 and §7.1 identify the output as Q."
+            ]
+          }
+        },
+        {
+          "key": "polarity",
+          "grade": "statement",
+          "value": "noninverting",
+          "cite": {
+            "page": 12,
+            "table": "§7.4, Table 7-1",
+            "row": "Rising CLK with D high or low",
+            "column": "CLK, D and Y",
+            "header": "A valid clock edge follows data setup and precedes the required hold interval.",
+            "notes": [
+              "The output column uses Y. The pin table on page 3 and §7.1 identify the output as Q."
+            ]
+          }
+        },
+        {
+          "key": "enable",
+          "grade": "statement",
+          "value": "no enable pin",
+          "cite": {
+            "page": 3,
+            "table": "§4, pin functions",
+            "row": "Complete DBV pin list",
+            "column": "Name and DBV",
+            "header": "Five pins. D and CLK are the only control or data inputs.",
+            "notes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "SCES592I",
+      "applies": [
+        "Texas Instruments SN74AUP1G79DBVR"
+      ],
+      "revision": "SCES592I",
+      "date": "2017-09",
+      "source": "https://www.ti.com/lit/ds/sces592i/sces592i.pdf",
+      "kind": "datasheet",
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "TI-DBV-5/SOT-23",
+          "cite": {
+            "page": 1,
+            "table": "Package option addendum",
+            "row": "SN74AUP1G79DBVR",
+            "column": "Package and pins",
+            "header": "7 Oct 2025, addendum page 1, PDF page 21. Production tape and reel.",
+            "notes": [
+              "DBV, five leads. The addendum date is independent of the electrical revision."
+            ]
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "D",
+            "2": "CLK",
+            "3": "GND",
+            "4": "Q",
+            "5": "VCC"
+          },
+          "cite": {
+            "page": 3,
+            "table": "§5, pin functions",
+            "row": "D, CLK, GND, Q, VCC",
+            "column": "DBV",
+            "header": "Top view of the DBV package.",
+            "notes": [
+              "D and CLK are inputs. Q is the noninverted output."
+            ]
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "0.8 V",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "VCC, operating",
+            "column": "MIN",
+            "header": "Free-air operation, −40 to 85 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "VCC, operating",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 85 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-40 C",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "TA",
+            "column": "MIN",
+            "header": "Free-air operation, −40 to 85 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "85 C",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "TA",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 85 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "VI",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 85 °C.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "1.6 V",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "Free-air operation, −40 to 85 °C. VCC 2.3..2.7 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..2.7 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "0.7 V",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 85 °C. VCC 2.3..2.7 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "2.3..2.7 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": "2.0 V",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "VIH",
+            "column": "MIN",
+            "header": "Free-air operation, −40 to 85 °C. VCC 3.0..3.6 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3.0..3.6 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": "0.9 V",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "VIL",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 85 °C. VCC 3.0..3.6 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3.0..3.6 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "push-pull",
+          "cite": {
+            "page": 15,
+            "table": "§8.3.1",
+            "row": "CMOS output",
+            "column": "Description",
+            "header": "Powered operation of Q.",
+            "notes": []
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 16,
+            "table": "§8.3.4",
+            "row": "Ioff isolation",
+            "column": "Description",
+            "header": "VCC at 0 V, input and output pins.",
+            "notes": []
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "positive-edge clock",
+          "cite": {
+            "page": 16,
+            "table": "§8.4, Table 1",
+            "row": "Rising CLK with D high or low",
+            "column": "CLK, D and Q",
+            "header": "A valid clock edge follows data setup and precedes the required hold interval.",
+            "notes": []
+          }
+        },
+        {
+          "key": "function",
+          "grade": "statement",
+          "value": "D flip-flop",
+          "cite": {
+            "page": 16,
+            "table": "§8.4, Table 1",
+            "row": "Rising CLK with D high or low",
+            "column": "CLK, D and Q",
+            "header": "A valid clock edge follows data setup and precedes the required hold interval.",
+            "notes": []
+          }
+        },
+        {
+          "key": "polarity",
+          "grade": "statement",
+          "value": "noninverting",
+          "cite": {
+            "page": 16,
+            "table": "§8.4, Table 1",
+            "row": "Rising CLK with D high or low",
+            "column": "CLK, D and Q",
+            "header": "A valid clock edge follows data setup and precedes the required hold interval.",
+            "notes": []
+          }
+        },
+        {
+          "key": "enable",
+          "grade": "statement",
+          "value": "no enable pin",
+          "cite": {
+            "page": 3,
+            "table": "§5, pin functions",
+            "row": "Complete DBV pin list",
+            "column": "Name and DBV",
+            "header": "Five pins. D and CLK are the only control or data inputs.",
+            "notes": []
+          }
+        },
+        {
+          "key": "voh",
+          "grade": "min",
+          "value": "2.55 V",
+          "cite": {
+            "page": 7,
+            "table": "§6.6 · Electrical characteristics",
+            "row": "VOH, −4 mA",
+            "column": "MIN",
+            "header": "TA −40 to 85 °C, VCC = 3.0 V. IOH = −4 mA for VOH and IOL = 4 mA for VOL.",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "3 V",
+              "unit": "V"
+            },
+            "load_high": {
+              "range": "4 mA",
+              "unit": "mA"
+            }
+          }
+        },
+        {
+          "key": "vol",
+          "grade": "max",
+          "value": "0.45 V",
+          "cite": {
+            "page": 7,
+            "table": "§6.6 · Electrical characteristics",
+            "row": "VOL, 4 mA",
+            "column": "MAX",
+            "header": "TA −40 to 85 °C, VCC = 3.0 V. IOH = −4 mA for VOH and IOL = 4 mA for VOL.",
+            "notes": []
+          },
+          "when": {
+            "vdd": {
+              "range": "3 V",
+              "unit": "V"
+            },
+            "load_low": {
+              "range": "4 mA",
+              "unit": "mA"
+            }
+          }
+        },
+        {
+          "key": "ioh_test",
+          "grade": "max",
+          "value": "4 mA",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "IOH magnitude",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 85 °C. VCC exactly 3 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here.",
+              "Source current is printed as −4 mA."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "4 mA",
+          "cite": {
+            "page": 5,
+            "table": "§6.3 · Recommended operation",
+            "row": "IOL",
+            "column": "MAX",
+            "header": "Free-air operation, −40 to 85 °C. VCC exactly 3 V.",
+            "notes": [
+              "Note 1 requires an unused input to be tied to a rail. Both are driven here."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "ioff_max",
+          "grade": "max",
+          "value": "0.6 uA",
+          "cite": {
+            "page": 7,
+            "table": "§6.6 · Electrical characteristics",
+            "row": "Ioff",
+            "column": "MAX",
+            "header": "TA −40 to 85 °C. VCC = 0 V, exposed input or output at 0 to 3.6 V.",
+            "notes": [
+              "Steady zero supply. The separate ΔIoff row concerns the transition to 0.2 V."
+            ]
+          },
+          "when": {
+            "off_peak": {
+              "range": "0..3.6 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "260 MHz",
+          "cite": {
+            "page": 8,
+            "table": "§6.7 · Timing",
+            "row": "fclock",
+            "column": "MAX",
+            "header": "VCC = 3.3 V ±0.3 V and TA −40 to 85 °C, Figure 3.",
+            "notes": [
+              "Note 1 concerns only the typical column. Valid clock pulses need at least 1.9 ns per level."
+            ]
+          },
+          "when": {
+            "vdd": {
+              "range": "3.0..3.6 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "key": "delay_max",
+          "grade": "max",
+          "value": "5 ns",
+          "cite": {
+            "page": 10,
+            "table": "§6.10 · Switching at CL = 15 pF",
+            "row": "tpd, full-temperature line",
+            "column": "MAX",
+            "header": "CLK to Q, 3.3 V ±0.3 V, TA −40 to 85 °C, exact 15 pF load.",
+            "notes": [
+              "Page 13, Figure 3 A–E. Load includes fixture and probe. Pulses are at most 10 MHz from 50 ohm with 3 ns edges. The load is 1 Mohm and thresholds are VCC/2.",
+              "One output transition per observation. Both transition directions use tpd. Page 14, Figure 4 concerns enable timing only."
+            ]
+          },
+          "when": {
+            "name": "Clocked capture, 50 ohm source, 3 ns edges, VDD swing, half-rail crossings, 1 Mohm load",
+            "vdd": {
+              "range": "3..3.6 V",
+              "unit": "V"
+            },
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "capacitance": {
+              "range": "15 pF",
+              "unit": "pF"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}

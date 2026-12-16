@@ -1,0 +1,1307 @@
+{
+  "format": "spectrace/1",
+  "id": "cf-01",
+  "title": "Counter on the bench and in the cabinet",
+  "incumbent": "TallyPort-TP16A-T8-R1-L062",
+  "candidate": "TallyPort-TP16B-T8-R1-L062",
+  "privacy": "public",
+  "board": {
+    "profile": "spi-target",
+    "ref": "U14",
+    "footprint": "TSSOP-8/0.65-TC",
+    "connections": {
+      "1": {
+        "role": "CS_N",
+        "net": "COUNT_SEL",
+        "peers": [
+          "U1.21"
+        ]
+      },
+      "2": {
+        "role": "MISO",
+        "net": "COUNT_RX",
+        "peers": [
+          "U1.22"
+        ]
+      },
+      "3": {
+        "role": "EVT",
+        "net": "EDGE",
+        "peers": [
+          "U5.3"
+        ]
+      },
+      "4": {
+        "role": "GND",
+        "net": "0V",
+        "peers": [
+          "U1.8",
+          "C14.2",
+          "U5.2"
+        ]
+      },
+      "5": {
+        "role": "MOSI",
+        "net": "COUNT_TX",
+        "peers": [
+          "U1.23"
+        ]
+      },
+      "6": {
+        "role": "SCK",
+        "net": "COUNT_CLK",
+        "peers": [
+          "U1.24"
+        ]
+      },
+      "7": {
+        "role": "NC",
+        "net": "NC",
+        "peers": []
+      },
+      "8": {
+        "role": "VDD",
+        "net": "VCTR",
+        "peers": [
+          "U3.5",
+          "C14.1"
+        ]
+      }
+    },
+    "firmware": {
+      "protocol": "SPI",
+      "edge": "sample rising, change falling",
+      "bit_order": "MSB-first",
+      "word": 16,
+      "transfer_mode": "full-duplex",
+      "spi_mode": "mode-0",
+      "cs": "one word per CS, CS_N lead and lag at least 90 ns, inactive for at least 100 ns",
+      "image": "TallyPort-16/v1",
+      "config_words": "0x7001",
+      "io_map": "EVT rising, 16-bit modulo count, CS_N falling snapshots, 0x0000 read leaves count unchanged, EVT high and low each at least 1 us, held low through setup, CS_N high and other inputs low before first access",
+      "rate": "8 MHz",
+      "sck_high": "63 ns",
+      "sck_low": "62 ns",
+      "setup": {
+        "nominal": "14 ns",
+        "tolerance": "10%"
+      },
+      "hold": "9 ns",
+      "wait": "260 us"
+    },
+    "fixed": {
+      "boot": "zero count, MISO released",
+      "drive": "push-pull on select, high-Z otherwise",
+      "clearance": "1.32 mm",
+      "budget": "19 mA",
+      "source_reserve": "10 uA",
+      "sink_reserve": "10 uA",
+      "driver_high": {
+        "of": "vdd",
+        "scale": "0.74",
+        "offset": "-115 mV"
+      },
+      "driver_low": "310 mV",
+      "input_peak": {
+        "of": "vdd",
+        "scale": "1",
+        "offset": "80 mV"
+      },
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.76"
+      },
+      "receiver_low": {
+        "of": "vdd",
+        "scale": "0.22"
+      },
+      "off_state": "high-Z",
+      "off_peak": {
+        "nominal": "3.3 V",
+        "tolerance": "5%"
+      },
+      "off_budget": "9 uA",
+      "load_high": {
+        "nominal": "2 mA",
+        "tolerance": "10%"
+      },
+      "load_low": "2.4 mA",
+      "delay_budget": "32 ns"
+    },
+    "modes": [
+      {
+        "name": "Bench",
+        "vdd": "3.0..3.1 V",
+        "temperature": "-20..20 C",
+        "capacitance": "16..22 pF"
+      },
+      {
+        "name": "Cabinet",
+        "vdd": "3.4..3.6 V",
+        "temperature": "21..80 C",
+        "capacitance": "24..30 pF"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "TC16A",
+      "applies": [
+        "TallyPort-TP16A-T8-R1-L062"
+      ],
+      "revision": "1.0",
+      "date": "2026-07-12",
+      "source": "fixture:tallyport/TC16A/1.0",
+      "kind": "datasheet",
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "TSSOP-8/0.65-TC",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "T8 land pattern, exposed pads absent",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "CS_N",
+            "2": "MISO",
+            "3": "EVT",
+            "4": "GND",
+            "5": "MOSI",
+            "6": "SCK",
+            "7": "NC",
+            "8": "VDD"
+          },
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Top view, lead numbers 1 to 8",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Pad 7 has no bond and must float. EVT is a logic input."
+            ]
+          }
+        },
+        {
+          "key": "height_max",
+          "grade": "max",
+          "value": "1.24 mm",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Seated height including tolerance",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "3 V",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Operating supply",
+            "column": "MIN",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Operating supply",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-30 C",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Ambient",
+            "column": "MIN",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "90 C",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Ambient",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "icc_max",
+          "grade": "max",
+          "value": "13 mA",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Peak VDD draw",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Includes startup, simultaneous event input, maximum clock and fully loaded MISO."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.65"
+          },
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "CS_N, SCK, MOSI and EVT high",
+            "column": "MIN",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.25"
+          },
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "CS_N, SCK, MOSI and EVT low",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "150 mV"
+          },
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Powered signal ceiling",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Driven inputs from ground to this ceiling."
+            ]
+          }
+        },
+        {
+          "key": "iih_max",
+          "grade": "max",
+          "value": "6 uA",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Per driven input high, magnitude",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "iil_max",
+          "grade": "max",
+          "value": "7 uA",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Per driven input low, magnitude",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "push-pull on select, high-Z otherwise",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "MISO topology",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "voh",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "-320 mV"
+          },
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "MISO high",
+            "column": "MIN",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Guaranteed throughout 0 to 3 mA sourced."
+            ]
+          }
+        },
+        {
+          "key": "vol",
+          "grade": "max",
+          "value": "280 mV",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "MISO low",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Guaranteed throughout 0 to 3 mA sunk."
+            ]
+          }
+        },
+        {
+          "key": "ioh_test",
+          "grade": "max",
+          "value": "3 mA",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Source load for VOH and delay",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "3 mA",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Sink load for VOL and delay",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "32 pF",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Total MISO load including all pads and traces",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "delay_max",
+          "grade": "max",
+          "value": "20 ns",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Select or falling SCK to valid MISO, whichever is slower",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Includes release on deselect, all total loads up to 32 pF and all allowed currents."
+            ]
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "SPI",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Target bus",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "8.8 MHz",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "SCK frequency",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "sck_high_min",
+          "grade": "min",
+          "value": "54 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "High pulse",
+            "column": "MIN",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "sck_low_min",
+          "grade": "min",
+          "value": "52 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Low pulse",
+            "column": "MIN",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "11 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "MOSI valid before rising SCK",
+            "column": "MIN",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "7 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "MOSI stable after rising SCK",
+            "column": "MIN",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "edge",
+          "grade": "statement",
+          "value": "sample rising, change falling",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Data phase",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": 16,
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Bits per frame",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Serial order",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "transfer_mode",
+          "grade": "statement",
+          "value": "full-duplex",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "MOSI and MISO framing",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "spi_mode",
+          "grade": "statement",
+          "value": "mode-0",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Clock idle low, sample first edge",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "cs",
+          "grade": "statement",
+          "value": "one word per CS, CS_N lead and lag at least 90 ns, inactive for at least 100 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Active-low CS_N framing",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "image",
+          "grade": "statement",
+          "value": "TallyPort-16/v1",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Exact resident firmware identifier",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "The first frame sets the edge mode. Thereafter a zero MOSI word returns the snapshot. No other commands are issued by this image."
+            ]
+          }
+        },
+        {
+          "key": "config_words",
+          "grade": "statement",
+          "value": "0x7001",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Single initialization word for rising edge operation",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Mode word 0x7001 selects rising edges.",
+              "The event source stays low until initialization completes."
+            ]
+          }
+        },
+        {
+          "key": "io_map",
+          "grade": "statement",
+          "value": "EVT rising, 16-bit modulo count, CS_N falling snapshots, 0x0000 read leaves count unchanged, EVT high and low each at least 1 us, held low through setup, CS_N high and other inputs low before first access",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Configured counting and snapshot semantics",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "No prescaler. An event concurrent with selection belongs to the next snapshot. EVT pulses high and low for at least 1 µs each."
+            ]
+          }
+        },
+        {
+          "key": "boot",
+          "grade": "statement",
+          "value": "zero count, MISO released",
+          "cite": {
+            "page": 4,
+            "table": "T4 · Start and isolation",
+            "row": "State until first selected frame",
+            "column": "STATEMENT",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "CS_N stays high, other inputs low, until first access."
+            ]
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "130 us",
+          "cite": {
+            "page": 4,
+            "table": "T4 · Start and isolation",
+            "row": "Supply valid to ready",
+            "column": "MAX",
+            "header": "TP16A T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "All valid supply ramps and rests."
+            ]
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 4,
+            "table": "T5 · Unpowered pins",
+            "row": "All signal pins",
+            "column": "STATEMENT",
+            "header": "VDD = 0 V. Ambient −30 to 90 °C. Each exposed signal from 0 to 3.6 V, in any combination.",
+            "notes": []
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 4,
+            "table": "T5 · Unpowered pins",
+            "row": "Exposed signal ceiling",
+            "column": "MAX",
+            "header": "VDD = 0 V. Ambient −30 to 90 °C. Each exposed signal from 0 to 3.6 V, in any combination.",
+            "notes": []
+          }
+        },
+        {
+          "key": "ioff_max",
+          "grade": "max",
+          "value": "7 uA",
+          "cite": {
+            "page": 4,
+            "table": "T5 · Unpowered pins",
+            "row": "Absolute leakage per exposed signal",
+            "column": "MAX",
+            "header": "VDD = 0 V. Ambient −30 to 90 °C. Each exposed signal from 0 to 3.6 V, in any combination.",
+            "notes": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC16B",
+      "applies": [
+        "TallyPort-TP16B-T8-R1-L062"
+      ],
+      "revision": "1.0",
+      "date": "2026-07-12",
+      "source": "fixture:tallyport/TC16B/1.0",
+      "kind": "datasheet",
+      "status": "validated",
+      "rows": [
+        {
+          "key": "footprint",
+          "grade": "statement",
+          "value": "TSSOP-8/0.65-TC",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "T8 land pattern, exposed pads absent",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "pins",
+          "grade": "statement",
+          "value": {
+            "1": "CS_N",
+            "2": "MISO",
+            "3": "EVT",
+            "4": "GND",
+            "5": "MOSI",
+            "6": "SCK",
+            "7": "NC",
+            "8": "VDD"
+          },
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Top view, lead numbers 1 to 8",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Pad 7 has no bond and must float. EVT is a logic input."
+            ]
+          }
+        },
+        {
+          "key": "height_max",
+          "grade": "max",
+          "value": "1.24 mm",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Seated height including tolerance",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_min",
+          "grade": "min",
+          "value": "3 V",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Operating supply",
+            "column": "MIN",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vdd_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Operating supply",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_min",
+          "grade": "min",
+          "value": "-30 C",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Ambient",
+            "column": "MIN",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "temp_max",
+          "grade": "max",
+          "value": "90 C",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Ambient",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "icc_max",
+          "grade": "max",
+          "value": "16 mA",
+          "cite": {
+            "page": 1,
+            "table": "T1 · Assembly and operating limits",
+            "row": "Peak VDD draw",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Includes startup, simultaneous event input, maximum clock and fully loaded MISO."
+            ]
+          }
+        },
+        {
+          "key": "vih",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "0.7"
+          },
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "CS_N, SCK, MOSI and EVT high",
+            "column": "MIN",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "vil",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "0.25"
+          },
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "CS_N, SCK, MOSI and EVT low",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "input_max",
+          "grade": "max",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "150 mV"
+          },
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Powered signal ceiling",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Driven inputs from ground to this ceiling."
+            ]
+          }
+        },
+        {
+          "key": "iih_max",
+          "grade": "max",
+          "value": "6 uA",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Per driven input high, magnitude",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "iil_max",
+          "grade": "max",
+          "value": "7 uA",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Per driven input low, magnitude",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "drive",
+          "grade": "statement",
+          "value": "push-pull on select, high-Z otherwise",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "MISO topology",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "voh",
+          "grade": "min",
+          "value": {
+            "of": "vdd",
+            "scale": "1",
+            "offset": "-320 mV"
+          },
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "MISO high",
+            "column": "MIN",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Guaranteed throughout 0 to 3 mA sourced."
+            ]
+          }
+        },
+        {
+          "key": "vol",
+          "grade": "max",
+          "value": "280 mV",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "MISO low",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Guaranteed throughout 0 to 3 mA sunk."
+            ]
+          }
+        },
+        {
+          "key": "ioh_test",
+          "grade": "max",
+          "value": "3 mA",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Source load for VOH and delay",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "iol_test",
+          "grade": "max",
+          "value": "3 mA",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Sink load for VOL and delay",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "cl_max",
+          "grade": "max",
+          "value": "32 pF",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Total MISO load including all pads and traces",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "delay_max",
+          "grade": "max",
+          "value": "25 ns",
+          "cite": {
+            "page": 2,
+            "table": "T2 · Electrical interface",
+            "row": "Select or falling SCK to valid MISO, whichever is slower",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Includes release on deselect, all total loads up to 32 pF and all allowed currents."
+            ]
+          }
+        },
+        {
+          "key": "protocol",
+          "grade": "statement",
+          "value": "SPI",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Target bus",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "rate_max",
+          "grade": "max",
+          "value": "8.8 MHz",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "SCK frequency",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "sck_high_min",
+          "grade": "min",
+          "value": "54 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "High pulse",
+            "column": "MIN",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "sck_low_min",
+          "grade": "min",
+          "value": "60 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Low pulse",
+            "column": "MIN",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "setup_min",
+          "grade": "min",
+          "value": "11 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "MOSI valid before rising SCK",
+            "column": "MIN",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "hold_min",
+          "grade": "min",
+          "value": "7 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "MOSI stable after rising SCK",
+            "column": "MIN",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "edge",
+          "grade": "statement",
+          "value": "sample rising, change falling",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Data phase",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "word",
+          "grade": "statement",
+          "value": 16,
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Bits per frame",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "bit_order",
+          "grade": "statement",
+          "value": "MSB-first",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Serial order",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "transfer_mode",
+          "grade": "statement",
+          "value": "full-duplex",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "MOSI and MISO framing",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "spi_mode",
+          "grade": "statement",
+          "value": "mode-0",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Clock idle low, sample first edge",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "cs",
+          "grade": "statement",
+          "value": "one word per CS, CS_N lead and lag at least 90 ns, inactive for at least 100 ns",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Active-low CS_N framing",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": []
+          }
+        },
+        {
+          "key": "image",
+          "grade": "statement",
+          "value": "TallyPort-16/v1",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Exact resident firmware identifier",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "The first frame sets the edge mode. Thereafter a zero MOSI word returns the snapshot. No other commands are issued by this image."
+            ]
+          }
+        },
+        {
+          "key": "config_words",
+          "grade": "statement",
+          "value": "0x7001",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Single initialization word for rising edge operation",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "Mode word 0x7001 selects rising edges.",
+              "The event source stays low until initialization completes."
+            ]
+          }
+        },
+        {
+          "key": "io_map",
+          "grade": "statement",
+          "value": "EVT rising, 16-bit modulo count, CS_N falling snapshots, 0x0000 read leaves count unchanged, EVT high and low each at least 1 us, held low through setup, CS_N high and other inputs low before first access",
+          "cite": {
+            "page": 3,
+            "table": "T3 · Transfer and image contract",
+            "row": "Configured counting and snapshot semantics",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "No prescaler. An event concurrent with selection belongs to the next snapshot. EVT pulses high and low for at least 1 µs each."
+            ]
+          }
+        },
+        {
+          "key": "boot",
+          "grade": "statement",
+          "value": "zero count, MISO released",
+          "cite": {
+            "page": 4,
+            "table": "T4 · Start and isolation",
+            "row": "State until first selected frame",
+            "column": "STATEMENT",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "CS_N stays high, other inputs low, until first access."
+            ]
+          }
+        },
+        {
+          "key": "startup_max",
+          "grade": "max",
+          "value": "210 us",
+          "cite": {
+            "page": 4,
+            "table": "T4 · Start and isolation",
+            "row": "Supply valid to ready",
+            "column": "MAX",
+            "header": "TP16B T8 stepping 1, lot L062. All combinations of 3.0–3.6 V and −30 to 90 °C, including startup, unless a row narrows the range.",
+            "notes": [
+              "All valid supply ramps and rests."
+            ]
+          }
+        },
+        {
+          "key": "off_state",
+          "grade": "statement",
+          "value": "high-Z",
+          "cite": {
+            "page": 4,
+            "table": "T5 · Unpowered pins",
+            "row": "All signal pins",
+            "column": "STATEMENT",
+            "header": "VDD = 0 V. Ambient −30 to 90 °C. Each exposed signal from 0 to 3.6 V, in any combination.",
+            "notes": []
+          }
+        },
+        {
+          "key": "off_input_max",
+          "grade": "max",
+          "value": "3.6 V",
+          "cite": {
+            "page": 4,
+            "table": "T5 · Unpowered pins",
+            "row": "Exposed signal ceiling",
+            "column": "MAX",
+            "header": "VDD = 0 V. Ambient −30 to 90 °C. Each exposed signal from 0 to 3.6 V, in any combination.",
+            "notes": []
+          }
+        },
+        {
+          "key": "ioff_max",
+          "grade": "max",
+          "value": "7 uA",
+          "cite": {
+            "page": 4,
+            "table": "T5 · Unpowered pins",
+            "row": "Absolute leakage per exposed signal",
+            "column": "MAX",
+            "header": "VDD = 0 V. Ambient −30 to 90 °C. Each exposed signal from 0 to 3.6 V, in any combination.",
+            "notes": []
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": {}
+}
