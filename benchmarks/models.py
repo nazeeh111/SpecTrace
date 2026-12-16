@@ -65,7 +65,12 @@ def source_table(p):
     return facts, notes
 
 
-def prompt(p, arm):
+def label_map(shift):
+    outcomes = list(LABELS.values())
+    return dict(zip("ABCD", outcomes[shift:] + outcomes[:shift], strict=True))
+
+
+def prompt(p, arm, *, rotation=None):
     board = p["board"]
     f = fields(board["profile"])
     rows, notes = source_table(p)
@@ -85,6 +90,12 @@ def prompt(p, arm):
         ),
         "Headers: document, revision, date, type, page, table, conditions, notes.",
     ]
+    if rotation is not None:
+        content[1] = (
+            " ".join(k + "=" + v + "." for k, v in label_map(rotation).items())
+            + " Supported requires all guaranteed checks. Failed needs one definite mismatch even when others are missing. Unknown is missing or inapplicable evidence. Conflicting means contradictory guarantees."
+        )
+        content[4] = content[4].replace(" Example format: B 5 -1.25 ns.", "")
     content += [v + " " + s for s, v in notes.items()]
 
     def describe(r):
@@ -132,11 +143,16 @@ def prompt(p, arm):
     )
 
 
-def parse(p, reply):
+def parse(p, reply, *, rotation=None):
     tokens = reply.strip().split()
     if not tokens:
         return {"status": "invalid"}
-    out = {"status": LABELS.get(tokens[0], "invalid"), "ref": None, "margin": None, "unit": None}
+    out = {
+        "status": label_map(rotation or 0).get(tokens[0], "invalid"),
+        "ref": None,
+        "margin": None,
+        "unit": None,
+    }
     rows, _ = source_table(p)
     if len(tokens) > 1 and tokens[1].isdigit() and 0 < int(tokens[1]) <= len(rows):
         row = rows[int(tokens[1]) - 1]
@@ -174,7 +190,8 @@ def run(args):
     ):
         for i, (suite, p) in enumerate(inputs()):
             for arm in ("direct", "retrieval") if i % 2 == 0 else ("retrieval", "direct"):
-                raw = prompt(p, arm).encode()
+                rotation = (i % 4) if args.balanced else None
+                raw = prompt(p, arm, rotation=rotation).encode()
                 ident = {
                     "id": p["id"],
                     "suite": suite,
@@ -201,7 +218,8 @@ def run(args):
                     "generated": int(g),
                     "ms": int(ms),
                     "reply": reply,
-                    **parse(p, reply),
+                    **parse(p, reply, rotation=rotation),
+                    "rotation": rotation,
                 }
                 print(canonical(record), file=dest, flush=True)
                 print(i + 1, arm, n, g, ms, flush=True)
@@ -216,4 +234,7 @@ if __name__ == "__main__":
     a.add_argument("--backend", type=Path, required=True)
     a.add_argument("--model", type=Path, required=True)
     a.add_argument("--output", type=Path, default=BASE / "predictions.jsonl")
+    a.add_argument(
+        "--balanced", action="store_true", help="No worked answer and rotate option meanings by case"
+    )
     run(a.parse_args())

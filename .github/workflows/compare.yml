@@ -1,7 +1,14 @@
 name: Compare model reviews
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      compare_prior:
+        description: Audit the initial public run while its artifact remains available
+        type: boolean
+        default: false
 permissions:
   contents: read
+  actions: read
 jobs:
   compare:
     runs-on: ubuntu-24.04
@@ -10,6 +17,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: inputs.compare_prior
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49773529385
+          name: public-predictions
+          path: original
+      - name: Check initial public records
+        if: inputs.compare_prior && hashFiles('original/predictions.jsonl') != ''
+        run: |
+          PYTHONPATH=src python3 benchmarks/audit_predictions.py original/predictions.jsonl
       - name: Verify fixed public model and source
         run: |
           set -eu
@@ -29,8 +48,9 @@ jobs:
       - name: Compare matched sources
         run: |
           export PYTHONPATH=src
-          python3 benchmarks/models.py --model "$RUNNER_TEMP/qwen.gguf" --backend "$RUNNER_TEMP/build/bin" --runner "$RUNNER_TEMP/build/choice" --output predictions.jsonl
+          python3 benchmarks/models.py --model "$RUNNER_TEMP/qwen.gguf" --backend "$RUNNER_TEMP/build/bin" --runner "$RUNNER_TEMP/build/choice" --output predictions.jsonl --balanced
           test "$(wc -l < predictions.jsonl)" = 84
+          python3 benchmarks/audit_predictions.py predictions.jsonl --balanced
           python3 benchmarks/score.py --models predictions.jsonl --output "$RUNNER_TEMP/eval"
       - uses: actions/upload-artifact@v4
         if: always()
