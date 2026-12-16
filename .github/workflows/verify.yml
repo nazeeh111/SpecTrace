@@ -46,10 +46,11 @@ jobs:
           python -c 'import json; assert json.load(open("local/experiment.json")) == json.load(open("benchmarks/comparisons/balanced/langfuse.json"))'
           spectrace evaluate benchmarks/results/results.json -o local/scores.json
           python -m pytest --override-ini=pythonpath= -q --tb=short -rs
-      - name: Test a public TI PDF in scratch space
+      - name: Verify public board and manufacturer sources
         run: |
           python tools/check_ti.py "$RUNNER_TEMP" --archive
           python tools/verify_pixel.py --fetch
+          python tools/check_sources.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
