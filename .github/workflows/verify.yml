@@ -1,5 +1,16 @@
 name: Verify installed application
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      core_host:
+        description: Additional Python 3.14 installation host
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-15
+          - macos-26
+          - ubuntu-24.04
 permissions:
   contents: read
 jobs:
@@ -74,7 +85,7 @@ jobs:
         include:
           - os: ubuntu-24.04
             python: '3.11'
-          - os: macos-15
+          - os: ${{ inputs.core_host }}
             python: '3.14'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
