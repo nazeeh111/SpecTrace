@@ -1,0 +1,223 @@
+"""Command-line application. All structured output goes to stdout, errors to stderr."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from . import __version__
+from .codec import Invalid, canonical, read, require, save
+from .demo import NAMES, citation, drill, example
+from .engine import evaluate
+from .evidence import review, scope_id, validate
+from .imports import assemble, import_board, import_document, pio_pulses
+from .replay import history, record, replay, restore, seal, verify
+
+
+def margin(row):
+    return (
+        ("+" if not row["margin"].startswith("-") else "") + row["margin"] + " " + row["unit"]
+        if "margin" in row
+        else "—"
+    )
+
+
+def describe(pack, result, all_rows=False):
+    r = result["candidate"]
+    row = r["limiting"]
+    print(f"{r['status'].upper()} · {r['part']} at {result['ref']} · {row['key']} {margin(row)}")
+    print(row["detail"])
+    print(r["change"])
+    print("Document support only · no hardware qualification")
+    for role in ("candidate", "incumbent"):
+        item = result[role]
+        print(
+            f"\n{role.title()} · {item['part']} · {item['status']} · "
+            + " / ".join(f"{v} {k}" for k, v in item["counts"].items())
+        )
+        rows = item["requirements"] if all_rows else [item["limiting"]]
+        for x in rows:
+            print(
+                f"  {x['mode']} · {x['area']} · {x['key']} · {x['status']} {margin(x)} · {x['detail']}"
+            )
+            for ref in x["refs"]:
+                info = citation(pack, ref)
+                text = f"    {ref} · {info['revision']} · {info['date']}"
+                if "cite" in info:
+                    c = info["cite"]
+                    text += (
+                        f" · p. {c['page']} · {c['table']} · {c['row']} / {c['column']} · {c['header']}"
+                    )
+                    if c["notes"]:
+                        text += " · " + " / ".join(c["notes"])
+                print(text)
+
+
+def parser():
+    root = argparse.ArgumentParser(
+        prog="spectrace", description="Evidence for no-change part substitutions"
+    )
+    root.add_argument("--version", action="version", version=__version__)
+    subs = root.add_subparsers(dest="command", required=True)
+
+    def command(name, help_, *fields):
+        p = subs.add_parser(name, help=help_)
+        for field in fields:
+            p.add_argument(field)
+        return p
+
+    def emit(p):
+        p.add_argument("-o", "--output", type=Path, required=True)
+        return p
+
+    p = command("demo", "recompute four bulletin states and verify all replays")
+    p.add_argument("--out", type=Path)
+    p.add_argument("--json", action="store_true")
+    emit(command("example", "copy an installed example")).add_argument("name", choices=(*NAMES, "E1"))
+    p = command("check", "evaluate both parts independently", "case")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--all", action="store_true")
+    p.add_argument("--export", type=Path)
+    p.add_argument("--journal", type=Path)
+    p.add_argument("--parent", help="expected journal head hash or 'new'")
+    p = command("replay", "verify digest and recompute without a model", "bundle")
+    p.add_argument("--json", action="store_true")
+    p = command("history", "list or back up earlier decisions", "journal", "case_id")
+    p.add_argument("--backup", type=Path)
+    command("recover", "rebuild a new journal from replay backup", "backup", "journal")
+    p = emit(command("netlist", "read a KiCad PCB, XML netlist or connection CSV", "file", "ref"))
+    p.add_argument("--roles", type=Path)
+    emit(command("pio", "derive pulse widths for the Pico example loop", "file", "rate"))
+    p = emit(
+        command(
+            "assemble",
+            "join a position manifest to local inputs",
+            "position",
+            "connections",
+            "conditions",
+            "firmware",
+        )
+    )
+    p.add_argument("documents", nargs="+")
+    p = emit(command("document", "stage a local PDF or page-delimited text for review", "file"))
+    for field in ("id", "revision", "date", "kind"):
+        p.add_argument("--" + field, required=True)
+    p.add_argument("--applies", action="append", required=True)
+    emit(command("add", "append a notice or a pending local document", "case", "document"))
+    command("scope", "print the digests a reviewer must inspect", "case")
+    p = emit(command("attest", "record extent of a completed scope review", "case", "role", "digest"))
+    p.add_argument("--reviewer", required=True)
+    p.add_argument("--reason", required=True)
+    p = command("report", "write a portable interactive HTML report")
+    p.add_argument("cases", nargs="*")
+    emit(p)
+    p = command("app", "launch the local board inspector")
+    p.add_argument("cases", nargs="*")
+    p.add_argument("--port", type=int, default=0)
+    p.add_argument("--no-browser", action="store_true")
+    return root
+
+
+def run(a):
+    cmd = a.command
+    if cmd == "demo":
+        demo = drill(a.out)
+        if a.json:
+            print(canonical(demo))
+        else:
+            print("Propagation delay · fictional E1 bulletin")
+            print(
+                "Supported "
+                + margin(demo["before"])
+                + " → pending review → failed "
+                + margin(demo["after"])
+            )
+            print(demo["change"])
+            print("Unrelated U9 remains supported · full recomputation and four replays agree")
+    elif cmd == "example":
+        save(a.output, example(a.name))
+    elif cmd in ("check", "replay"):
+        if cmd == "check":
+            pack = validate(read(a.case))
+            if a.journal:
+                event = record(a.journal, pack, expected=a.parent)
+                print(f"Revision {event['position']} · {event['head']}", file=sys.stderr)
+                result = event["result"]
+            else:
+                require(a.parent is None, "--parent requires a journal")
+                result = evaluate(pack)
+            if a.export:
+                save(a.export, seal(replay(pack)))
+        else:
+            bundle = read(a.bundle)
+            result = verify(bundle)
+            pack = bundle["payload"]["case"]
+        if a.json:
+            print(canonical(result))
+        else:
+            describe(pack, result, getattr(a, "all", False))
+    elif cmd == "history":
+        entries = history(a.journal, a.case_id)
+        if a.backup:
+            save(a.backup, [x["bundle"] for x in entries])
+        for event in entries:
+            decision = verify(event["bundle"])["candidate"]
+            print(event["position"], event["head"], decision["status"], margin(decision["limiting"]))
+    elif cmd == "recover":
+        print(canonical(restore(a.journal, read(a.backup))))
+    elif cmd == "netlist":
+        save(a.output, import_board(a.file, a.ref, read(a.roles) if a.roles else None))
+    elif cmd == "pio":
+        save(a.output, pio_pulses(a.file, a.rate))
+    elif cmd == "assemble":
+        save(a.output, assemble(a.position, a.connections, a.conditions, a.firmware, a.documents))
+    elif cmd == "document":
+        save(
+            a.output,
+            import_document(
+                a.file, doc_id=a.id, revision=a.revision, date=a.date, kind=a.kind, applies=a.applies
+            ),
+        )
+    elif cmd == "add":
+        pack = read(a.case)
+        doc = read(a.document)
+        pack["documents"].append(doc.get("document", doc))
+        pack["privacy"] = "private"
+        save(a.output, validate(pack))
+    elif cmd == "scope":
+        pack = validate(read(a.case))
+        print(canonical({role: scope_id(pack, pack[role]) for role in ("incumbent", "candidate")}))
+    elif cmd == "attest":
+        require(a.role in ("incumbent", "candidate"), "Choose candidate or incumbent")
+        pack = validate(read(a.case))
+        review(pack, pack[a.role], a.reviewer, a.reason, a.digest)
+        save(a.output, pack)
+    elif cmd in ("app", "report"):
+        from .app import page, serve
+
+        cases = [read(f) for f in a.cases] or [
+            example(k)
+            for k in ("corrected", "sync", "control", "pixel", "pixel-shifted", "pca-d", "pca-e")
+        ]
+        if cmd == "report":
+            a.output.parent.mkdir(exist_ok=True, parents=True)
+            with open(a.output, "x", encoding="utf-8", opener=_private) as f:
+                f.write(page(cases))
+        else:
+            serve(cases, a.port, not a.no_browser)
+
+
+def _private(path, flags):
+    import os
+
+    return os.open(path, flags, 0o600)
+
+
+def main(argv=None):
+    try:
+        run(parser().parse_args(argv))
+    except (Invalid, OSError, ValueError, TypeError, KeyError, IndexError, RecursionError) as exc:
+        print(f"Cannot decide · {exc}", file=sys.stderr)
+        return 2
+    return 0

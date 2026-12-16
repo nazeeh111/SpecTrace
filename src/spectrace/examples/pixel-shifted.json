@@ -1,0 +1,812 @@
+{
+  "board": {
+    "bindings": {},
+    "bom": "WS2812B",
+    "connections": {
+      "1": {
+        "net": "VCC",
+        "peers": [
+          "C1.1",
+          "PAD3.1",
+          "PAD6.1"
+        ],
+        "role": "VDD"
+      },
+      "2": {
+        "net": "Net-(LED1-Pad2)",
+        "peers": [
+          "PAD4.1"
+        ],
+        "role": "DOUT"
+      },
+      "3": {
+        "net": "GND",
+        "peers": [
+          "C1.2",
+          "PAD1.1",
+          "PAD5.1"
+        ],
+        "role": "GND"
+      },
+      "4": {
+        "net": "Net-(LED1-Pad4)",
+        "peers": [
+          "PAD2.1"
+        ],
+        "role": "DIN"
+      }
+    },
+    "firmware": {
+      "bit_order": "MSB",
+      "order": "GRB",
+      "protocol": "one-wire NRZ",
+      "rate": "800 kHz",
+      "reset": "300 us",
+      "t0h": "300 ns",
+      "t0l": "950 ns",
+      "t1h": "650 ns",
+      "t1l": "600 ns",
+      "wait": "1 ms",
+      "word": 24
+    },
+    "fixed": {
+      "at_rails": false,
+      "bank_load": "10 mA",
+      "boot": "data-low",
+      "budget": "60 mA",
+      "cascade": "single",
+      "clearance": "1.8 mm",
+      "drive": "push-pull",
+      "drive_setting": "4 mA",
+      "driver_high": "3.8 V",
+      "driver_low": "0.25 V",
+      "input_peak": "5 V",
+      "iovdd": "3.3 V",
+      "off_budget": "10 uA",
+      "off_peak": "3.3 V",
+      "off_state": "high-Z",
+      "sink_reserve": "4 mA",
+      "source_reserve": "4 mA",
+      "vss": "0 V"
+    },
+    "footprint": "e-radionica.com footprinti:WS2812B LED",
+    "modes": [
+      {
+        "name": "5 V · translated",
+        "temperature": "25 C",
+        "vdd": "5 V"
+      }
+    ],
+    "netlist_sha256": "0c874a0b81de5c2e31869c1e2e47d8b09162df17898beb53e2c1a1a43a1eb08f",
+    "profile": "pixel",
+    "ref": "LED1"
+  },
+  "candidate": "Worldsemi WS2812B-V5/W",
+  "documents": [
+    {
+      "applies": [
+        "Normand SK6812-W-W (RGB 12 mA)"
+      ],
+      "date": "2019-01-02",
+      "id": "SK06",
+      "kind": "datasheet",
+      "revision": "SPC/SK6812 06",
+      "rows": [
+        {
+          "cite": {
+            "column": "Symbol",
+            "header": "Top view, VSS normalized to GND",
+            "notes": [],
+            "page": 4,
+            "row": "1–4",
+            "table": "§5 · PIN configuration"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "VDD",
+            "2": "DOUT",
+            "3": "GND",
+            "4": "DIN"
+          }
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "TA = −20 to 70 °C · VDD = 4.5 to 5.5 V · VSS = 0 V",
+            "notes": [
+              "Test condition · VDD = 5.0 V"
+            ],
+            "page": 6,
+            "row": "VIH",
+            "table": "§10 · IC electrical parameters"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.7"
+          },
+          "when": {
+            "temperature": {
+              "range": "-20..70 C",
+              "unit": "C"
+            },
+            "vdd": {
+              "range": "5 V",
+              "unit": "V"
+            },
+            "vss": {
+              "range": "0 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "TA = −20 to 70 °C · VDD = 4.5 to 5.5 V · VSS = 0 V",
+            "notes": [
+              "Test condition · VDD = 5.0 V"
+            ],
+            "page": 6,
+            "row": "VIL",
+            "table": "§10 · IC electrical parameters"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.3"
+          },
+          "when": {
+            "temperature": {
+              "range": "-20..70 C",
+              "unit": "C"
+            },
+            "vdd": {
+              "range": "5 V",
+              "unit": "V"
+            },
+            "vss": {
+              "range": "0 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "cite": {
+            "column": "Typical",
+            "header": "5 V at 25 °C",
+            "notes": [
+              "67% duty for data one"
+            ],
+            "page": 6,
+            "row": "fDIN",
+            "table": "§11 · Switching characteristics"
+          },
+          "grade": "typical",
+          "key": "rate_max",
+          "value": "800 kHz"
+        },
+        {
+          "cite": {
+            "column": "bit sequence",
+            "header": "First 24 bits",
+            "notes": [
+              "High bit first"
+            ],
+            "page": 7,
+            "row": "G7 through B0",
+            "table": "§15 · Data structure"
+          },
+          "grade": "statement",
+          "key": "order",
+          "value": "GRB"
+        },
+        {
+          "cite": {
+            "column": "bit sequence",
+            "header": "First 24 bits",
+            "notes": [
+              "High bit first"
+            ],
+            "page": 7,
+            "row": "G7 through B0",
+            "table": "§15 · Data structure"
+          },
+          "grade": "statement",
+          "key": "bit_order",
+          "value": "MSB"
+        },
+        {
+          "cite": {
+            "column": "bit sequence",
+            "header": "First 24 bits",
+            "notes": [
+              "High bit first"
+            ],
+            "page": 7,
+            "row": "G7 through B0",
+            "table": "§15 · Data structure"
+          },
+          "grade": "statement",
+          "key": "word",
+          "value": 24
+        },
+        {
+          "cite": {
+            "column": "text",
+            "header": "Single data line",
+            "notes": [],
+            "page": 3,
+            "row": "DIN protocol",
+            "table": "§1"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "one-wire NRZ"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [
+              "p. 7 notes 2–3 · symbol at least 1.2 µs, low strictly below 20 µs"
+            ],
+            "page": 6,
+            "row": "T0H",
+            "table": "§12 · Transmission time"
+          },
+          "grade": "min",
+          "key": "t0h_min",
+          "value": "200 ns"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [
+              "p. 7 notes 2–3 · symbol at least 1.2 µs, low strictly below 20 µs"
+            ],
+            "page": 6,
+            "row": "T0H",
+            "table": "§12 · Transmission time"
+          },
+          "grade": "max",
+          "key": "t0h_max",
+          "value": "400 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [
+              "p. 7 notes 2–3 · symbol at least 1.2 µs, low strictly below 20 µs"
+            ],
+            "page": 6,
+            "row": "T0L",
+            "table": "§12 · Transmission time"
+          },
+          "grade": "min",
+          "key": "t0l_min",
+          "value": "800 ns"
+        },
+        {
+          "cite": {
+            "column": "low interval",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [
+              "p. 7 notes 2–3 · symbol at least 1.2 µs, low strictly below 20 µs"
+            ],
+            "page": 7,
+            "row": "T0L",
+            "table": "§14 · Note 3"
+          },
+          "grade": "max",
+          "key": "t0l_max",
+          "relation": "strict",
+          "value": "20000 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [
+              "p. 7 notes 2–3 · symbol at least 1.2 µs, low strictly below 20 µs"
+            ],
+            "page": 6,
+            "row": "T1H",
+            "table": "§12 · Transmission time"
+          },
+          "grade": "min",
+          "key": "t1h_min",
+          "value": "580 ns"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [
+              "p. 7 notes 2–3 · symbol at least 1.2 µs, low strictly below 20 µs"
+            ],
+            "page": 6,
+            "row": "T1H",
+            "table": "§12 · Transmission time"
+          },
+          "grade": "max",
+          "key": "t1h_max",
+          "value": "1000 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [
+              "p. 7 notes 2–3 · symbol at least 1.2 µs, low strictly below 20 µs"
+            ],
+            "page": 6,
+            "row": "T1L",
+            "table": "§12 · Transmission time"
+          },
+          "grade": "min",
+          "key": "t1l_min",
+          "value": "200 ns"
+        },
+        {
+          "cite": {
+            "column": "low interval",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [
+              "p. 7 notes 2–3 · symbol at least 1.2 µs, low strictly below 20 µs"
+            ],
+            "page": 7,
+            "row": "T1L",
+            "table": "§14 · Note 3"
+          },
+          "grade": "max",
+          "key": "t1l_max",
+          "relation": "strict",
+          "value": "20000 ns"
+        },
+        {
+          "cite": {
+            "column": "Min",
+            "header": "Frame separation · strict",
+            "notes": [],
+            "page": 6,
+            "row": "Trst",
+            "table": "§12 · Transmission time"
+          },
+          "grade": "min",
+          "key": "reset_min",
+          "relation": "strict",
+          "value": "80 us"
+        }
+      ],
+      "source": "https://www.normandled.com/upload/201805/SK6812%205050%20Datasheet.pdf",
+      "status": "validated"
+    },
+    {
+      "applies": [
+        "Worldsemi WS2812B-V5/W"
+      ],
+      "date": "2022-09-08",
+      "id": "WS61",
+      "kind": "datasheet",
+      "revision": "V6.1",
+      "rows": [
+        {
+          "cite": {
+            "column": "Symbol",
+            "header": "Top view, VSS normalized to GND",
+            "notes": [],
+            "page": 2,
+            "row": "1–4",
+            "table": "PIN Function"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "VDD",
+            "2": "DOUT",
+            "3": "GND",
+            "4": "DIN"
+          }
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "TA = 25 °C · VDD = 5 V · VSS = 0 V",
+            "notes": [
+              "Condition · DIN, SET"
+            ],
+            "page": 3,
+            "row": "VIH",
+            "table": "Electrical Characteristics"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.63"
+          },
+          "when": {
+            "temperature": {
+              "range": "25 C",
+              "unit": "C"
+            },
+            "vdd": {
+              "range": "5 V",
+              "unit": "V"
+            },
+            "vss": {
+              "range": "0 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "TA = 25 °C · VDD = 5 V · VSS = 0 V",
+            "notes": [
+              "Condition · DIN, SET"
+            ],
+            "page": 3,
+            "row": "VIL",
+            "table": "Electrical Characteristics"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": "0.7 V",
+          "when": {
+            "temperature": {
+              "range": "25 C",
+              "unit": "C"
+            },
+            "vdd": {
+              "range": "5 V",
+              "unit": "V"
+            },
+            "vss": {
+              "range": "0 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "cite": {
+            "column": "Max",
+            "header": "TA = 25 °C · VDD = 5 V · VSS = 0 V",
+            "notes": [
+              "Condition · DIN, SET"
+            ],
+            "page": 3,
+            "row": "VIH",
+            "table": "Electrical Characteristics"
+          },
+          "grade": "max",
+          "key": "input_max",
+          "value": {
+            "of": "vdd",
+            "offset": "0.7 V",
+            "scale": "1"
+          },
+          "when": {
+            "temperature": {
+              "range": "25 C",
+              "unit": "C"
+            },
+            "vdd": {
+              "range": "5 V",
+              "unit": "V"
+            },
+            "vss": {
+              "range": "0 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "cite": {
+            "column": "Dimension + tolerance",
+            "header": "Millimeters",
+            "notes": [
+              "Default tolerance ±0.05 mm applied to 1.57 mm"
+            ],
+            "page": 2,
+            "row": "Package height",
+            "table": "Mechanical dimensions"
+          },
+          "grade": "max",
+          "key": "height_max",
+          "value": "1.62 mm"
+        },
+        {
+          "cite": {
+            "column": "Ratings",
+            "header": "Stress only",
+            "notes": [],
+            "page": 2,
+            "row": "VDD",
+            "table": "Absolute Maximum Ratings"
+          },
+          "grade": "absolute",
+          "key": "vdd_min",
+          "value": "3.7 V"
+        },
+        {
+          "cite": {
+            "column": "Ratings",
+            "header": "Stress only",
+            "notes": [],
+            "page": 2,
+            "row": "VDD",
+            "table": "Absolute Maximum Ratings"
+          },
+          "grade": "absolute",
+          "key": "vdd_max",
+          "value": "5.3 V"
+        },
+        {
+          "cite": {
+            "column": "Max",
+            "header": "TA = 25 °C · VDD = 5 V · VSS = 0 V",
+            "notes": [
+              "Magnitude only at VI = VDD or VSS"
+            ],
+            "page": 3,
+            "row": "II",
+            "table": "Electrical Characteristics"
+          },
+          "grade": "max",
+          "key": "iih_max",
+          "value": "1 uA",
+          "when": {
+            "at_rails": true,
+            "temperature": {
+              "range": "25 C",
+              "unit": "C"
+            },
+            "vdd": {
+              "range": "5 V",
+              "unit": "V"
+            },
+            "vss": {
+              "range": "0 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "cite": {
+            "column": "Max",
+            "header": "TA = 25 °C · VDD = 5 V · VSS = 0 V",
+            "notes": [
+              "Magnitude only at VI = VDD or VSS"
+            ],
+            "page": 3,
+            "row": "II",
+            "table": "Electrical Characteristics"
+          },
+          "grade": "max",
+          "key": "iil_max",
+          "value": "1 uA",
+          "when": {
+            "at_rails": true,
+            "temperature": {
+              "range": "25 C",
+              "unit": "C"
+            },
+            "vdd": {
+              "range": "5 V",
+              "unit": "V"
+            },
+            "vss": {
+              "range": "0 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "cite": {
+            "column": "bit sequence",
+            "header": "First 24 bits",
+            "notes": [
+              "High bit first"
+            ],
+            "page": 4,
+            "row": "G7 through B0",
+            "table": "24bit Data"
+          },
+          "grade": "statement",
+          "key": "order",
+          "value": "GRB"
+        },
+        {
+          "cite": {
+            "column": "bit sequence",
+            "header": "First 24 bits",
+            "notes": [
+              "High bit first"
+            ],
+            "page": 4,
+            "row": "G7 through B0",
+            "table": "24bit Data"
+          },
+          "grade": "statement",
+          "key": "bit_order",
+          "value": "MSB"
+        },
+        {
+          "cite": {
+            "column": "bit sequence",
+            "header": "First 24 bits",
+            "notes": [
+              "High bit first"
+            ],
+            "page": 4,
+            "row": "G7 through B0",
+            "table": "24bit Data"
+          },
+          "grade": "statement",
+          "key": "word",
+          "value": 24
+        },
+        {
+          "cite": {
+            "column": "text",
+            "header": "Single data line",
+            "notes": [],
+            "page": 1,
+            "row": "DIN protocol",
+            "table": "General description"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "one-wire NRZ"
+        },
+        {
+          "cite": {
+            "column": "range",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [],
+            "page": 3,
+            "row": "T0H",
+            "table": "Data Transfer Time"
+          },
+          "grade": "min",
+          "key": "t0h_min",
+          "value": "220 ns"
+        },
+        {
+          "cite": {
+            "column": "range",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [],
+            "page": 3,
+            "row": "T0H",
+            "table": "Data Transfer Time"
+          },
+          "grade": "max",
+          "key": "t0h_max",
+          "value": "380 ns"
+        },
+        {
+          "cite": {
+            "column": "range",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [],
+            "page": 3,
+            "row": "T0L",
+            "table": "Data Transfer Time"
+          },
+          "grade": "min",
+          "key": "t0l_min",
+          "value": "580 ns"
+        },
+        {
+          "cite": {
+            "column": "range",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [],
+            "page": 3,
+            "row": "T0L",
+            "table": "Data Transfer Time"
+          },
+          "grade": "max",
+          "key": "t0l_max",
+          "value": "1000 ns"
+        },
+        {
+          "cite": {
+            "column": "range",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [],
+            "page": 3,
+            "row": "T1H",
+            "table": "Data Transfer Time"
+          },
+          "grade": "min",
+          "key": "t1h_min",
+          "value": "580 ns"
+        },
+        {
+          "cite": {
+            "column": "range",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [],
+            "page": 3,
+            "row": "T1H",
+            "table": "Data Transfer Time"
+          },
+          "grade": "max",
+          "key": "t1h_max",
+          "value": "1000 ns"
+        },
+        {
+          "cite": {
+            "column": "range",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [],
+            "page": 3,
+            "row": "T1L",
+            "table": "Data Transfer Time"
+          },
+          "grade": "min",
+          "key": "t1l_min",
+          "value": "580 ns"
+        },
+        {
+          "cite": {
+            "column": "range",
+            "header": "DIN · 0 and 1 widths",
+            "notes": [],
+            "page": 3,
+            "row": "T1L",
+            "table": "Data Transfer Time"
+          },
+          "grade": "max",
+          "key": "t1l_max",
+          "value": "1000 ns"
+        },
+        {
+          "cite": {
+            "column": "low interval",
+            "header": "Frame separation · strict",
+            "notes": [],
+            "page": 3,
+            "row": "RES",
+            "table": "Data Transfer Time"
+          },
+          "grade": "min",
+          "key": "reset_min",
+          "relation": "strict",
+          "value": "280 us"
+        }
+      ],
+      "source": "https://www.world-semi.com/web/userfiles/productfile/WS2812B_V5WDatasheet_V6.1_EN.pdf",
+      "status": "validated"
+    }
+  ],
+  "format": "spectrace/1",
+  "id": "pixel-shifted",
+  "incumbent": "Normand SK6812-W-W (RGB 12 mA)",
+  "privacy": "public",
+  "reviews": {
+    "Normand SK6812-W-W (RGB 12 mA)": {
+      "by": "SpecTrace document pass",
+      "complete": true,
+      "reason": "Scope inspected. Unresolved conditions stay open. No measurement or unit qualification.",
+      "scope": "acb2c41161ab2cc25a4cdf5c2cf8c159a23a4a42ebe918698732cc72582ac629"
+    },
+    "Worldsemi WS2812B-V5/W": {
+      "by": "SpecTrace document pass",
+      "complete": true,
+      "reason": "Scope inspected. Unresolved conditions stay open. No measurement or unit qualification.",
+      "scope": "934c4818cf07c9d17f4e7e9cae9bad5d8632d6fcc15aeba5f28ca7fe2c4c661b"
+    }
+  },
+  "title": "Pixel with existing translator"
+}

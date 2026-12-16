@@ -1,0 +1,987 @@
+{
+  "board": {
+    "connections": {
+      "1": {
+        "net": "MUTE",
+        "peers": [
+          "MCU.5",
+          "R1.1"
+        ],
+        "role": "OE_N"
+      },
+      "2": {
+        "net": "SYNC",
+        "peers": [
+          "MCU.7"
+        ],
+        "role": "A"
+      },
+      "3": {
+        "net": "0V",
+        "peers": [
+          "MCU.12",
+          "ADC.3"
+        ],
+        "role": "GND"
+      },
+      "4": {
+        "net": "TRIG",
+        "peers": [
+          "ADC.8"
+        ],
+        "role": "Y"
+      },
+      "5": {
+        "net": "3V3",
+        "peers": [
+          "C1.1",
+          "U1.2"
+        ],
+        "role": "VDD"
+      }
+    },
+    "firmware": {
+      "enable": "active-low",
+      "function": "buffer",
+      "polarity": "straight",
+      "protocol": "gate",
+      "rate": "2 MHz",
+      "wait": "1 ms"
+    },
+    "fixed": {
+      "boot": "disabled",
+      "budget": "18 mA",
+      "capacitance": "15..25 pF",
+      "clearance": "1.55 mm",
+      "delay_budget": "10 ns",
+      "drive": "push-pull",
+      "driver_high": "3.0 V",
+      "driver_low": "0.22 V",
+      "input_peak": "3.4 V",
+      "load_high": "2 mA",
+      "load_low": {
+        "nominal": "2 mA",
+        "tolerance": "10%"
+      },
+      "off_budget": "20 uA",
+      "off_peak": "3.3 V",
+      "off_state": "high-Z",
+      "receiver_high": {
+        "of": "vdd",
+        "scale": "0.7"
+      },
+      "receiver_low": {
+        "of": "vdd",
+        "scale": "0.3"
+      },
+      "sink_reserve": "1 mA",
+      "source_reserve": "1 mA"
+    },
+    "footprint": "SOT-23-5/0.95",
+    "modes": [
+      {
+        "name": "Run",
+        "temperature": "-20..70 C",
+        "vdd": "3.2..3.4 V"
+      }
+    ],
+    "profile": "logic",
+    "ref": "U9"
+  },
+  "candidate": "DEMO-G15-Q5",
+  "documents": [
+    {
+      "applies": [
+        "DEMO-G10-Q5"
+      ],
+      "date": "2025-05-12",
+      "id": "DEMO-G10-Q5",
+      "kind": "datasheet",
+      "revision": "A",
+      "rows": [
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "footprint",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "footprint",
+          "value": "SOT-23-5/0.95"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "pins",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "OE_N",
+            "2": "A",
+            "3": "GND",
+            "4": "Y",
+            "5": "VDD"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "height_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "height_max",
+          "value": "1.25 mm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "vdd_min",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "3 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "vdd_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "3.6 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "temp_min",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-40 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "temp_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "85 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "icc_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "icc_max",
+          "value": "10 mA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "vih",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.65"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "vil",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.25"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "input_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "input_max",
+          "value": "3.6 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "iih_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "iih_max",
+          "value": "5 uA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "iil_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "iil_max",
+          "value": "5 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "drive",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "push-pull"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "protocol",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "gate"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "rate_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "rate_max",
+          "value": "8 MHz"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "boot",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "boot",
+          "value": "disabled"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "startup_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "startup_max",
+          "value": "50 us"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "3 · VDD at zero, all signal inputs from 0 to 4.5 V"
+            ],
+            "page": 1,
+            "row": "off_state",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "off_state",
+          "value": "high-Z"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "3 · VDD at zero, all signal inputs from 0 to 4.5 V"
+            ],
+            "page": 1,
+            "row": "off_input_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "off_input_max",
+          "value": "4.5 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "3 · VDD at zero, all signal inputs from 0 to 4.5 V"
+            ],
+            "page": 1,
+            "row": "ioff_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "ioff_max",
+          "value": "8 uA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "1 · magnitude from zero through 4 mA at the selected output"
+            ],
+            "page": 1,
+            "row": "voh",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "min",
+          "key": "voh",
+          "value": {
+            "of": "vdd",
+            "offset": "-300 mV",
+            "scale": "1"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "1 · magnitude from zero through 4 mA at the selected output"
+            ],
+            "page": 1,
+            "row": "vol",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "vol",
+          "value": "300 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "1 · magnitude from zero through 4 mA at the selected output"
+            ],
+            "page": 1,
+            "row": "ioh_test",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "ioh_test",
+          "value": "4 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "1 · magnitude from zero through 4 mA at the selected output"
+            ],
+            "page": 1,
+            "row": "iol_test",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "iol_test",
+          "value": "4 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "2 · total pin plus trace and receiver load no greater than 35 pF"
+            ],
+            "page": 1,
+            "row": "cl_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "cl_max",
+          "value": "35 pF"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "2 · total pin plus trace and receiver load no greater than 35 pF"
+            ],
+            "page": 1,
+            "row": "delay_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "delay_max",
+          "value": "8 ns"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "function",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "function",
+          "value": "buffer"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "enable",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "enable",
+          "value": "active-low"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "polarity",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "polarity",
+          "value": "straight"
+        }
+      ],
+      "source": "fixture:logic/DEMO-G10-Q5",
+      "status": "validated"
+    },
+    {
+      "applies": [
+        "DEMO-G15-Q5"
+      ],
+      "date": "2025-05-12",
+      "id": "DEMO-G15-Q5",
+      "kind": "datasheet",
+      "revision": "A",
+      "rows": [
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "footprint",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "footprint",
+          "value": "SOT-23-5/0.95"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "pins",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "OE_N",
+            "2": "A",
+            "3": "GND",
+            "4": "Y",
+            "5": "VDD"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "height_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "height_max",
+          "value": "1.25 mm"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "vdd_min",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "3 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "vdd_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "3.6 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "temp_min",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-40 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "temp_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "85 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "icc_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "icc_max",
+          "value": "10 mA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "vih",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.65"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "vil",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.25"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "input_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "input_max",
+          "value": "3.6 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "iih_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "iih_max",
+          "value": "5 uA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "iil_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "iil_max",
+          "value": "5 uA"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "drive",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "push-pull"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "protocol",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "gate"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "rate_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "rate_max",
+          "value": "8 MHz"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "boot",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "boot",
+          "value": "disabled"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "startup_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "startup_max",
+          "value": "50 us"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "3 · VDD at zero, all signal inputs from 0 to 4.5 V"
+            ],
+            "page": 1,
+            "row": "off_state",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "off_state",
+          "value": "high-Z"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "3 · VDD at zero, all signal inputs from 0 to 4.5 V"
+            ],
+            "page": 1,
+            "row": "off_input_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "off_input_max",
+          "value": "4.5 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "3 · VDD at zero, all signal inputs from 0 to 4.5 V"
+            ],
+            "page": 1,
+            "row": "ioff_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "ioff_max",
+          "value": "8 uA"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "1 · magnitude from zero through 4 mA at the selected output"
+            ],
+            "page": 1,
+            "row": "voh",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "min",
+          "key": "voh",
+          "value": {
+            "of": "vdd",
+            "offset": "-300 mV",
+            "scale": "1"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "1 · magnitude from zero through 4 mA at the selected output"
+            ],
+            "page": 1,
+            "row": "vol",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "vol",
+          "value": "300 mV"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "1 · magnitude from zero through 4 mA at the selected output"
+            ],
+            "page": 1,
+            "row": "ioh_test",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "ioh_test",
+          "value": "4 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "1 · magnitude from zero through 4 mA at the selected output"
+            ],
+            "page": 1,
+            "row": "iol_test",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "iol_test",
+          "value": "4 mA"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "2 · total pin plus trace and receiver load no greater than 35 pF"
+            ],
+            "page": 1,
+            "row": "cl_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "cl_max",
+          "value": "35 pF"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [
+              "2 · total pin plus trace and receiver load no greater than 35 pF"
+            ],
+            "page": 1,
+            "row": "delay_max",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "max",
+          "key": "delay_max",
+          "value": "9.5 ns"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "function",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "function",
+          "value": "buffer"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "enable",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "enable",
+          "value": "active-low"
+        },
+        {
+          "cite": {
+            "column": "STATEMENT",
+            "header": "SOT-23-5 · 3.0 to 3.6 V · −40 to 85 °C unless noted",
+            "notes": [],
+            "page": 1,
+            "row": "polarity",
+            "table": "F1 · Guaranteed interface"
+          },
+          "grade": "statement",
+          "key": "polarity",
+          "value": "straight"
+        }
+      ],
+      "source": "fixture:logic/DEMO-G15-Q5",
+      "status": "validated"
+    }
+  ],
+  "format": "spectrace/1",
+  "id": "control",
+  "incumbent": "DEMO-G10-Q5",
+  "privacy": "public",
+  "reviews": {
+    "DEMO-G10-Q5": {
+      "by": "SpecTrace fixture author",
+      "complete": true,
+      "reason": "Closed fictional device and board contract. Checked all F1 rows and any applicable correction.",
+      "scope": "c093f91bf6ff28559cfdd1be8581d0a944ace88dd37edf10955e0d46ded3a56b"
+    },
+    "DEMO-G15-Q5": {
+      "by": "SpecTrace fixture author",
+      "complete": true,
+      "reason": "Closed fictional device and board contract. Checked all F1 rows and any applicable correction.",
+      "scope": "066ee99428218b979142c91ce7892e6de8ec4a786b0d9b0a599186d6247beff7"
+    }
+  },
+  "title": "Reference buffer"
+}

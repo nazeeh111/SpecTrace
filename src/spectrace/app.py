@@ -1,0 +1,140 @@
+"""Portable reports and a loopback-only, in-memory comparison UI."""
+
+from __future__ import annotations
+
+import webbrowser
+from base64 import b64encode
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib.resources import files
+from secrets import compare_digest, token_urlsafe
+from urllib.parse import urlsplit
+
+from .codec import canonical, loads, require
+from .replay import replay, seal, verify
+
+
+def render(pack):
+    if "payload" in pack:
+        verify(pack)
+        return pack
+    return seal(replay(pack))
+
+
+def page(cases, token=""):
+    require(bool(cases), "At least one case required")
+    data = canonical({"cases": [render(c) for c in cases], "token": token})
+    root = files("spectrace").joinpath("web")
+
+    def asset(name):
+        return root.joinpath(name).read_text(encoding="utf-8")
+
+    fonts = root.joinpath("fonts")
+    styles = ["/* " + fonts.joinpath("OFL.txt").read_text(encoding="utf-8") + " */"]
+    for family, weight in (("Sans", "Regular"), ("Sans", "SemiBold"), ("Mono", "Regular")):
+        blob = b64encode(fonts.joinpath(f"IBMPlex{family}-{weight}.woff2").read_bytes()).decode()
+        styles.append(
+            "@font-face{font-family:'IBM Plex "
+            + family
+            + "';font-weight:"
+            + ("600" if weight == "SemiBold" else "400")
+            + ";font-display:swap;src:url(data:font/woff2;base64,"
+            + blob
+            + ") format('woff2')}"
+        )
+    return (
+        asset("index.html")
+        .replace("@STYLE@", "".join(styles) + asset("style.css"))
+        .replace("@APP@", asset("app.js"))
+        .replace("@NONCE@", token_urlsafe(24))
+        .replace(
+            "@STATE@", data.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        )
+    )
+
+
+class Session:
+    """A running instance has no write endpoint, filesystem browser or remote transport."""
+
+    def __init__(self, cases):
+        self.token = token_urlsafe(32)
+        self.body = page(cases, self.token).encode()
+
+    def compute(self, origin, authority, token, raw):
+        require(
+            urlsplit(origin).scheme == "http"
+            and origin == "http://" + authority
+            and authority.startswith("127.0.0.1:"),
+            "Use the local SpecTrace tab",
+        )
+        require(compare_digest(self.token, token), "Session expired")
+        require(0 < len(raw) <= 8_000_000, "Input must be under 8 MB")
+        return canonical(render(loads(raw))).encode()
+
+
+def handler(session):
+    class Local(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        @property
+        def authority(self):
+            return "127.0.0.1:" + str(self.server.server_port)
+
+        def reply(self, code, data, mime="application/json"):
+            self.send_response(code)
+            self.send_header("Content-Type", mime + "; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self):
+            if self.path != "/" or self.headers.get("Host") != self.authority:
+                return self.reply(404, b"{}")
+            self.reply(200, session.body, "text/html")
+
+        def do_POST(self):
+            if (
+                self.path != "/compute"
+                or self.headers.get("Host") != self.authority
+                or self.headers.get_content_type() != "application/json"
+            ):
+                return self.reply(403, b"{}")
+            try:
+                size = int(self.headers.get("Content-Length", "0"))
+                require(0 < size <= 8_000_000, "Invalid request size")
+                raw = self.rfile.read(size)
+                result = session.compute(
+                    self.headers.get("Origin", ""),
+                    self.authority,
+                    self.headers.get("X-SpecTrace", ""),
+                    raw,
+                )
+            except (
+                TypeError,
+                KeyError,
+                ValueError,
+                IndexError,
+                AttributeError,
+                ArithmeticError,
+                RecursionError,
+            ) as exc:
+                return self.reply(400, canonical({"error": str(exc)}).encode())
+            self.reply(200, result)
+
+    return Local
+
+
+def serve(cases, port=0, browser=True):
+    with ThreadingHTTPServer(("127.0.0.1", port), handler(Session(cases))) as server:
+        url = f"http://127.0.0.1:{server.server_port}/"
+        print("SpecTrace is running at", url, flush=True)
+        if browser:
+            webbrowser.open(url)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass

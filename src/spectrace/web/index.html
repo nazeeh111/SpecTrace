@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-@NONCE@'; script-src 'nonce-@NONCE@'; connect-src 'self'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<title>SpecTrace · Substitution review</title>
+<style nonce="@NONCE@">@STYLE@</style>
+</head>
+<body>
+<header><a href="#main" class="brand" aria-label="SpecTrace, skip to verdict"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h8V5h15M29 20h-8v7H6M4 21h7V11m17 0h-7v10M16 4v24"/></svg>SpecTrace</a><span id="crumb">Substitution review</span><div class="actions">
+<button id="import">Import case</button><input hidden type="file" id="file" accept=".json">
+<button id="export" class="primary">Export replay</button>
+</div></header>
+<aside><div class="navtitle">Board positions</div><nav id="cases" aria-label="Board positions"></nav>
+<label class="mobile" for="picker">Position</label><select id="picker" class="mobile"></select>
+<div class="foot"><b id="local">Offline report</b><span>Document support only</span><span>Hardware untested</span></div></aside>
+<main id="main">
+<div class="intro"><div><h1 id="title"></h1><div id="scope" class="sub"></div></div><button id="edit">Inspect inputs</button></div>
+<div id="parts" class="tabs" aria-label="Select part"></div>
+<div class="headline" id="headline" aria-live="polite"></div>
+<div class="lower">
+<section class="checks"><div class="section-head"><h2>Requirements <span id="total"></span></h2><select id="filter" aria-label="Filter requirements"><option value="">All states</option><option value="open">Open checks</option><option>failed</option><option>unknown</option><option>conflicting</option><option>supported</option></select></div>
+<div class="row labels"><span>Requirement</span><span>Margin</span><span>Document</span></div>
+<div id="rows"></div></section>
+<section class="evidence" tabindex="-1" id="evidence" aria-label="Evidence"></section>
+</div>
+<footer>Document support applies only to these inputs. No hardware qualification.</footer>
+</main>
+<dialog id="modal"><div class="section-head"><h2 id="modalTitle">Inputs</h2><button id="close">Close</button></div><p id="hint"></p>
+<textarea id="json" aria-label="Case JSON" spellcheck="false"></textarea>
+<p role="alert" id="error"></p><div class="actions"><button id="download">Save case</button><button class="primary" id="compute">Recompute</button></div></dialog>
+<noscript>Enable JavaScript to inspect the local report, or run spectrace check with --all.</noscript>
+<script type="application/json" id="data" nonce="@NONCE@">@STATE@</script>
+<script nonce="@NONCE@">@APP@</script></body></html>

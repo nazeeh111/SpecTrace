@@ -1,0 +1,17 @@
+Reviewed packet `aae9aa0d2d0577cc6b7794c681d9e3026879b0b5e355e3fa4f4b3df47c576935`, verified current. **Changes required.** The reference cases correctly report candidate delay margins of +0.5 ns and −1.5 ns after E1. Both serialized replays verify. Appending E1 recomputes only the candidate.
+
+I used in-memory copies of `sync.json` with refreshed reviews unless specified. The following observations would resolve each finding.
+
+| Severity | Location and reproduction | Expected observation |
+|---|---|---|
+| High | `evidence.py:105–115,249–257` — append a notice with `applies=["OTHER"]` and a `ban` targeting `DEMO-G12-Q5`. Without refreshing review, both results are reused and endorsed. An unconditional wildcard ban with `applies=["*"]` and `target="*"` also disappears after review. | Reject contradictory scope before filtering and enforce wildcard bans. |
+| High | `evidence.py:174–203` — in `corrected.json`, E1 `when={"rate":"2000 kHz"}` passes at 2 MHz. `when={"vdd":"3.3 V"}` passes within 3.2–3.4 V. | Equivalent quantities fail identically. A crossing condition blocks support. |
+| High | `evidence.py:35–42,282` — set F1 delay to 11.5 ns, E1 to 9 ns and E1 date to `20250101`. January supersedes May 2025, endorsing the device. | Reject the compact date or compare parsed dates and block stale supersession. |
+| High | `evidence.py:258–260,303–311` — candidate `delay_max` still supports with header `SIMULATED ONLY`, column `MIN`, or a note saying `Typical only. No guaranteed maximum.` Moving it to a `kind=board` document scoped to the candidate also supports. | Contradictory or ineligible evidence blocks support. |
+| High | `units.py:118–120,134–136` — set `driver_high={"of":"vdd","scale":"0","offset":"2.95..3.05 V"}`, add independent `driver_high.offset="2.9..3 V"`, and reference that field at scale 1 for `vih`. Endorsed at +0.05 V. Renaming the independent field yields −0.05 V. | Both names yield −0.05 V or ambiguous names are rejected. |
+| High | `engine.py:69–98` — copy pad 3’s net and peers to pad 5. VDD and GND share a net and the case passes. | Contradictory connectivity blocks support. |
+| High | `engine.py:196–212` — isolated `bus_rows` with 3.3 V, 1 kΩ, 100 pF, 0.5 mA leakage, 4 mA sink and 100 ns rise limit passes at 84.7298 ns. The modeled 2.8 V released level gives 130.668 ns between 30% and 70% VDD under constant sink leakage. | Account for leakage in the rise bound or leave this check unresolved. |
+| Medium | `engine.py:290–305,335–339` — a Sleep-only ban hides Run’s 0.5 ns boundary. With `driver_high="2.2 V"` and `input_peak="2.205 V"`, increasing the former by the suggested 0.01 V returns unknown after review. A delay limit defined as budget minus 0.01 ns retains its margin after the suggested decrease. | Preserve the active limiting check, include newly introduced inventory problems, and verify shared-variable boundaries by reevaluation. |
+| Medium | `engine.py:78`, `replay.py:24–35,48–51` — empty peers on pads 1 and 2 and reverse connection key order. `verify(loads(canonical(seal(replay(p)))))` raises `Recorded verdict does not recompute`. Incremental and full results differ after sorting. | The same diagnostic survives canonical serialization and full and incremental results agree. |
+
+Read `reviews/requirements.md`, `src/spectrace/{__init__,codec,engine,evidence,profiles,replay,units}.py` and `src/spectrace/examples/{sync,corrected,E1}.json`. No files changed. No hardware, network, or disk-journal tests.

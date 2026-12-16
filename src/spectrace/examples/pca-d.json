@@ -1,0 +1,540 @@
+{
+  "board": {
+    "connections": {
+      "1": {
+        "net": "VCCA",
+        "peers": [
+          "U5.2"
+        ],
+        "role": "VCCA"
+      },
+      "2": {
+        "net": "SCLA",
+        "peers": [
+          "MCU.9"
+        ],
+        "role": "SCLA"
+      },
+      "3": {
+        "net": "SDAA",
+        "peers": [
+          "MCU.10"
+        ],
+        "role": "SDAA"
+      },
+      "4": {
+        "net": "GND",
+        "peers": [
+          "J1.1"
+        ],
+        "role": "GND"
+      },
+      "5": {
+        "net": "EN",
+        "peers": [
+          "MCU.4"
+        ],
+        "role": "EN"
+      },
+      "6": {
+        "net": "SDAB",
+        "peers": [
+          "SENSOR.3"
+        ],
+        "role": "SDAB"
+      },
+      "7": {
+        "net": "SCLB",
+        "peers": [
+          "SENSOR.4"
+        ],
+        "role": "SCLB"
+      },
+      "8": {
+        "net": "VCCB",
+        "peers": [
+          "U1.5"
+        ],
+        "role": "VCCB"
+      }
+    },
+    "firmware": {
+      "arbitration": false,
+      "enable_hold": "500 ns",
+      "enable_setup": "500 ns",
+      "hold": "300 ns",
+      "protocol": "I2C",
+      "rate": "100 kHz",
+      "setup": "300 ns",
+      "stretch": true,
+      "wait": "1 ms"
+    },
+    "fixed": {
+      "ab_budget": "300 ns",
+      "b_accelerator": false,
+      "b_bus_leak": "10 uA",
+      "b_capacitance": "100 pF",
+      "b_driver_high": "3.25 V",
+      "b_driver_low": "0.3 V",
+      "b_pullup": "2.1..2.3 kohm",
+      "b_receiver_high": "2.31 V",
+      "b_receiver_low": "0.99 V",
+      "ba_budget": "300 ns",
+      "boot": "enabled",
+      "budget": "20 mA",
+      "bus_leak": "10 uA",
+      "capacitance": "80 pF",
+      "cascade": "none",
+      "clearance": "2 mm",
+      "contending_low": "0.35 V",
+      "drive": "open-drain",
+      "driver_high": "1.75 V",
+      "driver_low": "0.2 V",
+      "enable_idle": true,
+      "input_peak": "1.8 V",
+      "off_budget": "50 uA",
+      "off_peak": "3.3 V",
+      "off_state": "high-Z",
+      "open_drain": true,
+      "pullup": "2.1..2.3 kohm",
+      "receiver_high": "1.26 V",
+      "receiver_low": "0.5 V",
+      "rise_window": "30-70",
+      "sink_reserve": "1 mA",
+      "source_reserve": "1 mA"
+    },
+    "footprint": "SOIC-8/D",
+    "modes": [
+      {
+        "name": "Acquisition",
+        "temperature": "0..50 C",
+        "vccb": "3.3 V",
+        "vdd": "1.8 V"
+      }
+    ],
+    "profile": "repeater",
+    "ref": "U3"
+  },
+  "candidate": "TI PCA9517DR",
+  "documents": [
+    {
+      "applies": [
+        "TI TCA9517DR"
+      ],
+      "date": "2017-07",
+      "id": "SCPS242D",
+      "kind": "datasheet",
+      "revision": "D",
+      "rows": [
+        {
+          "cite": {
+            "column": "Name",
+            "header": "SOIC-8 top view",
+            "notes": [],
+            "page": 4,
+            "row": "1–8",
+            "table": "§6 · Pin functions"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "VCCA",
+            "2": "SCLA",
+            "3": "SDAA",
+            "4": "GND",
+            "5": "EN",
+            "6": "SDAB",
+            "7": "SCLB",
+            "8": "VCCB"
+          }
+        },
+        {
+          "cite": {
+            "column": "text",
+            "header": "Two-channel buffer",
+            "notes": [],
+            "page": 1,
+            "row": "I2C",
+            "table": "Features"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "I2C"
+        },
+        {
+          "cite": {
+            "column": "text",
+            "header": "Open drain",
+            "notes": [],
+            "page": 1,
+            "row": "I2C I/O",
+            "table": "Features"
+          },
+          "grade": "statement",
+          "key": "open_drain",
+          "value": true
+        },
+        {
+          "cite": {
+            "column": "text",
+            "header": "Open drain",
+            "notes": [],
+            "page": 1,
+            "row": "I2C I/O",
+            "table": "Features"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "open-drain"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Operating free-air range",
+            "notes": [
+              "(1) Low-voltage rail"
+            ],
+            "page": 5,
+            "row": "VCCA",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "min",
+          "key": "vdd_min",
+          "value": "0.9 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [
+              "(1) Low-voltage rail"
+            ],
+            "page": 5,
+            "row": "VCCA",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "vdd_max",
+          "value": "5.5 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 5,
+            "row": "VCCB",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "min",
+          "key": "vccb_min",
+          "value": "2.7 V"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 5,
+            "row": "VCCB",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "vccb_max",
+          "value": "5.5 V"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 5,
+            "row": "TA",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "min",
+          "key": "temp_min",
+          "value": "-40 C"
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 5,
+            "row": "TA",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "temp_max",
+          "value": "85 C"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 5,
+            "row": "VIH · SDAA/SCLA",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "min",
+          "key": "vih",
+          "value": {
+            "of": "vdd",
+            "scale": "0.7"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 5,
+            "row": "VIL · SDAA/SCLA",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "vil",
+          "value": {
+            "of": "vdd",
+            "scale": "0.3"
+          }
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Operating free-air range",
+            "notes": [],
+            "page": 5,
+            "row": "VIH · SDAB/SCLB",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "min",
+          "key": "b_vih",
+          "value": {
+            "of": "vccb",
+            "scale": "0.7"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "Operating free-air range",
+            "notes": [
+              "(2) First low only, subsequent lows use VILC"
+            ],
+            "page": 5,
+            "row": "VIL · SDAB/SCLB",
+            "table": "§7.3 · Recommended Operating Conditions"
+          },
+          "grade": "max",
+          "key": "b_vil",
+          "value": {
+            "of": "vccb",
+            "scale": "0.3"
+          }
+        },
+        {
+          "cite": {
+            "column": "MAX",
+            "header": "VCCB 2.7–5.5 V · TA −40 to 85 °C · GND 0 V",
+            "notes": [
+              "p. 5 note 2 · applies after the initial low"
+            ],
+            "page": 6,
+            "row": "VILC · SDAB/SCLB",
+            "table": "§7.5 · Electrical Characteristics"
+          },
+          "grade": "max",
+          "key": "b_vilc",
+          "value": "0.4 V",
+          "when": {
+            "temperature": {
+              "range": "-40..85 C",
+              "unit": "C"
+            },
+            "vccb": {
+              "range": "2.7..5.5 V",
+              "unit": "V"
+            }
+          }
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Recommended free-air temperature",
+            "notes": [
+              "(1) Both bus and repeater port idle on EN changes"
+            ],
+            "page": 6,
+            "row": "tsu · before START",
+            "table": "§7.6 · Timing Requirements"
+          },
+          "grade": "min",
+          "key": "enable_setup_min",
+          "value": "100 ns"
+        },
+        {
+          "cite": {
+            "column": "MIN",
+            "header": "Recommended free-air temperature",
+            "notes": [
+              "(1) Both bus and repeater port idle on EN changes"
+            ],
+            "page": 6,
+            "row": "th · after STOP",
+            "table": "§7.6 · Timing Requirements"
+          },
+          "grade": "min",
+          "key": "enable_hold_min",
+          "value": "100 ns"
+        },
+        {
+          "cite": {
+            "column": "Note 1",
+            "header": "Recommended free-air temperature",
+            "notes": [
+              "(1) Both bus and repeater port idle on EN changes"
+            ],
+            "page": 6,
+            "row": "tsu and th",
+            "table": "§7.6 · Timing Requirements"
+          },
+          "grade": "statement",
+          "key": "enable_idle",
+          "value": true
+        },
+        {
+          "cite": {
+            "column": "Hand-off",
+            "header": "TCA9517 only",
+            "notes": [
+              "§10.2.2.1 p. 13 · minimize overshoot. No quantified bound here."
+            ],
+            "page": 11,
+            "row": "Clock stretching",
+            "table": "§9.3.5"
+          },
+          "grade": "statement",
+          "key": "stretch",
+          "value": true,
+          "when": {
+            "handoff_verified": true
+          }
+        }
+      ],
+      "source": "https://www.ti.com/lit/ds/symlink/tca9517.pdf",
+      "status": "validated"
+    },
+    {
+      "applies": [
+        "TI PCA9517DR"
+      ],
+      "date": "2012-03",
+      "id": "SCPS157D",
+      "kind": "datasheet",
+      "revision": "D",
+      "rows": [
+        {
+          "cite": {
+            "column": "Name",
+            "header": "SOIC-8 top view",
+            "notes": [],
+            "page": 1,
+            "row": "1–8",
+            "table": "D package"
+          },
+          "grade": "statement",
+          "key": "pins",
+          "value": {
+            "1": "VCCA",
+            "2": "SCLA",
+            "3": "SDAA",
+            "4": "GND",
+            "5": "EN",
+            "6": "SDAB",
+            "7": "SCLB",
+            "8": "VCCB"
+          }
+        },
+        {
+          "cite": {
+            "column": "text",
+            "header": "Two-channel buffer",
+            "notes": [],
+            "page": 1,
+            "row": "I2C",
+            "table": "Features"
+          },
+          "grade": "statement",
+          "key": "protocol",
+          "value": "I2C"
+        },
+        {
+          "cite": {
+            "column": "text",
+            "header": "Open drain",
+            "notes": [],
+            "page": 1,
+            "row": "I2C I/O",
+            "table": "Features"
+          },
+          "grade": "statement",
+          "key": "open_drain",
+          "value": true
+        },
+        {
+          "cite": {
+            "column": "text",
+            "header": "Open drain",
+            "notes": [],
+            "page": 1,
+            "row": "I2C I/O",
+            "table": "Features"
+          },
+          "grade": "statement",
+          "key": "drive",
+          "value": "open-drain"
+        },
+        {
+          "cite": {
+            "column": "Changes",
+            "header": "SCPS157D",
+            "notes": [
+              "Clock stretching and arbitration support references removed before D",
+              "C → D concerns package marking"
+            ],
+            "page": 12,
+            "row": "B → C",
+            "table": "Revision History"
+          },
+          "grade": "example",
+          "key": "stretch",
+          "value": "No positive support claim"
+        }
+      ],
+      "source": "https://atta.szlcsc.com/upload/public/pdf/source/20140425/1457707046536.pdf",
+      "status": "validated"
+    }
+  ],
+  "format": "spectrace/1",
+  "id": "repeater",
+  "incumbent": "TI TCA9517DR",
+  "privacy": "public",
+  "reviews": {
+    "TI PCA9517DR": {
+      "by": "SpecTrace document pass",
+      "complete": true,
+      "reason": "Scope inspected. Unresolved conditions stay open. No measurement or unit qualification.",
+      "scope": "cbb6f45f75e11c4e79cb7aefa71b0835d1bb443df03e6da416afb3171a7ee86f"
+    },
+    "TI TCA9517DR": {
+      "by": "SpecTrace document pass",
+      "complete": true,
+      "reason": "Scope inspected. Unresolved conditions stay open. No measurement or unit qualification.",
+      "scope": "de700cbb6584e813707edffb6a807450d464d80a2f99df43321ff2f5f1d2a240"
+    }
+  },
+  "title": "Clock stretching · SCPS157D"
+}
