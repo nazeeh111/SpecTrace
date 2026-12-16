@@ -20,6 +20,25 @@ def proposal_id(pending):
     return digest(pending)
 
 
+def review_form(pause):
+    """Supply blank dispositions. Every action still needs an explicit decision."""
+    require(
+        isinstance(pause.get("proposals"), list) and nonempty(pause.get("proposal")),
+        "Expected a pending graph review",
+    )
+    return {
+        "proposal": pause["proposal"],
+        "reviewer": "",
+        "reason": "",
+        "coverage_checked": False,
+        "rows": [
+            {"id": x["id"], "action": "undecided", "claim": deepcopy(x["claim"]), "reason": ""}
+            for x in pause["proposals"]
+        ],
+        "additional": [],
+    }
+
+
 def adjudicate(pending, decision):
     require(decision.get("proposal") == proposal_id(pending), "Review addresses a different proposal")
     require(
@@ -38,6 +57,10 @@ def adjudicate(pending, decision):
             and nonempty(action.get("reason")),
             "Resolve each proposal in order with a reason",
         )
+        if action["action"] == "accept" and "claim" in action:
+            require(
+                digest(action["claim"]) == digest(candidate["claim"]), "Use correct for an edited claim"
+            )
         if action["action"] == "reject":
             continue
         rows.append(action["claim"] if action["action"] == "correct" else candidate["claim"])

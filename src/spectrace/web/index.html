@@ -17,7 +17,7 @@
 <label class="mobile" for="picker">Position</label><select id="picker" class="mobile"></select>
 <div class="foot"><b id="local">Offline report</b><span>Document support only</span><span>Hardware untested</span></div></aside>
 <main id="main">
-<div class="intro"><div><h1 id="title"></h1><div id="scope" class="sub"></div></div><button id="edit">Inspect inputs</button></div>
+<div class="intro"><div><h1 id="title"></h1><div id="scope" class="sub"></div></div><div class="actions input-actions"><button id="addDoc" hidden>Add evidence</button><button id="edit">Inspect inputs</button></div></div>
 <div id="parts" class="tabs" aria-label="Select part"></div>
 <div class="headline" id="headline" aria-live="polite"></div>
 <div id="compare" hidden></div>
@@ -40,6 +40,21 @@
 <div id="form" hidden></div>
 <textarea id="json" aria-label="Case JSON" spellcheck="false"></textarea>
 <p role="alert" id="error"></p><div class="actions"><button id="download">Save case</button><button class="primary" id="compute">Recompute</button></div></dialog>
+<dialog id="reviewDialog">
+<div class="section-head"><h2 id="reviewTitle">Review coverage</h2><button id="cancelReview">Close</button></div>
+<p id="reviewTarget"></p><div id="docs"></div>
+<div id="signature">
+<label>Reviewer<input id="reviewer" autocomplete="off"></label>
+<label>Review rationale<input id="reason" autocomplete="off"></label>
+<label class="confirm"><input id="confirmed" type="checkbox">I checked the complete position, firmware, source revisions, conditions, footnotes and restrictions for this part.</label>
+</div>
+<div id="newDoc">
+<label>Evidence JSON<input type="file" id="docFile" accept=".json"></label>
+<p>Use a local staged or validated document. It will be added to a copy. A new review is needed for each affected part.</p>
+</div>
+<p class="failed" role="alert" id="reviewError"></p>
+<div class="actions"><button class="primary" id="applyReview">Record review</button></div>
+</dialog>
 <noscript>Enable JavaScript to inspect the local report, or run spectrace check with --all.</noscript>
 <script type="application/json" id="data" nonce="@NONCE@">@STATE@</script>
 <script nonce="@NONCE@">@APP@</script></body></html>

@@ -9,20 +9,24 @@ mkdir -p local
 spectrace document fixtures/notice.txt --id E2 --revision 2 --date 2026-01-04 --kind erratum --applies DEMO-G12-Q5 -o local/staged.json
 spectrace propose local/staged.json local/review.db delay-recheck -o local/proposals.json
 spectrace resume local/review.db delay-recheck -o local/recovered.json
+spectrace review-form local/recovered.json -o local/decision.json
 ```
 
 LangChain composes a table parser and a proposal normalizer. PDF pages retain text and detected grids. Pipe-delimited text supports reproducible review exercises. The built-in parser recognizes simple symbol, Min/Typ/Max, unit and condition columns. Read merged cells, notes, alternate pin functions, variant splits and restrictions in the original. Missing headers, drawing-only pages and OCR gaps require transcription. Review the complete page set, including material outside the retrieved table.
 
 LangGraph stores a local SQLite checkpoint before an explicit review interrupt. An existing thread returns the previous checkpoint without extracting again. Change the source and use a fresh thread. The older checkpoint remains readable. The same decision can be retrieved again after a crash. Different answers cannot overwrite a finished thread.
 
-In a separate decision file copy the proposal digest from the returned envelope. Decide every numbered proposal and give a reason. Use `correct` with the full corrected claim to attach header, note, guard and supersession details. The additional array accepts omitted restrictions and other manually checked facts. Review coverage before setting the confirmation flag. [The round-trip test](../tests/test_review.py) gives an executable example including a stale response.
+The form copies the proposal digest and leaves every action undecided. Open `local/decision.json` and fill in the reviewer and rationale. Choose `accept`, `correct` or `reject` for each numbered row in order and give each decision a reason. Editing the claim on an accepted row is an error. Use `correct` with the full corrected claim to attach header, note, guard and supersession details. The additional array accepts omitted restrictions and other manually checked facts. Review coverage before setting the confirmation flag. [The round-trip test](../tests/test_review.py) gives an executable example including a stale response.
 
 ```sh
 spectrace resume local/review.db delay-recheck --decision local/decision.json -o local/validated.json
 spectrace example sync -o local/position.json
-spectrace add local/position.json local/validated.json -o local/updated.json
+spectrace add local/position.json local/staged.json -o local/pending.json
+spectrace add local/pending.json local/validated.json -o local/updated.json
 spectrace check local/updated.json --all
 ```
+
+In the running app, use **Add evidence** with the staged JSON. A copy of the position appears in the list and pending evidence blocks endorsement. Use the same action with the validated document to complete that pending entry. Its ID, kind, source, SHA-256, revision, date and target list must match. This preserves the earlier snapshot. **Review scope** opens the affected part's inventory. Inspect the full documents, board and firmware before confirming. Record the name and rationale for each affected part, then **Export replay** to keep the new review. A review records coverage and leaves failed checks in force. Use a journal for a durable chain of prior decisions.
 
 The accepted document still needs the position-level [scope review](input.md). For a changed PDF at an existing document ID, use `spectrace refresh CASE ID NEW_PDF --revision REV --date DATE -o local/changed.json`. Any change in the file digest, revision or date replaces the old rows with a pending source. This includes a new footnote outside every old citation. Save the original journal or replay before editing. The program has no automatic publisher feed.
 

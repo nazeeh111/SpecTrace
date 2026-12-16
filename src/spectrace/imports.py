@@ -12,7 +12,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from .codec import Invalid, nonempty, read, require
-from .evidence import POLICY, date_ok, validate
+from .evidence import POLICY, date_ok, document_problem, validate
 
 
 def _sexpr(text):
@@ -202,6 +202,35 @@ def import_document(path, *, doc_id, revision, date, kind, applies):
         "rows": [],
     }
     return {"document": document, "pages": pages, "privacy": "private"}
+
+
+def attach(pack, incoming):
+    """Append to a new snapshot or resolve the identical pending artifact."""
+    validate(pack)
+    require(isinstance(incoming, dict), "Expected an evidence document")
+    doc = incoming.get("document", incoming)
+    require(
+        isinstance(doc, dict) and doc.get("status") in ("pending", "validated"),
+        "Import a staged or reviewed document",
+    )
+    documents = list(pack["documents"])
+    prior = next((i for i, old in enumerate(documents) if old["id"] == doc.get("id")), None)
+    if prior is None:
+        documents.append(doc)
+    else:
+        old = documents[prior]
+        require(
+            old.get("status") == "pending"
+            and not document_problem(doc)
+            and isinstance(old.get("sha256"), str)
+            and all(
+                old.get(k) == doc.get(k)
+                for k in ("id", "kind", "revision", "date", "applies", "source", "sha256")
+            ),
+            "Duplicate document ID. Resolve the identical pending source or use refresh for a revision",
+        )
+        documents[prior] = doc
+    return validate({**pack, "privacy": "private", "documents": documents})
 
 
 def pio_pulses(path, frequency):

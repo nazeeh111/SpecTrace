@@ -37,7 +37,7 @@ python -m pip install .
 spectrace app
 ```
 
-Select a position, switch between the two parts and click a requirement to see the conditions, notes and exact source revision. Search for a signal such as `vih`, compare reviews, or edit the operating envelope and firmware. Import a case or verified replay as JSON. Export the result before closing the in-memory session. The app binds to loopback. In a restricted environment it can save a read-only viewer. Use `spectrace report -o local/review.html` to make a portable report directly.
+Select a position, switch between the two parts and click a requirement to see the conditions, notes and exact source revision. Search for a signal such as `vih`, compare reviews, or edit the operating envelope and firmware. Import a case or verified replay as JSON. **Add evidence** attaches a local document to a new copy. **Review scope** records who checked the changed sources and why. Export the result before closing the in-memory session. The app binds to loopback. In a restricted environment it can save a read-only viewer. Use `spectrace report -o local/review.html` to make a portable report directly.
 
 ## Try the evidence
 

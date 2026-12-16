@@ -160,6 +160,14 @@ function render() {
       "sub",
     ),
   );
+  const coverage = s.requirements.find(
+    (q) => q.key === "inventory" && q.detail.includes("stale coverage"),
+  );
+  if (token && coverage) {
+    const action = text("button", "Review scope", "reviewScope");
+    action.onclick = () => openReview(false);
+    block.append(action);
+  }
   el("headline").replaceChildren(block, graph(r));
   const alternatives = cases
     .map((item, i) => ({ p: item.payload, i }))
@@ -621,3 +629,75 @@ if (token) {
   el("edit").textContent = "Edit inputs";
 }
 render();
+
+let attaching = false;
+function openReview(add) {
+  attaching = add;
+  el("signature").hidden = add;
+  el("newDoc").hidden = !add;
+  el("reviewTitle").textContent = add ? "Add evidence" : "Review coverage";
+  el("reviewTarget").textContent = add ? payload().case.title : summary().part;
+  el("applyReview").textContent = add ? "Add and recheck" : "Record review";
+  el("docFile").value = "";
+  el("reviewError").textContent = "";
+  el("reviewer").value = "";
+  el("reason").value = "";
+  el("confirmed").checked = false;
+  const docs = el("docs");
+  docs.replaceChildren();
+  for (const d of payload().case.documents) {
+    if (
+      !add &&
+      !d.applies.some((x) => [summary().part, "@board", "*"].includes(x))
+    )
+      continue;
+    const item = text("details");
+    item.append(
+      text("summary", [d.id, d.revision, d.date, d.status].join(" · ")),
+      text("pre", JSON.stringify(d, null, 2)),
+    );
+    docs.append(item);
+  }
+  el("reviewDialog").showModal();
+}
+el("addDoc").hidden = !token;
+el("addDoc").onclick = () => openReview(true);
+el("cancelReview").onclick = () => el("reviewDialog").close();
+el("applyReview").onclick = async () => {
+  const submit = el("applyReview");
+  submit.disabled = true;
+  try {
+    const data = { snapshot: cases[index] };
+    if (attaching) {
+      const file = el("docFile").files[0];
+      if (!file) throw new Error("Choose a JSON evidence file");
+      data.document = await file.text();
+    } else {
+      Object.assign(data, {
+        role,
+        checked: el("confirmed").checked,
+        reviewer: el("reviewer").value,
+        reason: el("reason").value,
+      });
+    }
+    const response = await fetch(attaching ? "/attach" : "/attest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-SpecTrace": token },
+      body: JSON.stringify(data),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Review failed");
+    cases.unshift(result);
+    const restoreRole = role;
+    selectCase(0);
+    if (restoreRole !== "candidate") {
+      role = restoreRole;
+      render();
+    }
+    el("reviewDialog").close();
+  } catch (e) {
+    el("reviewError").textContent = e.message;
+  } finally {
+    submit.disabled = false;
+  }
+};

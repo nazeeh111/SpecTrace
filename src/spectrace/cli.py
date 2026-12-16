@@ -13,7 +13,7 @@ from .codec import Invalid, canonical, read, require, save
 from .demo import NAMES, citation, drill, example
 from .engine import evaluate
 from .evidence import review, scope_id, validate
-from .imports import assemble, import_board, import_document, pio_pulses
+from .imports import assemble, attach, import_board, import_document, pio_pulses
 from .replay import against, backup, history, record, replay, restore, seal, verify
 
 
@@ -146,6 +146,7 @@ def parser():
     p.add_argument("cases", nargs="*")
     p.add_argument("--port", type=int, default=0)
     p.add_argument("--no-browser", action="store_true")
+    emit(command("review-form", "prepare blank dispositions for a pending review", "pending"))
     return root
 
 
@@ -247,6 +248,10 @@ def run(a):
         from .evaluation import experiment
 
         save(a.output, experiment(read(a.results)))
+    elif cmd == "review-form":
+        from .workflow import review_form
+
+        save(a.output, review_form(read(a.pending)))
     elif cmd == "preview":
         from .extract import request_material
 
@@ -290,11 +295,7 @@ def run(a):
             pack["privacy"] = "private"
         save(a.output, pack)
     elif cmd == "add":
-        pack = read(a.case)
-        doc = read(a.document)
-        pack["documents"].append(doc.get("document", doc))
-        pack["privacy"] = "private"
-        save(a.output, validate(pack))
+        save(a.output, attach(read(a.case), read(a.document)))
     elif cmd == "scope":
         pack = validate(read(a.case))
         print(canonical({role: scope_id(pack, pack[role]) for role in ("incumbent", "candidate")}))

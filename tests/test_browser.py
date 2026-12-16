@@ -4,6 +4,7 @@ Run with SPECTRACE_TEST_BROWSER=1 on a host that supports loopback. Neither
 private case files nor an existing user browser profile are involved.
 """
 
+import json
 import os
 import threading
 from http.server import ThreadingHTTPServer
@@ -82,8 +83,6 @@ def test_public_ui(tmp_path):
                 )
                 data = example("sync")
                 data["board"]["fixed"]["delay_budget"] = "7 ns"
-                import json
-
                 field.fill(json.dumps(data))
                 page.get_by_role("button", name="Recompute").click()
                 page.get_by_text("−2.5 ns", exact=True).first.wait_for(timeout=5000)
@@ -94,6 +93,26 @@ def test_public_ui(tmp_path):
                 page.get_by_label("Fixed inputs · delay_budget", exact=True).fill("9 ns")
                 page.get_by_role("button", name="Recompute").click()
                 page.get_by_text("−0.5 ns", exact=True).first.wait_for(timeout=5000)
+                page.get_by_role("button", name="Review scope", exact=True).click()
+                page.get_by_role("button", name="Record review").click()
+                page.locator("#reviewError").get_by_text("Confirm review", exact=False).wait_for(
+                    timeout=5000
+                )
+                page.get_by_label("Reviewer", exact=True).fill("Test reviewer")
+                page.get_by_label("Review rationale").fill("Changed timing contract inspected")
+                page.get_by_role("checkbox").check()
+                page.get_by_role("button", name="Record review").click()
+                page.locator("#reviewDialog").wait_for(state="hidden", timeout=5000)
+                assert "−0.5 ns" in page.locator("#headline").inner_text()
+                page.get_by_role("button", name="Add evidence").click()
+                doc = tmp_path / "E1.json"
+                doc.write_text(json.dumps(example("E1")))
+                page.get_by_label("Evidence JSON").set_input_files(doc)
+                page.get_by_role("button", name="Add and recheck").click()
+                page.locator("#reviewDialog").wait_for(state="hidden", timeout=5000)
+                assert "−2.5 ns" in page.locator("#headline").inner_text()
+                assert "E1#1" in page.locator("#evidence").inner_text()
+                assert page.get_by_role("button", name="Review scope", exact=True).is_visible()
                 assert not errors, errors
                 browser.close()
         finally:

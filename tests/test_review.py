@@ -223,3 +223,23 @@ def test_unruled_table_and_uncited_warning():
     assert proposals[-1]["cite"]["notes"] == ["(1) Check start-up."]
     assert flags([pg])[0]["line"] == 5
     assert flags([{"page": 2, "text": ""}])[0]["line"] == 0
+
+
+def test_blank_form_cannot_authorize(tmp_path):
+    from spectrace.workflow import review_form
+
+    data = stage(tmp_path)
+    props = {
+        "document": data["document"],
+        "source": "fixture",
+        "proposals": [{"claim": r, "id": i} for i, r in enumerate(extract_tables(data["pages"]), 1)],
+    }
+    pending = {**props, "proposal": proposal_id(props)}
+    form = review_form(pending)
+    assert len(form["rows"]) == 2 and not form["coverage_checked"]
+    with pytest.raises(Invalid):
+        adjudicate(props, form)
+    resolved = get_decision(pending)
+    resolved["rows"][1]["action"] = "accept"
+    with pytest.raises(Invalid, match="correct"):
+        adjudicate(props, resolved)

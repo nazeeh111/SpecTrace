@@ -133,3 +133,65 @@ def test_no_listener_fallback(tmp_path, monkeypatch):
     files = list((tmp_path / "local").glob("spectrace-*.html"))
     assert len(files) == 1 and "E1#1" in files[0].read_text()
     assert files[0].stat().st_mode & 0o077 == 0
+
+
+def test_attach_without_silent_approval():
+    from spectrace.app import render
+
+    bundle = render(example("sync"))
+    s = Session([bundle])
+    host = "127.0.0.1:7788"
+
+    def request(action, **data):
+        return loads(s.compute("http://" + host, host, s.token, canonical(data).encode(), action))
+
+    author = {
+        "role": "candidate",
+        "reviewer": "Fixture author",
+        "reason": "Inspect corrected limit",
+        "checked": True,
+    }
+    pending = request(
+        "/attach", snapshot=bundle, document=canonical({**example("E1"), "status": "pending"})
+    )
+    assert verify(pending)["candidate"]["status"] == "unknown"
+    with pytest.raises(Invalid):
+        request("/attest", snapshot=pending, **author)
+    new = request("/attach", snapshot=bundle, document=canonical(example("E1")))
+    closed = request("/attest", snapshot=new, **author)
+    assert not verify(closed)["endorsed"]
+    assert verify(closed)["candidate"]["limiting"]["margin"] == "-1.5"
+    assert verify(bundle)["endorsed"]
+    with pytest.raises(Invalid):
+        request("/attest", snapshot=new, **{**author, "checked": False})
+
+
+def test_only_exact_pending_source_can_be_completed(tmp_path):
+    from spectrace.engine import evaluate
+    from spectrace.imports import attach
+
+    p = tmp_path / "notice.txt"
+    p.write_text("Reviewed fictional E1")
+    staged = import_document(
+        p, doc_id="E1", revision="1", date="2026-01-02", kind="erratum", applies=["DEMO-G12-Q5"]
+    )
+    pending = attach(example("sync"), staged)
+    validated = {**staged["document"], "rows": example("E1")["rows"], "status": "validated"}
+    changed = attach(pending, validated)
+    assert pending["documents"][-1]["status"] == "pending"
+    assert changed["documents"][-1]["status"] == "validated"
+    assert evaluate(pending)["candidate"]["status"] == "unknown"
+    assert evaluate(changed)["candidate"]["limiting"]["margin"] == "-1.5"
+    assert changed["privacy"] == "private"
+    with pytest.raises(Invalid, match="Duplicate"):
+        attach(changed, validated)
+    for alteration in (
+        {"revision": "B"},
+        {"applies": ["ANOTHER-PART"]},
+        {"kind": "notice"},
+        {"date": "2026-03-03"},
+        {"source": "local:" + "b" * 64, "sha256": "b" * 64},
+        {"status": "pending"},
+    ):
+        with pytest.raises(Invalid, match="Duplicate"):
+            attach(pending, {**validated, **alteration})

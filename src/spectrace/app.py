@@ -12,6 +12,8 @@ from secrets import compare_digest, token_urlsafe
 from urllib.parse import urlsplit
 
 from .codec import canonical, loads, require
+from .evidence import applicable, document_problem, review, scope_id
+from .imports import attach
 from .replay import replay, seal, verify
 
 
@@ -64,7 +66,7 @@ class Session:
         self.route = "/" if public else "/" + token_urlsafe(32) + "/"
         self.body = page(cases, self.token).encode()
 
-    def compute(self, origin, authority, token, raw):
+    def compute(self, origin, authority, token, raw, action="/compute"):
         require(
             urlsplit(origin).scheme == "http"
             and origin == "http://" + authority
@@ -73,7 +75,28 @@ class Session:
         )
         require(compare_digest(self.token, token), "Session expired")
         require(0 < len(raw) <= 8_000_000, "Input must be under 8 MB")
-        return canonical(render(loads(raw))).encode()
+        request = loads(raw)
+        if action == "/compute":
+            return canonical(render(request)).encode()
+        require(action in ("/attach", "/attest"), "Unknown local operation")
+        bundle = request["snapshot"]
+        verify(bundle)
+        pack = bundle["payload"]["case"]
+        pack["privacy"] = "private"
+        if action == "/attach":
+            pack = attach(pack, loads(request["document"]))
+        else:
+            require(
+                request["role"] in ("incumbent", "candidate") and request.get("checked") is True,
+                "Confirm review coverage first",
+            )
+            part = pack[request["role"]]
+            require(
+                all(not document_problem(doc) for doc in applicable(pack, part)),
+                "Resolve the pending document in the review workflow first",
+            )
+            review(pack, part, request["reviewer"], request["reason"], scope_id(pack, part))
+        return canonical(render(pack)).encode()
 
 
 def handler(session):
@@ -103,7 +126,7 @@ def handler(session):
 
         def do_POST(self):
             if (
-                self.path != "/compute"
+                self.path not in ("/compute", "/attach", "/attest")
                 or self.headers.get("Host") != self.authority
                 or self.headers.get_content_type() != "application/json"
             ):
@@ -117,6 +140,7 @@ def handler(session):
                     self.authority,
                     self.headers.get("X-SpecTrace", ""),
                     raw,
+                    self.path,
                 )
             except (
                 TypeError,

@@ -789,3 +789,62 @@ textarea {
   width: auto;
   padding: 8px 0;
 }
+
+.reviewScope {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.input-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+#reviewDialog p {
+  margin: 16px 0;
+}
+#reviewDialog label {
+  display: block;
+  margin: 12px 0;
+  font-weight: 600;
+}
+#reviewDialog input:not([type="checkbox"]) {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  border: 1px solid var(--border);
+  padding: 8px;
+  border-radius: 6px;
+}
+#reviewDialog .confirm {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  font-weight: 400;
+}
+#docs {
+  max-height: 34vh;
+  overflow: auto;
+}
+#docs summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+}
+#docs pre {
+  font: 12px/1.6 var(--mono);
+  padding: 12px;
+  background: var(--grey);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 690px) {
+  .intro {
+    flex-wrap: wrap;
+  }
+  .input-actions {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+}
