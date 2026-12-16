@@ -6,7 +6,7 @@
 
 ## One bulletin changes the decision
 
-![Fictional trigger buffer U4 loses 1.5 ns after its 9.5 ns maximum changes to 11.5 ns against the same 10 ns budget](docs/trigger.svg)
+![Fictional trigger buffer U4 misses its budget by 1.5 ns after its 9.5 ns maximum changes to 11.5 ns against the same 10 ns budget](docs/trigger.svg)
 
 For U4 the original maximum leaves **+0.5 ns**. A new bulletin puts the decision on hold. Validating [E1](src/spectrace/examples/E1.json) raises the maximum to 11.5 ns and flips the result to **failed at −1.5 ns**. The budget would have to grow by **1.5 ns**. That is a change to the contract, so the unchanged swap fails. [U9](src/spectrace/examples/control.json) keeps its original decision. These fictional devices exercise a complete positive-to-negative change. A separate [Microchip erratum](docs/sources.md#a-manufacturer-correction-with-a-numeric-reversal) takes a real SPI high-time check from +150 ns to −112.5 ns. Other requirements remain open.
 
@@ -14,7 +14,7 @@ For U4 the original maximum leaves **+0.5 ns**. A new bulletin puts the decision
 
 ## Run it
 
-Use Python 3.11 or newer. The [single-file app](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/SpecTrace-0.2.0.pyz) and core wheel run without a model, service or third-party runtime packages.
+Use Python 3.11 or newer. The [single-file app](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/SpecTrace-0.2.0.pyz) and [core wheel](https://github.com/nazeeh111/SpecTrace/releases/download/v0.2.0/spectrace-0.2.0-py3-none-any.whl) run without a model, service or third-party runtime packages.
 
 ```sh
 python3 SpecTrace-0.2.0.pyz demo --out local/drill
@@ -67,7 +67,9 @@ Install optional tools with `python -m pip install '.[pdf,review,eval]'`. [LangC
 
 ## Results and limits
 
-The frozen engine made **zero false endorsements** on 42 positions across seven previously unseen families. It resolved **29 of 30** decidable cases with both the evidence and signed margin checked. The public-device subset scored 9/10 on decidable cases. All seven positive cases were synthetic. No independent human benchmark was performed. The repaired rerun reached 30/30 on the disclosed cases.
+**The release evaluator resolved 12/12 decidable records with their evidence and signed margins.** The [final unseen set](benchmarks/README.md#release-evaluation) included 16 records across five fresh families. No false endorsements occurred among the 11 records that could not be supported. Two independent AI readers checked the labels. All five positive references were fictional. Commercial inputs use selected datasheet extracts on assumed boards.
+
+The original evaluator made **zero false endorsements** on 42 positions across seven previously unseen families. It resolved **29 of 30** decidable cases with both the evidence and signed margin checked. The public-device subset scored 9/10 on decidable cases. All seven positive cases were synthetic. No independent human benchmark was performed. The repaired rerun reached 30/30 on the disclosed cases.
 
 The next 18 fresh cases yielded **14/14** decidable resolutions with zero false endorsements. A separate expanded omission test found one unsafe fallback to a prior datasheet. [The regression and repair](benchmarks/README.md#omission-stress-test) remain public. The repaired evaluator blocked **1,365/1,365** omissions.
 
@@ -83,6 +85,7 @@ python benchmarks/score.py --check
 python benchmarks/compare.py --check
 python benchmarks/omissions.py --check
 python benchmarks/confirm.py --check
+python benchmarks/confirm.py --final --check
 python benchmarks/stress.py --check
 ```
 

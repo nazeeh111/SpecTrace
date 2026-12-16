@@ -110,6 +110,7 @@
           }
         }
       ],
+      "sha256": "ec1dfdc0a4acac30b8ba805e23f2c2e9914e5f0212b9d00b292a51f66abeac39",
       "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/30234D.pdf",
       "status": "validated"
     },
@@ -185,6 +186,7 @@
           }
         }
       ],
+      "sha256": "ec1dfdc0a4acac30b8ba805e23f2c2e9914e5f0212b9d00b292a51f66abeac39",
       "source": "https://ww1.microchip.com/downloads/en/DeviceDoc/30234D.pdf",
       "status": "validated"
     }
@@ -197,14 +199,14 @@
     "Microchip PIC16C64-04/P": {
       "by": "SpecTrace document pass",
       "complete": true,
-      "reason": "Continuous SCK timing extract. Only clock input is mapped. Remaining device requirements unresolved.",
-      "scope": "35ca53cb31e82f4b27e9b75de1ea4d78d47b3fa065e36b1d9d92fe97add266a4"
+      "reason": "Checked published timing cells and file digests. Only clock input is mapped. Other device requirements remain unresolved.",
+      "scope": "ae7047f18906d15844c280db7871be7bdd7558a2a1ce86e0c9210b9b573f1319"
     },
     "Microchip PIC16C64A-04/P (silicon A)": {
       "by": "SpecTrace document pass",
       "complete": true,
-      "reason": "Continuous SCK timing extract. Only clock input is mapped. Remaining device requirements unresolved.",
-      "scope": "772bba5492be711c56564703a8dc419f2eecfc2726856723bc34a886d3dacf71"
+      "reason": "Checked published timing cells and file digests. Only clock input is mapped. Other device requirements remain unresolved.",
+      "scope": "d572b399fe3785154a3a1c5d11a67fba75218e46233ba57963d6b2ed2c0012fd"
     }
   },
   "title": "Continuous SPI input"

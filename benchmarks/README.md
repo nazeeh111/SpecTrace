@@ -1,5 +1,21 @@
 # How often did SpecTrace get the decision right?
 
+## Release evaluation
+
+**12 of 12 decidable records met both independent evidence checks. No false endorsements occurred in 16 records.** The [release code](https://github.com/nazeeh111/SpecTrace/commit/2d35da3c064d36330d0df2d50caa10a436dd5f5c) and [seven evaluator hashes](release.sha256) were frozen before the [new reference readings](https://github.com/nazeeh111/SpecTrace/commit/7999680e51c9149c24def83e2032d3e1f88bcb37). This is the test of the evaluator after the incomplete-bulletin repair. The previous two runs below involved earlier versions. They have separate denominators.
+
+[Reference decisions](final/manual.json), [duty-by-duty notes](final/notes.md), [blind witnesses](final/blind.json), [independent derivations](final/blind.md) and [actual outputs](final/results.json) cover 15 positions. Two of the 16 records are snapshots of the same position. All labels agree across the two readings and the engine. The five approvals are closed fictional contracts. Four cases use actual TI selector, comparator and adder publications under hypothetical board conditions. These test three decisive failures and one abstention. The three unknowns and one conflict remain in the false endorsement denominator.
+
+| Population | Supported | Failed | Unknown | Conflicting | Evidence-qualified | False endorsements |
+|---|---:|---:|---:|---:|---:|---:|
+| Commercial extracts | 0 | 3 | 1 | 0 | 3/3 | 0/4 |
+| Fictional decoder and SPI product unit | 5 | 4 | 2 | 1 | 9/9 | 0/7 |
+| Total | 5 | 7 | 3 | 1 | 12/12 | 0/11 |
+
+Both independent readings are by Codex, without a human engineer or bench. The first took about 26 minutes including the ledger. The second took about 21 minutes including documentation. The TI text, limits and suffixes were checked. The second reader could not visually verify the package drawings. The four commercial cases cannot support a positive conclusion. The sample does not estimate deployment error rates or human performance.
+
+## Earlier evaluations
+
 **First exposure to seven new families gave 29/30 evidence-qualified resolutions and zero false endorsements.** The 42 positions include 35 where an endorsement would be wrong and seven fully supported cases. Every supported reference comes from a closed fictional specification. These data cannot establish positive accuracy for commercial parts, an industry-wide error rate, or hardware qualification.
 
 ## First run and repairs
@@ -82,6 +98,7 @@ From a checkout with SpecTrace installed, run the following without network or m
 ```sh
 python benchmarks/score.py --check
 python benchmarks/confirm.py --check
+python benchmarks/confirm.py --final --check
 python benchmarks/omissions.py --check
 python benchmarks/stress.py --check
 python benchmarks/compare.py --check

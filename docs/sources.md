@@ -2,6 +2,18 @@
 
 These records are short fact transcriptions and original board scenarios. They identify the exact document used. Public publishers may replace a file at the same URL. Recheck the revision before using the live file. The distributor PDF of D is archival evidence. No vendor PDF, CAD layout, firmware body, model weight or private design is distributed.
 
+## Verification boundary
+
+The [live source check](https://github.com/nazeeh111/SpecTrace/actions/runs/49842586828) matched the marked SCPS157D and SCPS157E PDFs, the imported KiCad and PIO files, and the following documents. The [supplemental check](../tools/check_sources.py) tests selected page markers and the complete byte fingerprint where recorded. A marker alone cannot establish which row or column a number belongs to.
+
+| Source | Verified PDF pages | SHA-256 |
+|---|---|---|
+| TI SZZA036C | 1, 6, 8, 57 | `e4dab5bf9744ac9d57e6942f4e34847a6652ee2ed05886595904869f1cd3bb31` |
+| Microchip DS30234D | 195, 211 | `ec1dfdc0a4acac30b8ba805e23f2c2e9914e5f0212b9d00b292a51f66abeac39` |
+| Microchip DS80095A | 1, 3 | `e3892b1ea82675bc7f023f898ef643a8ae9134248c79342a7b2dfb05d874cff4` |
+
+WS61, SK06 and RP2040 returned HTTP 403 to the runner. Their page transcriptions come from the published documents linked below. There is no runner-verified byte digest for those files or the unmarked 20-page PCA9517 copy. A blocked download gives no evidence about support.
+
 ## TI conventions
 
 The [TI SZZA036C report, June 2016](https://www.ti.com/lit/an/szza036c/szza036c.pdf) separates stress limits (§3.3, pp. 6–7, Fig. 9 note 1) from recommended operating conditions (§3.5, p. 8) and electrical characteristics (§3.6, pp. 8–9). Read each row against the applicable header, supply, temperature, test circuit, current and notes. A typical column at one test point does not bound a production extreme. Figure 50 on p. 57 pairs minimum VOH with minimum VIH and maximum VOL with maximum VIL. SpecTrace checks the respective signed differences VOH − VIH and VIL − VOL. The load, power state and aperture need their own evidence. Equality clears an inclusive document threshold with zero reserve.
