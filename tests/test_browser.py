@@ -113,6 +113,31 @@ def test_public_ui(tmp_path):
                 assert "−2.5 ns" in page.locator("#headline").inner_text()
                 assert "E1#1" in page.locator("#evidence").inner_text()
                 assert page.get_by_role("button", name="Review scope", exact=True).is_visible()
+                page.set_viewport_size({"width": 390, "height": 860})
+                page.get_by_role("button", name="Add evidence").click()
+                page.locator("#fileKind").select_option("source")
+                source = tmp_path / "notice.txt"
+                source.write_text("A new uncited restriction")
+                page.locator("#docFile").set_input_files(source)
+                page.locator("#docId").fill("NEW-2")
+                page.locator("#docKind").select_option("notice")
+                page.locator("#docRev").fill("B")
+                page.locator("#docDate").fill("2026-10")
+                assert page.locator("#reviewDialog").evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
+                with page.expect_download(timeout=6000) as incoming:
+                    page.get_by_role("button", name="Stage and download").click()
+                incoming.value.save_as(tmp_path / "source.json")
+                pending = read(tmp_path / "source.json")
+                assert pending["document"]["status"] == "pending"
+                assert pending["pages"][0]["text"] == "A new uncited restriction"
+                page.get_by_role("button", name="Review scope", exact=True).click()
+                page.get_by_label("Reviewer", exact=True).fill("Test reviewer")
+                page.get_by_label("Review rationale").fill("Incomplete")
+                page.get_by_role("checkbox").check()
+                page.get_by_role("button", name="Record review").click()
+                page.locator("#reviewError").get_by_text(
+                    "Resolve the pending document", exact=False
+                ).wait_for(timeout=5000)
                 assert not errors, errors
                 browser.close()
         finally:

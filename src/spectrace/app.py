@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import tempfile
 import webbrowser
-from base64 import b64encode
+from base64 import b64decode, b64encode
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from pathlib import Path
 from secrets import compare_digest, token_urlsafe
 from urllib.parse import urlsplit
 
-from .codec import canonical, loads, require
+from .codec import Invalid, canonical, loads, require
 from .evidence import applicable, document_problem, review, scope_id
-from .imports import attach
+from .imports import attach, parse_board, parse_pio, stage_bytes
 from .replay import replay, seal, verify
 
 
@@ -56,6 +56,49 @@ def page(cases, token=""):
     )
 
 
+def import_file(pack, request):
+    """Accept bytes from the open tab, never a server-side path or URL."""
+    raw = b64decode(request["content"], validate=True)
+    require(0 < len(raw) <= 5_000_000, "Supply a nonempty file up to 5 MB or use the command line")
+    form = request["form"]
+    kind = form["format"]
+    if kind == "source":
+        targets = {
+            "candidate": [pack["candidate"]],
+            "incumbent": [pack["incumbent"]],
+            "both": list(dict.fromkeys([pack["incumbent"], pack["candidate"]])),
+            "board": ["@board"],
+            "notice": ["*"],
+        }
+        require(form["applies"] in targets, "Select which device this source covers")
+        doc = stage_bytes(
+            raw,
+            doc_id=form["id"],
+            revision=form["revision"],
+            date=form["date"],
+            kind=form["kind"],
+            applies=targets[form["applies"]],
+        )
+        return {"snapshot": render(attach(pack, doc)), "staged": doc}
+    board = dict(pack["board"])
+    if kind == "connections":
+        board.update(parse_board(raw, form["suffix"], form["ref"]))
+    elif kind == "conditions":
+        op = loads(raw)
+        require(isinstance(op, dict) and op.keys() == {"fixed", "modes"}, "Expected fixed and modes")
+        board.update(op)
+    elif kind == "firmware":
+        board["firmware"] = loads(raw)
+    elif kind == "pio":
+        require(board.get("profile") == "pixel", "PIO timing requires a pixel position")
+        timing = parse_pio(raw.decode("utf-8-sig"), form["rate"])
+        board["firmware"] = {**board.get("firmware", {}), **timing}
+    else:
+        raise Invalid("Unsupported local file format")
+    # Re-open both reviews even if a new input file normalizes to the same values.
+    return {"snapshot": render({**pack, "board": board, "privacy": "private", "reviews": {}})}
+
+
 class Session:
     """A running instance has no write endpoint, filesystem browser or remote transport."""
 
@@ -77,12 +120,23 @@ class Session:
         require(0 < len(raw) <= 8_000_000, "Input must be under 8 MB")
         request = loads(raw)
         if action == "/compute":
+            if isinstance(request, dict) and "payload" not in request:
+                request["privacy"] = "private"
             return canonical(render(request)).encode()
-        require(action in ("/attach", "/attest"), "Unknown local operation")
+        require(action in ("/attach", "/attest", "/import"), "Unknown local operation")
         bundle = request["snapshot"]
         verify(bundle)
         pack = bundle["payload"]["case"]
         pack["privacy"] = "private"
+        if action == "/import":
+            try:
+                return canonical(import_file(pack, request)).encode()
+            except (Invalid, KeyError, TypeError, ValueError):
+                raise
+            except Exception as exc:
+                # PDF and XML libraries have distinct exceptions. Do not expose
+                # raw document data in an HTTP traceback on parsing errors.
+                raise Invalid("Could not read file. Check its type and contents") from exc
         if action == "/attach":
             pack = attach(pack, loads(request["document"]))
         else:
@@ -126,7 +180,7 @@ def handler(session):
 
         def do_POST(self):
             if (
-                self.path not in ("/compute", "/attach", "/attest")
+                self.path not in ("/compute", "/attach", "/attest", "/import")
                 or self.headers.get("Host") != self.authority
                 or self.headers.get_content_type() != "application/json"
             ):

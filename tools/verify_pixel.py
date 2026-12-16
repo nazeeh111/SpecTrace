@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import argparse
+from base64 import b64encode
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
-from spectrace.codec import require
+from spectrace.app import Session, render
+from spectrace.codec import canonical, loads, require
 from spectrace.demo import example
 from spectrace.imports import import_board, pio_pulses
+from spectrace.replay import verify
 
 SOURCES = [
     (
@@ -35,7 +38,32 @@ def check(folder):
     require(all(board[k] == v for k, v in data.items()), "PCB connections do not match")
     pulses = pio_pulses(folder / "ws2812.pio", "800 kHz")
     require(all(board["firmware"][k] == v for k, v in pulses.items()), "PIO timing does not match")
-    print("Verified 4 pads and", pulses)
+    # The local browser and the CLI must retain the same verified connections
+    # and pulse widths, even when decoding a raw file in memory.
+    sample = example("pixel")
+    session = Session([sample])
+    bundle = render(sample)
+    host = "127.0.0.1:8124"
+    for file, form in [
+        ("pixel.kicad_pcb", {"format": "connections", "suffix": ".kicad_pcb", "ref": "LED1"}),
+        ("ws2812.pio", {"format": "pio", "rate": "800 kHz"}),
+    ]:
+        request = {
+            "snapshot": bundle,
+            "form": form,
+            "content": b64encode((folder / file).read_bytes()).decode(),
+        }
+        reply = session.compute(
+            "http://" + host, host, session.token, canonical(request).encode(), "/import"
+        )
+        bundle = loads(reply)["snapshot"]
+        result = verify(bundle)
+        require(bundle["payload"]["case"]["board"] == board, "Interactive import differs from CLI")
+        require(
+            result["candidate"]["status"] == "failed" and not result["endorsed"], "Missing limitation"
+        )
+        require(not bundle["payload"]["case"]["reviews"], "Board import retained old coverage")
+    print("Verified 4 pads and", pulses, "through the CLI parser and local session")
 
 
 if __name__ == "__main__":

@@ -36,7 +36,46 @@ def review_form(pause):
             for x in pause["proposals"]
         ],
         "additional": [],
+        "flags": [
+            {
+                "id": digest(flag),
+                "page": flag["page"],
+                "line": flag["line"],
+                "action": "undecided",
+                "row": None,
+                "reason": "",
+            }
+            for flag in pause.get("review_flags", [])
+        ],
     }
+
+
+def _check_flags(pending, decision, rows):
+    # A table review is incomplete until prose and scan warnings have a
+    # recorded disposition. Never use the screen text as verified evidence.
+    expected = pending.get("review_flags", [])
+    actual = decision.get("flags", [])
+    require(
+        isinstance(actual, list) and len(expected) == len(actual),
+        "Address every restriction and scan warning",
+    )
+    for flag, answer in zip(expected, actual, strict=True):
+        require(
+            isinstance(answer, dict)
+            and answer.get("id") == digest(flag)
+            and answer.get("page") == flag["page"]
+            and answer.get("line") == flag["line"]
+            and nonempty(answer.get("reason")),
+            "Review flag changed or missing a reason",
+        )
+        row = answer.get("row")
+        if answer.get("action") == "excluded":
+            require(row is None, "Explain an excluded flag without a row")
+            continue
+        require(
+            answer.get("action") == "included" and type(row) is int and 1 <= row <= len(rows),
+            "Link an included flag to a validated row or explain why it is excluded",
+        )
 
 
 def adjudicate(pending, decision):
@@ -69,6 +108,7 @@ def adjudicate(pending, decision):
     require(isinstance(decision.get("additional", []), list), "Invalid supplemental rows")
     rows.extend(decision.get("additional", []))
     require(rows, "No accepted evidence. Keep the source pending")
+    _check_flags(pending, decision, rows)
     require(
         decision.get("coverage_checked") is True,
         "Review headers, conditions, notes and uncited restrictions",

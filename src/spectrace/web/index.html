@@ -49,8 +49,26 @@
 <label class="confirm"><input id="confirmed" type="checkbox">I checked the complete position, firmware, source revisions, conditions, footnotes and restrictions for this part.</label>
 </div>
 <div id="newDoc">
-<label>Evidence JSON<input type="file" id="docFile" accept=".json"></label>
-<p>Use a local staged or validated document. It will be added to a copy. A new review is needed for each affected part.</p>
+<label>Input type<select id="fileKind">
+<option value="evidence">Staged or validated evidence</option>
+<option value="source">Datasheet, erratum or notice</option>
+<option value="connections">Board connections</option>
+<option value="conditions">Operating conditions</option>
+<option value="firmware">Firmware requirements</option>
+<option value="pio">Pico pixel program</option>
+</select></label>
+<p class="sub" id="sourceHelp"></p>
+<label><span id="fileLabel">Evidence JSON</span><input type="file" id="docFile" accept=".json"></label>
+<div id="docMeta" class="fields" hidden>
+<label>Document ID<input id="docId" autocomplete="off"></label>
+<label>Document kind<select id="docKind"><option value="datasheet">Datasheet</option><option value="erratum">Erratum</option><option value="notice">Notice</option><option value="board">Board</option><option value="firmware">Firmware</option></select></label>
+<label>Revision<input id="docRev" autocomplete="off"></label>
+<label>Publication date<input id="docDate" placeholder="YYYY-MM-DD" autocomplete="off"></label>
+<label>Applies to<select id="docTarget"><option value="candidate">Replacement</option><option value="incumbent">Installed</option><option value="both">Both parts</option><option value="board">Shared board</option><option value="notice">Global restriction</option></select></label>
+</div>
+<label id="refField" hidden>Reference designator<input id="importRef" autocomplete="off"></label>
+<label id="rateField" hidden>Bit rate with units<input id="importRate" placeholder="800 kHz" autocomplete="off"></label>
+<p class="sub">The file stays on this computer. Changes create a new copy. Review each affected part before relying on it.</p>
 </div>
 <p class="failed" role="alert" id="reviewError"></p>
 <div class="actions"><button class="primary" id="applyReview">Record review</button></div>

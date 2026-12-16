@@ -104,9 +104,11 @@ def _csv(text):
 
 
 def import_board(path, ref, roles=None):
-    data = Path(path).read_bytes()
+    return parse_board(Path(path).read_bytes(), Path(path).suffix.lower(), ref, roles)
+
+
+def parse_board(data, kind, ref, roles=None):
     text = data.decode("utf-8-sig")
-    kind = Path(path).suffix.lower()
     parser = {".kicad_pcb": _pcb, ".xml": _xml, ".csv": _csv}.get(kind)
     require(parser is not None, "Use .kicad_pcb, KiCad XML or connection CSV")
     points = {}
@@ -168,12 +170,17 @@ def import_document(path, *, doc_id, revision, date, kind, applies):
 
     No page transcription is ever promoted to a guarantee by this operation.
     """
+    return stage_bytes(
+        Path(path).read_bytes(), doc_id=doc_id, revision=revision, date=date, kind=kind, applies=applies
+    )
+
+
+def stage_bytes(data, *, doc_id, revision, date, kind, applies):
     require(
         all(map(nonempty, [doc_id, revision])) and date_ok(date) and applies,
         "Missing date, revision or targets",
     )
     require(kind in ("datasheet", "erratum", "board", "firmware", "notice"), "Invalid document kind")
-    data = Path(path).read_bytes()
     sha = sha256(data).hexdigest()
     pages = []
     if data.startswith(b"%PDF-"):
@@ -235,9 +242,12 @@ def attach(pack, incoming):
 
 def pio_pulses(path, frequency):
     """Read the specific side-set loop from Raspberry Pi's ws2812.pio."""
+    return parse_pio(Path(path).read_text(encoding="utf-8-sig"), frequency)
+
+
+def parse_pio(text, frequency):
     from .units import number, quantity
 
-    text = Path(path).read_text()
     lines = [line.split(";")[0].strip() for line in text.splitlines()]
     lines = [line for line in lines if line]
     start = lines.index(".program ws2812")

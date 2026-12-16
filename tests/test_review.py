@@ -243,3 +243,58 @@ def test_blank_form_cannot_authorize(tmp_path):
     resolved["rows"][1]["action"] = "accept"
     with pytest.raises(Invalid, match="correct"):
         adjudicate(props, resolved)
+
+
+def test_warning_needs_a_separate_decision(tmp_path):
+    from spectrace.layout import flags
+    from spectrace.workflow import review_form
+
+    data = stage(tmp_path)
+    data["pages"][1]["text"] += "\nDo not use the part with the trigger enabled."
+    props = {
+        "document": data["document"],
+        "source": "fixture",
+        "proposals": [{"claim": r, "id": i} for i, r in enumerate(extract_tables(data["pages"]), 1)],
+        "review_flags": flags(data["pages"]),
+    }
+    assert len(props["review_flags"]) == 1
+    pause = {**props, "proposal": proposal_id(props)}
+    decision = get_decision(pause)
+    with pytest.raises(Invalid, match="restriction"):
+        adjudicate(props, decision)
+    flag = review_form(pause)["flags"][0]
+    response = {**flag, "action": "included", "row": 2, "reason": "Added the overlooked restriction"}
+    for bad in (
+        flag,
+        {**response, "id": "old"},
+        {**response, "row": True},
+        {**response, "row": 0},
+        response,
+    ):
+        with pytest.raises(Invalid):
+            adjudicate(props, {**decision, "flags": [bad]})
+    ban = {
+        "key": "ban",
+        "grade": "statement",
+        "value": "Trigger mode prohibited",
+        "cite": {
+            "page": 2,
+            "table": "Application restrictions",
+            "column": "Text",
+            "header": "Operation",
+            "row": "Trigger mode",
+            "notes": [],
+        },
+    }
+    doc = adjudicate(props, {**decision, "flags": [response], "additional": [ban]})
+    assert doc["review_record"]["decision"]["flags"][0]["row"] == 2
+    pack = example("sync")
+    pack["documents"].append(doc)
+    failed = evaluate(pack)["candidate"]["limiting"]
+    assert (failed["key"], failed["refs"]) == ("ban", ["E2#2"])
+    excluded = {
+        **flag,
+        "action": "excluded",
+        "reason": "Feature excluded on a separately inspected build",
+    }
+    assert adjudicate(props, {**decision, "flags": [excluded]})["rows"] == doc["rows"][:1]

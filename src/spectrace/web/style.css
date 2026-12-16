@@ -848,3 +848,28 @@ textarea {
     justify-content: flex-start;
   }
 }
+
+#reviewDialog select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font-weight: 400;
+  padding: 8px;
+  font-size: 14px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 0 16px;
+}
+.fields label,
+#newDoc {
+  min-width: 0;
+}
+#newDoc #sourceHelp {
+  margin: 0 0 14px;
+}
+#reviewDialog input,
+#reviewDialog select {
+  max-width: 100%;
+}

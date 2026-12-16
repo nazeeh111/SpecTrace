@@ -2,6 +2,21 @@
 
 The core uses only Python. For the optional workflow install `python -m pip install '.[pdf,review,eval]'`. Use a dedicated local directory with limited access. Staged pages, checkpoints, journal backups, reports and exported bundles can contain private designs. Never commit those files or upload them for comparison.
 
+## Import from the application
+
+In `spectrace app`, select a position, then **Add evidence** and choose an input type. Only the current local process receives the file. The browser form accepts individual files up to 5 MB. Larger files or very large reviews can use the command line. No part of this form calls a model.
+
+| Input | What changes in the copy |
+|---|---|
+| KiCad PCB, XML netlist or CSV | Enter the reference. Check footprint, value, connections and pad roles before signing. |
+| Operating conditions | Replace both `fixed` and `modes` from a JSON file. |
+| Firmware requirements | Replace the entire firmware object. Use all protocol and timing fields. |
+| Pico pixel program | Load the supported WS2812 PIO loop and set the bit rate. The four pulse widths and rate change. Other requirements remain in force. |
+| Datasheet, erratum or notice | Set document ID, kind, revision, publication date and scope. **Stage and download** extracts pages to a private JSON file and marks the source pending. Use that file for `propose` below. |
+| Staged or validated evidence | Add an existing document or finish the review of an identical pending source. |
+
+Changing connections, conditions or firmware reopens both reviews even if parsing yields the same values. Importing a board does not identify an exact ordering variant. Inspect the full case and edit the part identities if needed. **Export replay** keeps the selected snapshot. A local journal is the way to preserve a chain of snapshots. The portable HTML viewer only inspects saved results.
+
 ## Local path
 
 ```sh
@@ -16,7 +31,7 @@ LangChain composes a table parser and a proposal normalizer. PDF pages retain te
 
 LangGraph stores a local SQLite checkpoint before an explicit review interrupt. An existing thread returns the previous checkpoint without extracting again. Change the source and use a fresh thread. The older checkpoint remains readable. The same decision can be retrieved again after a crash. Different answers cannot overwrite a finished thread.
 
-The form copies the proposal digest and leaves every action undecided. Open `local/decision.json` and fill in the reviewer and rationale. Choose `accept`, `correct` or `reject` for each numbered row in order and give each decision a reason. Editing the claim on an accepted row is an error. Use `correct` with the full corrected claim to attach header, note, guard and supersession details. The additional array accepts omitted restrictions and other manually checked facts. Review coverage before setting the confirmation flag. [The round-trip test](../tests/test_review.py) gives an executable example including a stale response.
+The form copies the proposal digest and leaves every action undecided. Open `local/decision.json` and fill in the reviewer and rationale. Choose `accept`, `correct` or `reject` for each numbered row in order and give each decision a reason. Editing the claim on an accepted row is an error. Use `correct` with the full corrected claim to attach header, note, guard and supersession details. The additional array accepts omitted restrictions and other manually checked facts. Resolve every item in `flags` against its page and line in `review_flags`. If the restriction applies, transcribe it and set `action` to `included`. Use `row` for the one-based position in the final list of accepted and corrected rows followed by additions. Use `excluded` with a null row for an inapplicable warning. Explain each decision. Inspect any scan manually. A missing, undecided or stale disposition blocks validation. The flagger can miss wording and drawings. Review complete coverage before setting the confirmation flag. [The round-trip test](../tests/test_review.py) gives an executable example including a stale response.
 
 ```sh
 spectrace resume local/review.db delay-recheck --decision local/decision.json -o local/validated.json

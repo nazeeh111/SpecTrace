@@ -630,6 +630,61 @@ if (token) {
 }
 render();
 
+const fileTypes = {
+  evidence: [
+    ".json",
+    "Evidence JSON",
+    "Use a staged or reviewed document. A matching reviewed file completes a pending entry.",
+  ],
+  source: [
+    ".pdf,.txt",
+    "PDF or text",
+    "Stage a dated source. The app saves the extracted pages as a private JSON download for local review. A PDF requires the optional PDF tools.",
+  ],
+  connections: [
+    ".kicad_pcb,.xml,.csv",
+    "KiCad PCB, XML netlist or CSV",
+    "Replace the footprint, pad map and connections. Check missing pin roles in Edit inputs.",
+  ],
+  conditions: [
+    ".json",
+    "Conditions JSON",
+    "Replace all fixed values and operating modes with a file containing fixed and modes.",
+  ],
+  firmware: [
+    ".json",
+    "Firmware JSON",
+    "Replace the complete firmware requirements object, including protocol and timing.",
+  ],
+  pio: [
+    ".pio",
+    "WS2812 PIO file",
+    "Derive four pulse widths from the supported Pico loop and the declared bit rate. Other firmware requirements stay unchanged.",
+  ],
+};
+function sourceFields() {
+  const kind = el("fileKind").value;
+  const [ext, label, help] = fileTypes[kind];
+  el("sourceHelp").textContent = help;
+  el("fileLabel").textContent = label;
+  el("docFile").accept = ext;
+  el("docFile").value = "";
+  el("docMeta").hidden = kind !== "source";
+  el("refField").hidden = kind !== "connections";
+  el("rateField").hidden = kind !== "pio";
+  el("applyReview").textContent =
+    kind === "source" ? "Stage and download" : "Add and recheck";
+  el("reviewError").textContent = "";
+}
+el("fileKind").onchange = sourceFields;
+function encodedFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Could not read the file"));
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.readAsDataURL(file);
+  });
+}
 let attaching = false;
 function openReview(add) {
   attaching = add;
@@ -638,7 +693,15 @@ function openReview(add) {
   el("reviewTitle").textContent = add ? "Add evidence" : "Review coverage";
   el("reviewTarget").textContent = add ? payload().case.title : summary().part;
   el("applyReview").textContent = add ? "Add and recheck" : "Record review";
-  el("docFile").value = "";
+  if (add) {
+    el("fileKind").value = "evidence";
+    el("importRef").value = payload().case.board.ref || "";
+    el("importRate").value = payload().case.board.firmware?.rate || "";
+    el("docId").value = el("docRev").value = el("docDate").value = "";
+    el("docTarget").value = role;
+    el("docKind").value = "datasheet";
+    sourceFields();
+  }
   el("reviewError").textContent = "";
   el("reviewer").value = "";
   el("reason").value = "";
@@ -668,10 +731,29 @@ el("applyReview").onclick = async () => {
   submit.disabled = true;
   try {
     const data = { snapshot: cases[index] };
+    let endpoint = attaching ? "/attach" : "/attest";
     if (attaching) {
       const file = el("docFile").files[0];
-      if (!file) throw new Error("Choose a JSON evidence file");
-      data.document = await file.text();
+      if (!file) throw new Error("Choose a local file");
+      if (file.size > 5000000)
+        throw new Error("Use the command line for files larger than 5 MB");
+      const kind = el("fileKind").value;
+      if (kind === "evidence") data.document = await file.text();
+      else {
+        endpoint = "/import";
+        data.form = {
+          format: kind,
+          suffix: file.name.slice(file.name.lastIndexOf(".")).toLowerCase(),
+          ref: el("importRef").value.trim(),
+          rate: el("importRate").value.trim(),
+          id: el("docId").value.trim(),
+          revision: el("docRev").value.trim(),
+          date: el("docDate").value.trim(),
+          kind: el("docKind").value,
+          applies: el("docTarget").value,
+        };
+        data.content = await encodedFile(file);
+      }
     } else {
       Object.assign(data, {
         role,
@@ -680,14 +762,19 @@ el("applyReview").onclick = async () => {
         reason: el("reason").value,
       });
     }
-    const response = await fetch(attaching ? "/attach" : "/attest", {
+    const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-SpecTrace": token },
       body: JSON.stringify(data),
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "Review failed");
-    cases.unshift(result);
+    if (endpoint === "/import" && result.staged)
+      save(
+        "staged-" + result.staged.document.sha256.slice(0, 12) + ".json",
+        result.staged,
+      );
+    cases.unshift(endpoint === "/import" ? result.snapshot : result);
     const restoreRole = role;
     selectCase(0);
     if (restoreRole !== "candidate") {

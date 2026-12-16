@@ -733,7 +733,7 @@
           "value": "No positive support claim"
         }
       ],
-      "source": "https://www.elektronikjk.com/elementy_czynne/IC/PCA9517.pdf",
+      "source": "https://datasheet.octopart.com/PCA9517P-Texas-Instruments-datasheet-13281598.pdf",
       "status": "validated"
     }
   ],
@@ -745,8 +745,8 @@
     "TI PCA9517DR": {
       "by": "SpecTrace document pass",
       "complete": true,
-      "reason": "Checked this copy's description, revision history and electrical rows. Do not transfer evidence between byte variants.",
-      "scope": "3bf2fd4a1d769fa3585e96f5b1dfe551f742914e5587c1aa88ff8d09e601955f"
+      "reason": "Rechecked the 20-page D copy at Octopart, including the description, operating and timing conditions, notes and revision history. No claim transfers between copies.",
+      "scope": "c2b8a930b88a4895a1c85ef7bb5d31e0d5edf5eafadced5f0b7c77179ceb6f09"
     },
     "TI TCA9517DR": {
       "by": "SpecTrace document pass",

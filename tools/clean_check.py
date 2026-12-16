@@ -75,6 +75,32 @@ def test(cli):
         print(
             run("--version").strip(), "+0.5 ns -> -1.5 ns; independent U9 unchanged; backup recovered"
         )
+        # Rebuild the manufacturer's continuous-SPI correction from only
+        # its normalized erratum. The case is incomplete even before it.
+        run("example", "clock", "-o", "pic.json")
+        run("example", "clock-erratum", "-o", "pic-corrected.json")
+        notice = json.loads(Path(tmp, "pic-corrected.json").read_text())["documents"][-1]
+        assert notice["id"] == "DS80095A" and notice["date"] == "2001-02"
+        Path(tmp, "silicon.json").write_text(json.dumps(notice))
+        run("check", "pic.json", "--export", "pic.replay.json")
+        run("add", "pic.json", "silicon.json", "-o", "pic-updated.json")
+        diff = json.loads(run("replay", "pic.replay.json", "--against", "pic-updated.json", "--json"))
+        initial, current = diff["historical"], diff["current"]
+        assert diff["invalidated"] == ["candidate"] and diff["retained"] == ["incumbent"]
+        assert initial["incumbent"] == current["incumbent"]
+        assert not initial["endorsed"] and not current["endorsed"]
+        assert (initial["candidate"]["status"], current["candidate"]["status"]) == ("unknown", "failed")
+
+        def high(assessment):
+            r = next(
+                row for row in assessment["candidate"]["requirements"] if row["key"] == "sck_high_min"
+            )
+            return r["status"], r["margin"], r["unit"], r["refs"]
+
+        assert high(initial) == ("supported", "150", "ns", ["C64A#1"])
+        assert high(current) == ("failed", "-112.5", "ns", ["DS80095A#1"])
+        assert current == json.loads(run("check", "pic-updated.json", "--json"))
+        print("PIC16C64A SPI high time +150 ns -> -112.5 ns. Position unknown -> failed.")
         print("Decision SHA256", hashlib.sha256(Path(tmp, "decision.json").read_bytes()).hexdigest())
 
 

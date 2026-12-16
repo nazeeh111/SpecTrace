@@ -108,7 +108,10 @@ def test_report_and_local(tmp_path):
     raw = canonical(data).encode()
     host = "127.0.0.1:8888"
     origin = "http://" + host
-    assert verify(loads(session.compute(origin, host, session.token, raw)))["endorsed"]
+    updated = loads(session.compute(origin, host, session.token, raw))
+    assert verify(updated)["endorsed"]
+    assert updated["payload"]["case"]["privacy"] == "private"
+    assert updated == loads(session.compute(origin, host, session.token, canonical(updated).encode()))
     with pytest.raises(Invalid):
         session.compute("https://example.org", host, session.token, raw)
     with pytest.raises(Invalid):
@@ -195,3 +198,64 @@ def test_only_exact_pending_source_can_be_completed(tmp_path):
     ):
         with pytest.raises(Invalid, match="Duplicate"):
             attach(pending, {**validated, **alteration})
+
+
+def test_in_memory_file_ingest():
+    from base64 import b64encode
+
+    from spectrace.app import render
+
+    initial = example("sync")
+    host = "127.0.0.1:3909"
+    session = Session([initial])
+    original = render(initial)
+
+    def submit(fmt, file, **fields):
+        raw = file.encode() if isinstance(file, str) else file
+        request = {
+            "form": {"format": fmt, **fields},
+            "content": b64encode(raw).decode(),
+            "snapshot": original,
+        }
+        reply = loads(
+            session.compute(
+                "http://" + host, host, session.token, canonical(request).encode(), "/import"
+            )
+        )
+        assert not verify(reply["snapshot"])["endorsed"]
+        assert reply["snapshot"]["payload"]["case"]["privacy"] == "private"
+        return reply
+
+    b = initial["board"]
+    op = {"fixed": b["fixed"], "modes": b["modes"]}
+    for kind, raw in [("conditions", op), ("firmware", b["firmware"])]:
+        preview = submit(kind, canonical(raw))["snapshot"]["payload"]
+        assert preview["case"]["board"] == b
+        assert preview["case"]["reviews"] == {}
+        assert preview["result"]["incumbent"]["status"] == "unknown"
+    op["fixed"]["delay_budget"] = "9 ns"
+    trial = submit("conditions", canonical(op))
+    assert verify(trial["snapshot"])["candidate"]["limiting"]["margin"] == "-0.5"
+    source = b"New restriction\fNo support for operation."
+    trial = submit(
+        "source", source, id="EX", date="2026-10", revision="D", applies="candidate", kind="erratum"
+    )
+    assert trial["staged"]["document"]["sha256"] == sha256(source).hexdigest()
+    assert len(trial["staged"]["pages"]) == 2
+    assert trial["staged"]["document"]["applies"] == [initial["candidate"]]
+    assert verify(trial["snapshot"])["incumbent"]["status"] == "supported"
+    assert verify(trial["snapshot"])["candidate"]["status"] == "unknown"
+    csv = "ref,pin,net,role,footprint,value\nU4,1,DATA,A,S5,B\nP1,1,DATA,A,PAD,P"
+    conn = submit("connections", csv, ref="U4", suffix=".csv")
+    pcb = conn["snapshot"]["payload"]["case"]["board"]
+    assert pcb["connections"] == {"1": {"role": "A", "net": "DATA", "peers": ["P1.1"]}}
+    assert pcb["netlist_sha256"] == sha256(csv.encode()).hexdigest()
+    with pytest.raises(Invalid):
+        submit("connections", csv, ref="U4", suffix="../bad")
+    with pytest.raises(Invalid):
+        submit("firmware", '{"rate":"5 Hz","rate":"100 Hz"}')
+    with pytest.raises(Invalid):
+        submit("conditions", '{"fixed":{}}')
+    with pytest.raises(Invalid):
+        submit("pio", "test", rate="800 kHz")
+    assert verify(original)["endorsed"]
